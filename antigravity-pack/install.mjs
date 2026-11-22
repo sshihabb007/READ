@@ -4,6 +4,11 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  CRAFT_ANYTHING_VERSION,
+  ensureCraftAnythingRuntime,
+  resolveInstalledCraftAnythingCli
+} from "./plugins/craft-anything/scripts/install-runtime.mjs";
 
 const args = new Set(process.argv.slice(2));
 const dryRun = args.has("--dry-run");
@@ -27,6 +32,8 @@ const PLUGIN_NAMES = [
   "higgsfield-studio",
   "claude-shorts",
   "openmontage-studio",
+  "lemo-opuscar",
+  "craft-anything",
   "playwright-qa",
   "chrome-devtools-plugin"
 ];
@@ -61,17 +68,33 @@ function resolvePythonExecutable() {
 }
 
 const pythonExe = resolvePythonExecutable();
+const existingCraftAnythingCli = resolveInstalledCraftAnythingCli(mcpRuntimesDir);
+const plannedCraftAnythingCli =
+  existingCraftAnythingCli ??
+  path.join(
+    mcpRuntimesDir,
+    "craft-anything",
+    `v${CRAFT_ANYTHING_VERSION}`,
+    process.platform === "win32" ? "craft-anything-cli.exe" : "craft-anything-cli"
+  );
 
 const planned = [
   `Install @playwright/mcp & chrome-devtools-mcp in ${mcpRuntimesDir}`,
+  existingCraftAnythingCli
+    ? `Use existing craft-anything-cli: ${existingCraftAnythingCli}`
+    : `Download & SHA-256 verify craft-anything v${CRAFT_ANYTHING_VERSION} runtime into ${path.join(mcpRuntimesDir, "craft-anything", `v${CRAFT_ANYTHING_VERSION}`)}`,
   ...PLUGIN_NAMES.map((name) => {
     const verb =
-      name === "chrome-devtools-plugin" || name === "playwright-qa" || name === "ffmpeg-skill"
+      name === "chrome-devtools-plugin" ||
+      name === "playwright-qa" ||
+      name === "ffmpeg-skill" ||
+      name === "craft-anything"
         ? "Deploy/wire plugin"
         : "Deploy plugin";
     return `${verb}: ${name} -> ${path.join(targetPluginsDir, name)}`;
   }),
   `Wire ffmpeg-skill local stdio MCP using Python: ${pythonExe}`,
+  `Wire craft-anything local stdio MCP: ${plannedCraftAnythingCli} mcp`,
   "Wire higgsfield-studio Streamable HTTP MCP: https://mcp.higgsfield.ai/mcp"
 ];
 
@@ -137,6 +160,8 @@ function syncPluginDirectory(srcDir, destDir) {
   }
 }
 
+const { cliPath: craftAnythingCli } = await ensureCraftAnythingRuntime(mcpRuntimesDir);
+
 for (const pluginName of PLUGIN_NAMES) {
   const srcDir = path.join(packPluginsDir, pluginName);
   const destDir = path.join(targetPluginsDir, pluginName);
@@ -151,7 +176,8 @@ for (const pluginName of PLUGIN_NAMES) {
       .replaceAll("{{PYTHON_EXE}}", pythonExe.replaceAll("\\", "\\\\"))
       .replaceAll("{{PLAYWRIGHT_CLI}}", playwrightCli.replaceAll("\\", "\\\\"))
       .replaceAll("{{CHROME_DEVTOOLS_CLI}}", chromeDevtoolsCli.replaceAll("\\", "\\\\"))
-      .replaceAll("{{FFMPEG_SKILL_MCP_SERVER}}", ffmpegSkillMcpServer.replaceAll("\\", "\\\\"));
+      .replaceAll("{{FFMPEG_SKILL_MCP_SERVER}}", ffmpegSkillMcpServer.replaceAll("\\", "\\\\"))
+      .replaceAll("{{CRAFT_ANYTHING_CLI}}", craftAnythingCli.replaceAll("\\", "\\\\"));
     fs.writeFileSync(path.join(destDir, "mcp_config.json"), rendered, "utf8");
     fs.rmSync(templatePath, { force: true });
   }

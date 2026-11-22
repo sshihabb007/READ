@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "craft-anything": {
+      "command": "{{CRAFT_ANYTHING_CLI}}",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "lemo-opuscar",
+  "displayName": "Lemo-Opuscar (99 Code-Rendered Film Styles)",
+  "version": "2.0.0",
+  "description": "99 ready-to-use code-rendered film styles (and tools to build your own): your agent directs, draws in canvas/WebGL, scores original music, synthesizes narration, and mixes short films entirely in code with no video model.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Make a 45-second film in the Watercolor Brush style about my product story using lemo-opuscar",
+    "Show me the Lemo-Opuscar film styles and help me pick one for an explainer video",
+    "Customize the Ukiyo-e style into my own brand style and save it to my styles"
+  ],
+  "author": {
+    "name": "Lemomo (LemoLab) (Packaged for REA Antigravity Pack — MIT & CC BY-NC 4.0)",
+    "url": "https://github.com/lemomo-ai"
+  },
+  "homepage": "https://lemomo-ai.github.io/lemo-opuscar/",
+  "repository": "https://github.com/lemomo-ai/lemo-opuscar"
+}

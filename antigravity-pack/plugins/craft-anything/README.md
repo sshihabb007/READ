@@ -1,0 +1,9 @@
+# Craft Anything (`craft-anything`)
+
+Packaged from [`storytold/craft-anything`](https://github.com/storytold/craft-anything) (`v0.6.1`, dual-licensed **MIT OR Apache-2.0** — see [`LICENSE-MIT`](./LICENSE-MIT), [`LICENSE-APACHE`](./LICENSE-APACHE), and [`NOTICE`](./NOTICE)) for the REA Enhanced Antigravity Pack.
+
+- **Skill:** `craft-anything` — Evidence-first investigation workflow (`SKILL.md` + `references/recovery.md`, packaged unmodified from upstream `crates/setup/src/`) covering durable project memory (`core_brief_write`, `core_plan_update`, `core_hypothesis_record`, `core_finding_record`, `core_handoff_write`), Clean-room vs. Deep mode discipline, and progressive toolset loading (`list_toolsets` / `enable_toolset`).
+- **MCP Server:** `craft-anything` (local stdio Rust binary `craft-anything-cli mcp`, 320 tools across native PE/ELF/Mach-O, .NET, Java/DEX, Android, Apple, Electron/JS, WebAssembly, firmware, PCAP, SQLite, and Clean-room / Deep rebuild workflows).
+- **Runtime Installation:** `npm run setup:antigravity-pack` (or `node scripts/install-runtime.mjs`) automatically resolves an existing `craft-anything-cli` on `PATH` or downloads the official pinned `v0.6.1` GitHub release archive into `~/.gemini/config/mcp-runtimes/craft-anything/v0.6.1/`, verifies its official `SHA256SUMS.txt` digest before extraction, and wires `mcp_config.json`.
+- **Progressive Toolset Default:** By default `mcp_config.json` launches `craft-anything-cli mcp` with the lean Essentials/Core toolset (call `list_toolsets` and `enable_toolset` on demand to save context tokens). If you want all 320 tools exposed eagerly or Deep mode enabled at launch, add `"--all-tools"` and/or `"--deep"` to `args` in `~/.gemini/config/plugins/craft-anything/mcp_config.json`.
+- **Trademark Notice:** Per upstream `NOTICE`, ArtCraft wordmarks/brand logos are excluded; this plugin ships a clean original SVG icon.
