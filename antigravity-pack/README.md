@@ -10,7 +10,7 @@ This `enhanced` branch pairs **REA (`rea-agents`)** with a curated, zero-collisi
 # 1. Preview planned global Antigravity plugin & MCP runtime actions
 npm run setup:antigravity-pack -- --dry-run
 
-# 2. Install all 17 plugins & local/remote MCP runtimes into ~/.gemini/config/
+# 2. Install all 18 plugins & local/remote MCP runtimes into ~/.gemini/config/
 npm run setup:antigravity-pack
 
 # 3. Register REA MCP & skill with Antigravity (after building REA)
@@ -43,10 +43,11 @@ Also add the two companion Antigravity Marketplace plugins from the Antigravity 
 | **`openmontage-studio`** | 2 | — | — | **AGPL-3.0** | Agentic video production studio (`github.com/OpenMontageInc/OpenMontage`): `openmontage` (12 YAML pipelines, 150+ Layer-2 director/creative skills, 100+ scored Python tools, Backlot storyboard, Ink Theater) + `openmontage-reference-analyst` (5-aspect reference deconstruction) |
 | **`lemo-opuscar`** | 1 | — | — | **MIT / CC-BY-NC-4.0** | 99 code-rendered film styles (`github.com/lemomo-ai/lemo-opuscar` v2.0.0 by Lemomo / LemoLab): sparse-clones the style library (`~/lemo-opuscar`) to direct, draw (canvas/WebGL), score, narrate, and mix short films entirely in code or author custom styles (`~/lemo-my-styles/`) |
 | **`craft-anything`** | 1 | — | `craft-anything` (local stdio Rust) | MIT / Apache-2.0 | Pure-Rust clean-room & deep reverse-engineering engine (`github.com/storytold/craft-anything` v0.6.1, 320 tools): built-in PE/ELF/Mach-O disassembler & decompiler, .NET/DEX/Wasm/firmware/PCAP/SQLite decoders, and durable investigation memory (`brief`/`plan`/`hypotheses`/`findings`/`handoff`) |
+| **`unslop`** | 1 | — | — | **CC-BY-4.0** | Anti-AI-slop UI design-director redline skill (`github.com/heydamir/unslop` by Damir Sokolovsky / `@heydamir`): audits slop tells, sets a 5-line product-derived direction, runs 9 ordered craft passes (Spacing, Color, Icons, Copy, Type, Layout, Details, Visuals, Motion), snapshots live sites via Playwright, and renders optional before/after story videos |
 | **`playwright-qa`** | 1 | — | `playwright` (`@playwright/mcp`) | MIT | Automated Chrome E2E testing, accessibility snapshots, and Playwright trace / HAR capture for REA |
 | **`chrome-devtools-plugin`** | 1 | — | `chrome-devtools` (`chrome-devtools-mcp`) | MIT | Live Chrome DevTools Core Web Vitals, CPU/memory flamecharts, and runtime network payload inspection |
 
-> **Licensing Notes:** `openmontage-studio` is packaged as a standalone companion plugin under **GNU AGPL v3.0** (preserving its full upstream `LICENSE`), and `lemo-opuscar` is packaged as a standalone companion plugin under **MIT** (code) and **CC BY-NC 4.0** (docs, with Lemomo's additional irrevocable permission for films you create — preserving its full upstream `LICENSE` and `LICENSES/`), separate from REA's MIT core.
+> **Licensing Notes:** `openmontage-studio` is packaged as a standalone companion plugin under **GNU AGPL v3.0** (preserving its full upstream `LICENSE`), `lemo-opuscar` is packaged as a standalone companion plugin under **MIT** (code) and **CC BY-NC 4.0** (docs, with Lemomo's additional irrevocable permission for films you create — preserving its full upstream `LICENSE` and `LICENSES/`), and `unslop` is packaged as a standalone companion plugin under **CC BY 4.0** (preserving its full upstream `LICENSE`, `CITATION.cff`, and `@heydamir` attribution), separate from REA's MIT core.
 
 ---
 
@@ -55,7 +56,7 @@ Also add the two companion Antigravity Marketplace plugins from the Antigravity 
 ### Software Forensics, Architecture & Engineering
 1. **Forensics & Product Recon (`rea` + `craft-anything` + `rea-security-forensics` / `replica-recon`)**: Extract verified observations, call paths, network captures, and reconstruction obligations with REA or Craft Anything's 320-tool pure-Rust Clean-room/Deep engine — or build a clean-room `replica/recon.md` + `features.csv` screen/flow/data inventory.
 2. **Architecture & Design Tokens (`architecture-studio` / `replica-architect` + `replica-design`)**: Synthesize clean-room EventStorming catalogs, Mermaid ERDs/sequences, ADRs, SQL schemas, WCAG-checked `tokens.json`, and interactive HTML architecture diagrams.
-3. **Implementation (`superpowers` + `engineering-craft` + `replica-build` / `replica-backend` + `context7`)**: Pull version-pinned docs via Context7 and implement screen-by-screen in thin, TDD-verified slices.
+3. **Implementation & UI Craft (`superpowers` + `engineering-craft` + `unslop` + `replica-build` / `replica-backend` + `context7`)**: Pull version-pinned docs via Context7, implement screen-by-screen in thin TDD-verified slices, and run `unslop` redline passes to eliminate AI-slop UI tells and give every screen real product character.
 4. **Verification, Parity & Launch (`playwright-qa` + `chrome-devtools-plugin` + `replica-suite` + `rea-security-auditor`)**: Run E2E browser suites, benchmark Core Web Vitals, score parity, sweep rebrand leftovers, verify reconstruction coverage, and complete differential security review.
 
 ### Video Production, Motion Graphics & Short-Form Editing

@@ -34,6 +34,7 @@ const PLUGIN_NAMES = [
   "openmontage-studio",
   "lemo-opuscar",
   "craft-anything",
+  "unslop",
   "playwright-qa",
   "chrome-devtools-plugin"
 ];

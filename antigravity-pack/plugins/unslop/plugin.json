@@ -1,0 +1,18 @@
+{
+  "name": "unslop",
+  "displayName": "Unslop (Anti-AI-Slop UI Redline Director)",
+  "version": "1.0.0",
+  "description": "Design-director redline skill by Damir Sokolovsky (@heydamir) that removes AI-slop UI tells (purple gradients, glows, emoji labels, shouty copy, uneven spacing) and transforms dashboards, apps, and landing pages across 9 ordered craft passes, with live-site snapshotting and optional before/after story video rendering.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Audit and unslop this UI screen so it has real product character instead of looking AI-generated",
+    "Snapshot and unslop the hero section of a live site URL using unslop",
+    "Unslop this dashboard across all 9 passes and build the before/after story video"
+  ],
+  "author": {
+    "name": "Damir Sokolovsky (@heydamir) (Packaged for REA Antigravity Pack — CC BY 4.0)",
+    "url": "https://github.com/heydamir"
+  },
+  "homepage": "https://heydamir.design/unslop",
+  "repository": "https://github.com/heydamir/unslop"
+}
