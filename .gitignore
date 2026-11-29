@@ -23,6 +23,7 @@ env/
 *~
 
 # Local agent tooling
+.claude/
 .codex/
 .devin/
 .factory/
@@ -85,6 +86,7 @@ website/.i18n-*/
 /DisplayInputSwitcher/
 /Driver+/
 /HTML TAILWINDCSS JS/
+/MHScrm/
 /MISTER/
 /PortF/
 /ShihabMehediIDM/
