@@ -324,6 +324,7 @@ const PATH_SCOPES = {
     "tests/boundary/filesystem/directAnalysisSnapshotReplay.test.ts",
     "tests/boundary/mcp/rawBinaryMcp.test.ts",
     "tests/boundary/filesystem/windowsTargetSeparators.test.ts",
+    "tests/boundary/mcp/serverIdentity.test.ts",
     "src/contracts/advertisedDialect*.ts",
     "tests/boundary/mcp/advertisedDialect.test.ts",
     // The advertised absolute-path pattern is host-specific (#7151).
@@ -361,6 +362,8 @@ const PATH_SCOPES = {
     "src/ghidra/GhidraInstallation.test.ts",
     "tests/boundary/filesystem/ghidraJavaProbe.test.ts",
     "tests/boundary/providers/ghidra/ghidraTransport.test.ts",
+    "tests/boundary/providers/ghidra/ghidraClientTransport.test.ts",
+    "tests/boundary/mcp/ghidraInventoryMcp.test.ts",
     "tests/boundary/providers/ghidra/ghidraTargetSnapshot.test.ts",
     "tests/boundary/providers/ghidra/ghidraLauncher.test.ts",
     "tests/boundary/providers/hopper/hopperClient.cleanupRetry.test.ts",
