@@ -1,0 +1,18 @@
+{
+  "name": "awwwards",
+  "displayName": "Awwwards (Jury-Standard Web Design & Audit)",
+  "version": "1.9.0",
+  "description": "Design, build, and audit websites to Awwwards jury standard (Design 40% / Usability 30% / Creativity 20% / Content 10%) via an 8-phase build method, 19 reference guides, 3 inspiration cards, pre-flight checklist, GSAP/Lenis & WebGL starter templates, and a real-browser audit loop.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Build an Awwwards-level landing page for my studio using the 8-phase awwwards workflow",
+    "Audit and score this live site against the Awwwards Design/Usability/Creativity/Content rubric",
+    "Design a single signature hero interaction with reduced-motion and mobile fallbacks"
+  ],
+  "author": {
+    "name": "Alessandro Boni (@SandroHub013) (Packaged for REA Antigravity Pack — MIT)",
+    "url": "https://github.com/SandroHub013"
+  },
+  "homepage": "https://sandrohub013.github.io/awwwards-skill/",
+  "repository": "https://github.com/SandroHub013/awwwards-skill"
+}

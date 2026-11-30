@@ -43,6 +43,7 @@ const PLUGIN_NAMES = [
   "lemo-opuscar",
   "craft-anything",
   "unslop",
+  "awwwards",
   "playwright-qa",
   "chrome-devtools-plugin"
 ];
