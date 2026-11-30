@@ -10,10 +10,13 @@ This `enhanced` branch pairs **REA (`rea-agents`)** with a curated, zero-collisi
 # 1. Preview planned global Antigravity plugin & MCP runtime actions
 npm run setup:antigravity-pack -- --dry-run
 
-# 2. Install all 23 plugins & local/remote MCP runtimes into ~/.gemini/config/
+# 2. Install all 26 plugins & local/remote MCP runtimes into ~/.gemini/config/
 npm run setup:antigravity-pack
 
-# 3. Register REA MCP & skill with Antigravity (after building REA)
+# 3. Optional: Activate live Claude-Mem daemon, Antigravity hooks & MCP (provisions Bun/uv if missing)
+node antigravity-pack/plugins/claude-mem/scripts/setup-runtime.mjs
+
+# 4. Register REA MCP & skill with Antigravity (after building REA)
 npm run build:cached
 node scripts/rea.mjs setup --client antigravity --skill-client antigravity --skill
 ```
@@ -36,6 +39,9 @@ Also add the two companion Antigravity Marketplace plugins from the Antigravity 
 | **`ecc-agentic-ai`** *(off by default)* | 118 | 24 agentic, ML, planning & OSS subagents | — | MIT | On-demand agentic & AI pack from `affaan-m/ecc` (`"disabled": true` until toggled on): autonomous loops, multi-model councils, GAN/eval harnesses, PyTorch/MLE, scientific literature DBs, OSINT & deep research |
 | **`ecc-ops-business`** *(off by default)* | 86 | 7 network, homelab, healthcare, SEO & marketing subagents | — | MIT | On-demand ops & domain pack from `affaan-m/ecc` (`"disabled": true` until toggled on): Cisco/VLAN/WireGuard, ClickHouse, DeFi/EVM security, HIPAA, supply chain, SEO, content, social & investor ops |
 | **`claude-code-setup`** | 1 | — | — | Apache-2.0 | Official Anthropic `claude-automation-recommender` (`anthropics/claude-plugins-official` v1.0.0): read-only codebase analyzer recommending tailored hooks, subagents, skills, plugins, and MCP servers |
+| **`claude-mem`** | 13 | — | `claude-mem` (via `setup-runtime.mjs`) | Apache-2.0 | Persistent cross-session memory ecosystem (`github.com/thedotmack/claude-mem` v17.1.1): 13 curated skills (`mem-search`, `how-it-works`, `request-progress`, `owner-goals`, `knowledge-agent`, `smart-explore`, `timeline-report`, `weekly-digests`, `handoff`, `standup`, `backup-setup`, `cloud-sync`, `mode-creator`) + additive Antigravity hooks/worker setup helper |
+| **`vercel-skills`** | 1 | — | — | MIT | Official open agent skills CLI & discovery skill (`github.com/vercel-labs/skills` v1.9.1, `npx skills`, `skills.sh`): `find-skills` discovery plus Antigravity-native global/project skill management (`-a antigravity`) |
+| **`anydoc`** | 1 | — | — | MIT | Fast Rust document-to-Markdown converter (`github.com/firecrawl/anydoc` v0.2.5, `@firecrawl/anydoc`): `convert-documents-to-markdown` skill for Word, PowerPoint, Excel, OpenDocument, RTF, EPUB, CSV, and PDF (with optional hosted OCR) |
 | **`replica-suite`** | 11 | — | — | MIT | Clean-room app-cloning lifecycle (`replica-recon` -> `architect` -> `design` -> `build` -> `backend` -> `test` -> `diff` -> `entrepreneur` -> `brand` -> `launch` -> `deploy`) + 6 stdlib Python tools |
 | **`remotion-suite`** | 13 | — | — | MIT | Official `@remotion/skills` (`v4.0.545`): `remotion-best-practices` router plus `create`, `markup`, `interactivity`, `studio`, `render`, `maps`, `captions`, `multimedia`, `saas`, `docs`, `license`, and `upgrade` |
 | **`hyperframes`** | 9 | — | — | Apache-2.0 | Official **HyperFrames by HeyGen** (`v0.9.104`): HTML/CSS/GSAP deterministic motion graphics (`hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `remotion-to-hyperframes`, `reverse-any-video`, `style-sampling`, `slideshow`, `figma`) |

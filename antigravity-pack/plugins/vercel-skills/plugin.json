@@ -1,0 +1,18 @@
+{
+  "name": "vercel-skills",
+  "displayName": "Vercel Labs Skills CLI (find-skills)",
+  "version": "1.9.1",
+  "description": "Official open agent skills ecosystem CLI (npx skills) and find-skills discovery skill by Vercel Labs (skills.sh): search, inspect, install, update, and author Agent Skills natively for Antigravity (~/.gemini/config/skills and .agents/skills).",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Find a trusted agent skill on skills.sh for my current task",
+    "Search and install a skill for Antigravity using npx skills",
+    "Scaffold a new reusable Agent Skill template with npx skills init"
+  ],
+  "author": {
+    "name": "Vercel Labs (Packaged for REA Antigravity Pack — MIT)",
+    "url": "https://github.com/vercel-labs/skills"
+  },
+  "homepage": "https://skills.sh",
+  "repository": "https://github.com/vercel-labs/skills"
+}

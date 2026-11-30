@@ -1,0 +1,18 @@
+{
+  "name": "claude-mem",
+  "displayName": "Claude-Mem (Persistent Cross-Session Memory)",
+  "version": "17.1.1",
+  "description": "Persistent cross-session memory system by Alex Newman (@thedotmack): pairs native Antigravity lifecycle hooks, local SQLite + vector memory worker (localhost:37777), and MCP search tools with 13 curated skills (mem-search, how-it-works, knowledge-agent, smart-explore, timeline-report, weekly-digests, handoff, backup-setup, and more).",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Search past sessions with mem-search to see how we solved this before",
+    "Generate a HANDOFF.md summarizing our current state, files touched, and next steps",
+    "Use smart-explore to map this codebase structurally with minimal tokens"
+  ],
+  "author": {
+    "name": "Alex Newman / thedotmack (Packaged for REA Antigravity Pack — Apache-2.0)",
+    "url": "https://github.com/thedotmack/claude-mem"
+  },
+  "homepage": "https://claude-mem.ai",
+  "repository": "https://github.com/thedotmack/claude-mem"
+}

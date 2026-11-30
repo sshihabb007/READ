@@ -1,0 +1,18 @@
+{
+  "name": "anydoc",
+  "displayName": "Anydoc (Rust Document-to-Markdown Converter)",
+  "version": "0.2.5",
+  "description": "Fast Rust document converter by Firecrawl (@firecrawl/anydoc): converts Word (.doc/.docx), PowerPoint (.ppt/.pptx), Excel (.xls/.xlsx), OpenDocument (.odt/.ods/.odp), RTF, EPUB, CSV, and PDF files into clean GitHub-Flavored Markdown with optional hosted OCR.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Convert this Word, PowerPoint, Excel, or PDF file to clean Markdown using anydoc",
+    "Extract this spreadsheet or presentation to a Markdown file so we can analyze it",
+    "Convert a scanned PDF with anydoc hosted OCR and summarize the sections"
+  ],
+  "author": {
+    "name": "Firecrawl / Sideguide Technologies Inc. (Packaged for REA Antigravity Pack — MIT)",
+    "url": "https://github.com/firecrawl/anydoc"
+  },
+  "homepage": "https://firecrawl.github.io/anydoc/",
+  "repository": "https://github.com/firecrawl/anydoc"
+}

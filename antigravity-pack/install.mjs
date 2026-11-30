@@ -27,6 +27,9 @@ const PLUGIN_NAMES = [
   "ecc-agentic-ai",
   "ecc-ops-business",
   "claude-code-setup",
+  "claude-mem",
+  "vercel-skills",
+  "anydoc",
   "replica-suite",
   "remotion-suite",
   "hyperframes",
@@ -85,7 +88,7 @@ const plannedCraftAnythingCli =
   );
 
 const planned = [
-  `Install @playwright/mcp & chrome-devtools-mcp in ${mcpRuntimesDir}`,
+  `Install @playwright/mcp, chrome-devtools-mcp, skills & @firecrawl/anydoc in ${mcpRuntimesDir}`,
   existingCraftAnythingCli
     ? `Use existing craft-anything-cli: ${existingCraftAnythingCli}`
     : `Download & SHA-256 verify craft-anything v${CRAFT_ANYTHING_VERSION} runtime into ${path.join(mcpRuntimesDir, "craft-anything", `v${CRAFT_ANYTHING_VERSION}`)}`,
@@ -130,7 +133,7 @@ if (!fs.existsSync(runtimePkgPath)) {
 const npmCmd = process.platform === "win32" ? "npm.cmd" : "npm";
 const npmRes = spawnSync(
   npmCmd,
-  ["install", "--no-audit", "--no-fund", "@playwright/mcp", "chrome-devtools-mcp"],
+  ["install", "--no-audit", "--no-fund", "@playwright/mcp", "chrome-devtools-mcp", "skills", "@firecrawl/anydoc"],
   { cwd: mcpRuntimesDir, stdio: "inherit", shell: process.platform === "win32" }
 );
 if (npmRes.status !== 0) {
@@ -190,6 +193,8 @@ for (const pluginName of PLUGIN_NAMES) {
 }
 
 console.log(`\nSuccessfully installed all ${PLUGIN_NAMES.length} REA Enhanced Antigravity plugins!`);
+console.log("Optional live cross-session memory daemon (Bun + Antigravity hooks + MCP):");
+console.log("  - node antigravity-pack/plugins/claude-mem/scripts/setup-runtime.mjs");
 console.log("Recommended Marketplace plugins to enable alongside this pack:");
 console.log("  - Superpowers (antigravity-plugins-partners/plugin/superpowers)");
 console.log("  - Context7    (antigravity-plugins-partners/plugin/context7)");
