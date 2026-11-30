@@ -82,13 +82,18 @@ website/.i18n-*/
 # Standalone workspace projects (excluded from REA)
 /AIELTS/
 /AIELTS2/
+/AIELTSDCPPUSH/
 /CLIPPER/
 /DisplayInputSwitcher/
 /Driver+/
+/Google_Gemini_Level2/
 /HTML TAILWINDCSS JS/
+/MHS-Manager/
 /MHScrm/
 /MISTER/
+/OpenShield-VPN/
 /PortF/
+/Shihab-Portfolio/
 /ShihabMehediIDM/
 /TV/
 /VIDEO/
