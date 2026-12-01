@@ -28,6 +28,7 @@ const PLUGIN_NAMES = [
   "ecc-ops-business",
   "claude-code-setup",
   "claude-mem",
+  "harness2",
   "vercel-skills",
   "anydoc",
   "replica-suite",
