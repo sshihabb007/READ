@@ -1,83 +1,253 @@
 # REA Enhanced — Antigravity Companion Pack
 
-This `enhanced` branch pairs **REA (`rea-agents`)** with a curated, zero-collision ecosystem of **Google Antigravity Plugins, Skills, Specialist Subagents, and Companion MCP Servers** for end-to-end reverse engineering, vulnerability auditing, clean-room system architecture, TDD implementation, Core Web Vitals optimization, E2E browser verification, and programmatic/agentic video production.
+This `enhanced007` branch pairs **REA (`rea-agents` v7.0.0)** with a curated, zero-collision ecosystem of **29 Google Antigravity Plugins**, **428 Skills** (**144 active by default** + **284 on-demand**), **77 Specialist Subagents** (**20 active by default** + **57 on-demand**), **7 MCP Servers**, and **2 pre-installed local CLI runtimes** — covering reverse engineering, security auditing, persistent cross-session memory, recursive agent harnessing, GUI-to-CLI generation, clean-room architecture, full-stack TDD, award-grade UI craft, E2E browser QA, document parsing, and programmatic/agentic video production.
 
 ---
 
-## Quick Install (Windows / macOS / Linux)
+## Ecosystem at a Glance
+
+| Layer | Count | Active by Default | Details |
+| :--- | :---: | :---: | :--- |
+| **REA Core (`rea-agents` v7.0.0)** | 1 | Yes | `rea` MCP server (**275 MCP tools**, **217 CLI commands**, **6 prompts**, skill **v63**) + Antigravity/Gemini CLI/Claude Code/shared skill installer |
+| **Bundled Modular Plugins** | **29** | **26** (`3` on-demand) | Zero-collision packages in `antigravity-pack/plugins/` deployed to `~/.gemini/config/plugins/` |
+| **Agent Skills** | **428** | **144** (+284 on-demand) | Progressive-disclosure `SKILL.md` playbooks (loaded on demand when triggered) |
+| **Specialist Subagents** | **77** | **20** (+57 on-demand) | Dedicated role agents across security, architecture, code review, DB, QA, a11y, C#, PHP, Bengali, and polyglot/AI/ops packs |
+| **MCP Servers** | **7** | **6** (+1 opt-in) | `rea`, `craft-anything` (320 Rust tools), `playwright`, `chrome-devtools`, `ffmpeg-skill` (42 Python tools), `higgsfield-mcp` (HTTP), plus opt-in `claude-mem` (21 tools + 5 lifecycle hooks) |
+| **Local CLI Runtimes** | **2** | Yes | Pre-installed in `~/.gemini/config/mcp-runtimes`: `skills` (`v1.9.1`) and `@firecrawl/anydoc` (`v0.2.5`) |
+
+---
+
+## Quick Install & Setup (Windows / macOS / Linux)
 
 ```bash
-# 1. Preview planned global Antigravity plugin & MCP runtime actions
+# 1. Preview planned global Antigravity plugin & MCP runtime actions (no files written)
 npm run setup:antigravity-pack -- --dry-run
 
-# 2. Install all 29 plugins & local/remote MCP runtimes into ~/.gemini/config/
+# 2. Install all 29 plugins & local/remote MCP/CLI runtimes into ~/.gemini/config/
 npm run setup:antigravity-pack
 
-# 3. Optional: Activate live Claude-Mem daemon, Antigravity hooks & MCP (provisions Bun/uv if missing)
+# 3. Optional: Activate live Claude-Mem daemon, 5 Antigravity lifecycle hooks & MCP
+#    (backs up existing Antigravity configs first; provisions Bun & uv if missing)
+node antigravity-pack/plugins/claude-mem/scripts/setup-runtime.mjs --dry-run
 node antigravity-pack/plugins/claude-mem/scripts/setup-runtime.mjs
 
-# 4. Register REA MCP & skill with Antigravity (after building REA)
+# 4. Optional: Provision local Google Research Harness² Python 3.12 demo workspace
+node antigravity-pack/plugins/harness2/skills/harness2/scripts/setup-harness2.mjs --dry-run
+node antigravity-pack/plugins/harness2/skills/harness2/scripts/setup-harness2.mjs
+
+# 5. Build REA & register REA MCP + skill with Antigravity (and detected clients)
 npm run build:cached
 node scripts/rea.mjs setup --client antigravity --skill-client antigravity --skill
 ```
 
-Also add the two companion Antigravity Marketplace plugins from the Antigravity UI:
-- **Superpowers** (`antigravity-plugins-partners/plugin/superpowers`) — `brainstorming` -> `writing-plans` -> `using-git-worktrees` -> `subagent-driven-development` -> `test-driven-development`
+> **Restart Antigravity** after running steps 2, 3, or 5 so the Language Server reloads newly deployed plugins, MCP servers, and lifecycle hooks.
+>
+> **Claude-Mem provider setup:** After step 3, start the worker and choose an observer LLM provider (`gemini`, `openrouter`, `claude`, `codex`, or `host`) via `npx claude-mem install --setup browser` (or `npx claude-mem start` and visit the local web UI shown in `npx claude-mem doctor`).
+
+### Recommended Antigravity Marketplace Companions
+Install these two plugins from the Antigravity Plugins Manager UI to complete the workflow:
+- **Superpowers** (`antigravity-plugins-partners/plugin/superpowers`) — `brainstorming` → `writing-plans` → `using-git-worktrees` → `subagent-driven-development` → `test-driven-development` → `systematic-debugging` → `verification-before-completion`
 - **Context7** (`antigravity-plugins-partners/plugin/context7`) — Live, version-accurate SDK/framework documentation lookup
+
+### Turning On-Demand Plugins On or Off
+Three large ECC expansion packs (`ecc-languages`, `ecc-agentic-ai`, `ecc-ops-business`) ship with `"disabled": true` in `plugin.json` to keep context lean until needed. Toggle any of them on from Antigravity's **Plugins Manager**, or declare overrides in `~/.gemini/config/config.json` (which persist across reinstalls):
+
+```json
+{
+  "plugins": {
+    "ecc-languages": { "enabled": true },
+    "ecc-agentic-ai": { "enabled": false },
+    "ecc-ops-business": { "enabled": false }
+  }
+}
+```
 
 ---
 
 ## Bundled Modular Plugins (`antigravity-pack/plugins/`)
 
-| Plugin | Skills | Subagents | MCP Server | License | Purpose |
-| :--- | :---: | :--- | :--- | :---: | :--- |
-| **`rea-security-forensics`** | 13 | `rea-security-auditor` | — | MIT | Master `rea-end-to-end-pipeline` playbook + 12 Trail of Bits binary/APK/crypto/variant/YARA/static-analysis skills |
-| **`architecture-studio`** | 4 | `system-architect` | — | MIT | 5-phase EventStorming `system-design`, `interactive-architecture-diagram`, `layered-architecture-diagram`, and `documentation-and-adrs` |
-| **`engineering-craft`** | 20 | `staff-code-reviewer`, `qa-test-engineer`, `web-perf-auditor` | — | MIT | Curated Addy Osmani & Vercel Labs SDLC, API design, incremental dev, UI craft, React/Next & Core Web Vitals optimization skills (deduplicated against Superpowers) |
-| **`ecc-core`** | 32 | 15 specialists (`build-error-resolver`, `database-reviewer`, `refactor-cleaner`, `silent-failure-hunter`, `type-design-analyzer`, `pr-test-analyzer`, `e2e-runner`, `a11y-architect`, `doc-updater`, `spec-miner`, `code-explorer`, `commit-reviewer`, `csharp-reviewer`, `php-reviewer`, `bengali-reviewer`) | — | MIT | Active core from [`affaan-m/ecc`](https://github.com/affaan-m/ecc) (`v2.2.3`): zero-overlap engineering specialists plus Database, Backend, C#/.NET, PHP/Laravel, Python, Windows E2E, DevOps, OWASP 2025, Bengali NLP & Eval skills |
-| **`ecc-languages`** *(off by default)* | 80 | 26 language/framework reviewers & build resolvers | — | MIT | On-demand polyglot pack from `affaan-m/ecc` (`"disabled": true` until toggled on): Go, Rust, C++, Java/Spring/Quarkus, Kotlin, Swift/Apple, Flutter/Dart, Vue/Nuxt/Angular, Rails, Perl, F#, Godot & UI motion |
-| **`ecc-agentic-ai`** *(off by default)* | 118 | 24 agentic, ML, planning & OSS subagents | — | MIT | On-demand agentic & AI pack from `affaan-m/ecc` (`"disabled": true` until toggled on): autonomous loops, multi-model councils, GAN/eval harnesses, PyTorch/MLE, scientific literature DBs, OSINT & deep research |
-| **`ecc-ops-business`** *(off by default)* | 86 | 7 network, homelab, healthcare, SEO & marketing subagents | — | MIT | On-demand ops & domain pack from `affaan-m/ecc` (`"disabled": true` until toggled on): Cisco/VLAN/WireGuard, ClickHouse, DeFi/EVM security, HIPAA, supply chain, SEO, content, social & investor ops |
-| **`claude-code-setup`** | 1 | — | — | Apache-2.0 | Official Anthropic `claude-automation-recommender` (`anthropics/claude-plugins-official` v1.0.0): read-only codebase analyzer recommending tailored hooks, subagents, skills, plugins, and MCP servers |
-| **`claude-mem`** | 13 | — | `claude-mem` (via `setup-runtime.mjs`) | Apache-2.0 | Persistent cross-session memory ecosystem (`github.com/thedotmack/claude-mem` v17.1.1): 13 curated skills (`mem-search`, `how-it-works`, `request-progress`, `owner-goals`, `knowledge-agent`, `smart-explore`, `timeline-report`, `weekly-digests`, `handoff`, `standup`, `backup-setup`, `cloud-sync`, `mode-creator`) + additive Antigravity hooks/worker setup helper |
-| **`harness2`** | 1 | — | — | Apache-2.0 | Google Research recursive agent harnessing (`github.com/google-research/harness2` v0.1.0, arXiv:2610.14224): optimize the 8 editable harness components via contrastive Propose–Probe–Compose recursion and harnessing-level experience reflection, plus JobBench/LAB/WorkBuddy-Bench guides and `uv` workspace setup helper |
-| **`cli-anything`** | 2 | — | — | Apache-2.0 | HKUDS CLI-Anything (`github.com/HKUDS/CLI-Anything` v0.4.0, arXiv:2606.03854): `cli-anything` stateful Python/Click GUI-to-CLI harness builder (`HARNESS.md`, 5 command specs, 8 guides, `PREVIEW_PROTOCOL.md`, `repl_skin.py`/`preview_bundle.py`/`skill_generator.py`) + `cli-hub-meta-skill` for discovering & installing community agent-native CLIs |
-| **`vercel-skills`** | 1 | — | — | MIT | Official open agent skills CLI & discovery skill (`github.com/vercel-labs/skills` v1.9.1, `npx skills`, `skills.sh`): `find-skills` discovery plus Antigravity-native global/project skill management (`-a antigravity`) |
-| **`anydoc`** | 1 | — | — | MIT | Fast Rust document-to-Markdown converter (`github.com/firecrawl/anydoc` v0.2.5, `@firecrawl/anydoc`): `convert-documents-to-markdown` skill for Word, PowerPoint, Excel, OpenDocument, RTF, EPUB, CSV, and PDF (with optional hosted OCR) |
-| **`replica-suite`** | 11 | — | — | MIT | Clean-room app-cloning lifecycle (`replica-recon` -> `architect` -> `design` -> `build` -> `backend` -> `test` -> `diff` -> `entrepreneur` -> `brand` -> `launch` -> `deploy`) + 6 stdlib Python tools |
-| **`remotion-suite`** | 13 | — | — | MIT | Official `@remotion/skills` (`v4.0.545`): `remotion-best-practices` router plus `create`, `markup`, `interactivity`, `studio`, `render`, `maps`, `captions`, `multimedia`, `saas`, `docs`, `license`, and `upgrade` |
-| **`hyperframes`** | 9 | — | — | Apache-2.0 | Official **HyperFrames by HeyGen** (`v0.9.104`): HTML/CSS/GSAP deterministic motion graphics (`hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `remotion-to-hyperframes`, `reverse-any-video`, `style-sampling`, `slideshow`, `figma`) |
-| **`ghost-editor`** | 1 | — | — | MIT | Talking-head raw footage to finished `1080x1920` reels (`github.com/kurbaitaev/ghost-editor`): take selection, pause removal, face tracking, 19 named visual style recipes, approval sheets, and render QA |
-| **`ffmpeg-skill`** | 1 | — | `ffmpeg-skill` (local stdio Python) | MIT | Local FFmpeg video/audio editor (`github.com/kajisho5/ffmpeg-skill` v4.3.6): 42 zero-dependency stdlib Python tools, machine-readable contract, loudness, silence removal, captions, HDR-to-SDR, and platform checks |
-| **`whisper-captions`** | 1 | — | — | MIT | Local Whisper / `faster-whisper` / WhisperX auto-captions & transcription with bundled Python exporter for `.srt`, `.vtt`, Remotion `.captions.json`, and viral 9:16 `.ass` karaoke/pop subtitles |
-| **`yt-dlp-media`** | 1 | — | — | MIT | Zero-API-key `yt-dlp` video, audio, subtitle, metadata, and time-range clip downloader (`--download-sections`, edit-ready H.264/MP4) with safe shell-free Python helper |
-| **`higgsfield-studio`** | 10 | — | `higgsfield-mcp` (`https://mcp.higgsfield.ai/mcp`) | MIT | **`editorial-motion-graphics`** (Vox/documentary cutout & mixed-media explainers) + official Higgsfield Streamable HTTP MCP + all 9 official `higgsfield-ai/skills` (`v0.14.0`: `faceless-video`, `generate`, `soul-id`, `product-photoshoot`, `brandkit`, `marketplace-cards`, `websites`, `youtube-thumbnail`, `video-explainer`) |
-| **`claude-shorts`** | 1 | — | — | MIT | Interactive 10-step longform-to-shortform pipeline (`github.com/AgriciDaniel/claude-shorts`): faster-whisper transcription, 5-dimension viral scoring, audio-aware boundary snapping, Remotion Bold/Bounce/Clean captions, and platform export |
-| **`openmontage-studio`** | 2 | — | — | **AGPL-3.0** | Agentic video production studio (`github.com/OpenMontageInc/OpenMontage`): `openmontage` (12 YAML pipelines, 150+ Layer-2 director/creative skills, 100+ scored Python tools, Backlot storyboard, Ink Theater) + `openmontage-reference-analyst` (5-aspect reference deconstruction) |
-| **`lemo-opuscar`** | 1 | — | — | **MIT / CC-BY-NC-4.0** | 99 code-rendered film styles (`github.com/lemomo-ai/lemo-opuscar` v2.0.0 by Lemomo / LemoLab): sparse-clones the style library (`~/lemo-opuscar`) to direct, draw (canvas/WebGL), score, narrate, and mix short films entirely in code or author custom styles (`~/lemo-my-styles/`) |
-| **`craft-anything`** | 1 | — | `craft-anything` (local stdio Rust) | MIT / Apache-2.0 | Pure-Rust clean-room & deep reverse-engineering engine (`github.com/storytold/craft-anything` v0.6.1, 320 tools): built-in PE/ELF/Mach-O disassembler & decompiler, .NET/DEX/Wasm/firmware/PCAP/SQLite decoders, and durable investigation memory (`brief`/`plan`/`hypotheses`/`findings`/`handoff`) |
-| **`unslop`** | 1 | — | — | **CC-BY-4.0** | Anti-AI-slop UI design-director redline skill (`github.com/heydamir/unslop` by Damir Sokolovsky / `@heydamir`): audits slop tells, sets a 5-line product-derived direction, runs 9 ordered craft passes (Spacing, Color, Icons, Copy, Type, Layout, Details, Visuals, Motion), snapshots live sites via Playwright, and renders optional before/after story videos |
-| **`awwwards`** | 1 | — | — | MIT | Jury-standard web design & real-browser audit skill (`github.com/SandroHub013/awwwards-skill` v1.9.0 by Alessandro Boni): encodes the Design 40% / Usability 30% / Creativity 20% / Content 10% rubric as an 8-phase build method with 19 reference guides, 3 inspiration cards, pre-flight checklist, and GSAP/Lenis & WebGL starter templates |
-| **`playwright-qa`** | 1 | — | `playwright` (`@playwright/mcp`) | MIT | Automated Chrome E2E testing, accessibility snapshots, and Playwright trace / HAR capture for REA |
-| **`chrome-devtools-plugin`** | 1 | — | `chrome-devtools` (`chrome-devtools-mcp`) | MIT | Live Chrome DevTools Core Web Vitals, CPU/memory flamecharts, and runtime network payload inspection |
-
-> **Licensing Notes:** `openmontage-studio` is packaged as a standalone companion plugin under **GNU AGPL v3.0** (preserving its full upstream `LICENSE`), `lemo-opuscar` is packaged as a standalone companion plugin under **MIT** (code) and **CC BY-NC 4.0** (docs, with Lemomo's additional irrevocable permission for films you create — preserving its full upstream `LICENSE` and `LICENSES/`), and `unslop` is packaged as a standalone companion plugin under **CC BY 4.0** (preserving its full upstream `LICENSE`, `CITATION.cff`, and `@heydamir` attribution), separate from REA's MIT core.
+| Plugin | Ver | Skills | Subagents | MCP / Runtime | State | License | Purpose |
+| :--- | :---: | :---: | :---: | :--- | :---: | :---: | :--- |
+| **`rea-security-forensics`** | `1.0.0` | 13 | 1 | — | Active | MIT | Master `rea-end-to-end-pipeline` playbook + 12 Trail of Bits binary/APK/crypto/variant/YARA/static-analysis skills + `rea-security-auditor` |
+| **`craft-anything`** | `0.6.1` | 1 | 0 | `craft-anything` (stdio Rust) | Active | MIT / Apache-2.0 | Pure-Rust clean-room & deep reverse-engineering engine (`github.com/storytold/craft-anything`, 320 tools): PE/ELF/Mach-O disassembler & decompiler, .NET/DEX/Wasm/firmware/PCAP/SQLite decoders, durable investigation memory |
+| **`architecture-studio`** | `1.0.0` | 4 | 1 | — | Active | MIT | 5-phase EventStorming `system-design`, `interactive-architecture-diagram`, `layered-architecture-diagram`, `documentation-and-adrs` + `system-architect` |
+| **`engineering-craft`** | `1.0.0` | 20 | 3 | — | Active | MIT | Curated Addy Osmani & Vercel Labs SDLC, API design, incremental dev, UI craft, React/Next & Core Web Vitals skills + 3 review/QA/perf subagents |
+| **`ecc-core`** | `2.2.3` | 32 | 15 | — | Active | MIT | Active core from [`affaan-m/ecc`](https://github.com/affaan-m/ecc): 15 zero-overlap specialist subagents + Database, Backend, C#/.NET, PHP/Laravel, Python, Windows E2E, DevOps, OWASP 2025, Bengali NLP & Eval skills |
+| **`ecc-languages`** | `2.2.3` | 80 | 26 | — | On-demand | MIT | Polyglot expansion from `affaan-m/ecc`: Go, Rust, C++, Java/Spring/Quarkus, Kotlin, Swift/Apple, Flutter/Dart, Vue/Nuxt/Angular, Rails, Perl, F#, Godot & UI motion |
+| **`ecc-agentic-ai`** | `2.2.3` | 118 | 24 | — | On-demand | MIT | Agentic & AI expansion from `affaan-m/ecc`: autonomous loops, multi-model councils, GAN/eval harnesses, PyTorch/MLE, scientific DBs, OSINT & deep research |
+| **`ecc-ops-business`** | `2.2.3` | 86 | 7 | — | On-demand | MIT | Ops & domain expansion from `affaan-m/ecc`: Cisco/VLAN/WireGuard, ClickHouse, DeFi/EVM security, HIPAA, supply chain, SEO, content, social & investor ops |
+| **`claude-code-setup`** | `1.0.0` | 1 | 0 | — | Active | Apache-2.0 | Official Anthropic `claude-automation-recommender` (`anthropics/claude-plugins-official`): read-only codebase analyzer recommending tailored hooks, subagents, skills, plugins, and MCP servers |
+| **`claude-mem`** | `17.1.1` | 13 | 0 | `claude-mem` (opt-in via `setup-runtime.mjs`) | Active | Apache-2.0 | Persistent cross-session memory (`github.com/thedotmack/claude-mem`): 13 curated skills + live Bun/SQLite/Chroma worker, 21 MCP tools, and 5 Antigravity lifecycle hooks |
+| **`harness2`** | `0.1.0` | 1 | 0 | `setup-harness2.mjs` (`uv` helper) | Active | Apache-2.0 | Google Research recursive agent harnessing (`github.com/google-research/harness2`, arXiv:2610.14224): 8-component contrastive Propose–Probe–Compose optimization + JobBench/LAB/WorkBuddy-Bench guides |
+| **`cli-anything`** | `0.4.0` | 2 | 0 | `cli-anything-hub` (optional `pip`) | Active | Apache-2.0 | HKUDS CLI-Anything (`github.com/HKUDS/CLI-Anything`, arXiv:2606.03854): `cli-anything` GUI-to-CLI harness builder (`HARNESS.md`, 5 commands, 8 guides, 3 Python scripts) + `cli-hub-meta-skill` |
+| **`vercel-skills`** | `1.9.1` | 1 | 0 | `skills` CLI (in `mcp-runtimes`) | Active | MIT | Official open agent skills CLI & `find-skills` discovery workflow (`github.com/vercel-labs/skills`, `skills.sh`) with native Antigravity targeting (`-a antigravity`) |
+| **`anydoc`** | `0.2.5` | 1 | 0 | `@firecrawl/anydoc` CLI (in `mcp-runtimes`) | Active | MIT | Fast Rust document-to-Markdown converter (`github.com/firecrawl/anydoc`): `convert-documents-to-markdown` for Word, PowerPoint, Excel, OpenDocument, RTF, EPUB, CSV, and PDF |
+| **`replica-suite`** | `1.0.0` | 11 | 0 | — | Active | MIT | Clean-room app-cloning lifecycle (`replica-recon` → `architect` → `design` → `build` → `backend` → `test` → `diff` → `entrepreneur` → `brand` → `launch` → `deploy`) + 6 stdlib Python tools |
+| **`unslop`** | `1.0.0` | 1 | 0 | Playwright snapshot helper | Active | **CC-BY-4.0** | Anti-AI-slop UI design-director redline skill (`github.com/heydamir/unslop`): 9 ordered craft passes, live-site snapshotting, and optional before/after story videos |
+| **`awwwards`** | `1.9.0` | 1 | 0 | — | Active | MIT | Jury-standard web design & real-browser audit (`github.com/SandroHub013/awwwards-skill`): Design 40 / Usability 30 / Creativity 20 / Content 10 rubric, 8-phase build method, 19 guides, GSAP/Lenis & WebGL templates |
+| **`playwright-qa`** | `1.0.0` | 1 | 0 | `playwright` (`@playwright/mcp`) | Active | MIT | Automated Chrome E2E testing, accessibility tree snapshots, and Playwright trace / HAR capture for REA |
+| **`chrome-devtools-plugin`** | `0.21.0` | 1 | 0 | `chrome-devtools` (`chrome-devtools-mcp`) | Active | MIT | Live Chrome DevTools Core Web Vitals (LCP/INP/CLS), CPU/memory flamecharts, and runtime network payload inspection |
+| **`remotion-suite`** | `4.0.545` | 13 | 0 | — | Active | MIT | Official `@remotion/skills`: `remotion-best-practices` router plus `create`, `markup`, `interactivity`, `studio`, `render`, `maps`, `captions`, `multimedia`, `saas`, `docs`, `license`, and `upgrade` |
+| **`hyperframes`** | `0.9.104` | 9 | 0 | — | Active | Apache-2.0 | Official **HyperFrames by HeyGen**: HTML/CSS/GSAP deterministic motion graphics (`hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `remotion-to-hyperframes`, `reverse-any-video`, `style-sampling`, `slideshow`, `figma`) |
+| **`ghost-editor`** | `0.3.0` | 1 | 0 | — | Active | MIT | Talking-head raw footage to finished `1080x1920` reels (`github.com/kurbaitaev/ghost-editor`): take selection, pause removal, face tracking, 19 named visual style recipes, approval sheets, and render QA |
+| **`ffmpeg-skill`** | `4.3.6` | 1 | 0 | `ffmpeg-skill` (stdio Python) | Active | MIT | Local FFmpeg video/audio editor (`github.com/kajisho5/ffmpeg-skill`, 42 zero-dependency stdlib Python tools): loudness, silence removal, captions, HDR-to-SDR, platform checks |
+| **`whisper-captions`** | `1.0.0` | 1 | 0 | — | Active | MIT | Local Whisper / `faster-whisper` / WhisperX auto-captions with bundled Python exporter for `.srt`, `.vtt`, Remotion `.captions.json`, and viral 9:16 `.ass` karaoke/pop subtitles |
+| **`yt-dlp-media`** | `1.0.0` | 1 | 0 | — | Active | MIT | Zero-API-key `yt-dlp` video, audio, subtitle, metadata, and time-range clip downloader (`--download-sections`, edit-ready H.264/MP4) with safe shell-free Python helper |
+| **`higgsfield-studio`** | `0.14.0` | 10 | 0 | `higgsfield-mcp` (Streamable HTTP) | Active | MIT | `editorial-motion-graphics` (Vox/documentary cutouts) + official Higgsfield Streamable HTTP MCP + all 9 official `higgsfield-ai/skills` (`faceless-video`, `generate`, `soul-id`, `product-photoshoot`, `brandkit`, `marketplace-cards`, `websites`, `youtube-thumbnail`, `video-explainer`) |
+| **`claude-shorts`** | `1.0.0` | 1 | 0 | — | Active | MIT | Interactive 10-step longform-to-shortform pipeline (`github.com/AgriciDaniel/claude-shorts`): faster-whisper transcription, 5-dimension viral scoring, audio-aware boundary snapping, Remotion captions, and export |
+| **`openmontage-studio`** | `1.0.0` | 2 | 0 | — | Active | **AGPL-3.0** | Agentic video production studio (`github.com/OpenMontageInc/OpenMontage`): `openmontage` (12 YAML pipelines, 150+ Layer-2 skills, 100+ tools, Backlot storyboard) + `openmontage-reference-analyst` |
+| **`lemo-opuscar`** | `2.0.0` | 1 | 0 | — | Active | **MIT / CC-BY-NC-4.0** | 99 code-rendered film styles (`github.com/lemomo-ai/lemo-opuscar`): sparse-clones `~/lemo-opuscar` to direct, draw (canvas/WebGL), score, narrate, and mix short films entirely in code or author custom styles (`~/lemo-my-styles/`) |
 
 ---
 
-## End-to-End Workflows
+## Where & How to Use Every Capability Properly
 
-### Software Forensics, Architecture & Engineering
-1. **Forensics & Product Recon (`rea` + `craft-anything` + `rea-security-forensics` / `replica-recon`)**: Extract verified observations, call paths, network captures, and reconstruction obligations with REA or Craft Anything's 320-tool pure-Rust Clean-room/Deep engine — or build a clean-room `replica/recon.md` + `features.csv` screen/flow/data inventory.
-2. **Architecture & Design Tokens (`architecture-studio` / `replica-architect` + `replica-design`)**: Synthesize clean-room EventStorming catalogs, Mermaid ERDs/sequences, ADRs, SQL schemas, WCAG-checked `tokens.json`, and interactive HTML architecture diagrams.
-3. **Implementation & UI Craft (`superpowers` + `engineering-craft` + `unslop` + `awwwards` + `replica-build` / `replica-backend` + `context7`)**: Pull version-pinned docs via Context7, implement screen-by-screen in thin TDD-verified slices, build signature web experiences against the `awwwards` 8-phase rubric, and run `unslop` redline passes to eliminate AI-slop UI tells.
-4. **Verification, Parity & Launch (`playwright-qa` + `chrome-devtools-plugin` + `replica-suite` + `rea-security-auditor`)**: Run E2E browser suites, benchmark Core Web Vitals, score parity, sweep rebrand leftovers, verify reconstruction coverage, and complete differential security review.
+Antigravity uses **progressive disclosure**: active skills are discovered automatically when your prompt matches their domain, or you can name any skill, subagent, or MCP server explicitly (e.g., *"Use the `awwwards` skill to audit..."*, *"Delegate to `database-reviewer`..."*, *"Search past sessions with `mem-search`..."*).
 
-### Video Production, Motion Graphics & Short-Form Editing
-- **Media Ingest & Auto-Captions (`yt-dlp-media` + `whisper-captions` + `ffmpeg-skill`)**: Pull edit-ready H.264 MP4s, clip sections, or audio tracks via `yt-dlp`, transcribe locally with Whisper/faster-whisper to `.srt`/`.vtt`/Remotion `.captions.json`/viral 9:16 `.ass`, normalize LUFS, and validate platform delivery.
-- **HTML/GSAP & React Motion Graphics (`hyperframes` + `remotion-suite`)**: Author deterministic HTML/GSAP motion graphics (`hyperframes` + ~450 `hyperframes-registry` blocks + `reverse-any-video` + `figma`) or programmatic React compositions (`remotion-suite`).
-- **Longform-to-Shorts Extraction (`claude-shorts` + `remotion-suite` + `ffmpeg-skill`)**: Transcribe, score viral moments, snap audio boundaries, reframe `9:16`, render animated Remotion captions, normalize LUFS, and validate platform delivery.
-- **Talking-Head Reels (`ghost-editor` + `ffmpeg-skill`)**: Pick best takes, trim pauses, face-track captions, apply one of 19 named editorial/HUD/whiteboard styles, approve via contact sheet, and render QA-checked masters.
-- **Editorial Motion Graphics & AI Explainers (`higgsfield-studio`)**: Connect to `https://mcp.higgsfield.ai/mcp` for Vox-style mixed-media cutouts, faceless explainers, consistent Soul ID characters, and YouTube thumbnails.
-- **Full Agentic Studio Pipelines (`openmontage-studio`)**: Deconstruct any reference video via `openmontage-reference-analyst` and orchestrate research, scripting, asset generation, Backlot storyboard review, and Remotion/HyperFrames/FFmpeg composition across 12 pipelines.
-- **99 Code-Rendered Film Styles (`lemo-opuscar`)**: Pick from 99 canvas/WebGL/procedural film styles (from Impasto Oil, Watercolor, and Ukiyo-e to Blueprint, Exploded Teardown, and Satellite Briefing) or author reusable custom styles in `~/lemo-my-styles/` — no video model required.
+### 1. Reverse Engineering, Forensics & Security Auditing
+
+| Tool / Plugin | Where to Use | How to Use Properly |
+| :--- | :--- | :--- |
+| **REA Core (`rea` MCP, 275 tools + `reverse-engineer-anything` skill)** | Analyzing shipped binaries (PE/ELF/Mach-O), .NET/IL2CPP, Android APKs/DEX/JNI, Electron/JS bundles, Wasm, firmware/UEFI, PCAPs, EVTX logs, SQLite, HAR/Playwright traces | Always start with `binary_session` or `inspect_artifact` before deep tools. Keep observations, derivations, inferences, and unknowns distinct; verify live alignment with `node scripts/rea.mjs doctor --client antigravity --skill`. |
+| **`craft-anything`** (`craft-anything` MCP, 320 Rust tools + `craft-anything` skill) | Fast standalone reverse-engineering & clean-room rebuilds without needing external Ghidra/IDA servers, or when you want durable on-disk investigation memory | Start with `core_brief_write` + `core_plan_update`, enable only the toolsets you need via `list_toolsets` → `enable_toolset`, record verified findings (`core_finding_record`), and capture unknowns (`core_unknown_add`) instead of guessing. |
+| **`rea-security-forensics`** (13 skills + `rea-security-auditor` subagent) | Authorized security audits, vulnerability hunting, differential PR reviews, YARA detection authoring, crypto timing/zeroization checks, and spec compliance | Always run `audit-context-building` **first** on unfamiliar code before hunting bugs. Pair `differential-review` on diffs, `constant-time-analysis` & `zeroize-audit` on crypto/secrets, `firebase-apk-scanner` on Android APKs, `dwarf-expert` on debug info, `semgrep`/`sarif-parsing`/`variant-analysis` for pattern sweeps, and `rea-end-to-end-pipeline` when reconstructing features from forensics. |
+| **`ecc-core` Security Skills** (`web-perimeter-owasp-2025-audit`, `security-bounty-hunter`, `agent-security-hardening`, `mcp-dependency-review`, `laravel-security`) | Pre-launch web perimeter reviews, MCP `.mcp.json` audits before approving third-party servers, and hardening agent pipelines | Run `mcp-dependency-review` **statically** before approving any new repo MCP config (never executes discovered servers). Use `web-perimeter-owasp-2025-audit` for OWASP 2025 coverage. |
+
+### 2. Cross-Session Memory, Harness Engineering & Agent Ecosystem
+
+| Tool / Plugin | Where to Use | How to Use Properly |
+| :--- | :--- | :--- |
+| **`claude-mem`** (13 skills + `claude-mem` MCP 21 tools + 5 Antigravity hooks) | Recalling decisions/fixes across past sessions, building project knowledge corpora, generating session handoffs or development timeline reports, and AST-level token-saving code search | **Always follow the 3-step `mem-search` workflow:** `search` (compact ~50–100 token index) → `timeline` (chronological context) → `get_observations(ids=[...])` (fetch full details **only** for filtered IDs; reach for `get_tool_uses` only when exact raw output is required). Save durable decisions via `save_memory`. Use `smart-explore` for tree-sitter AST outlines before reading huge files, `handoff` to generate `HANDOFF.md`, `standup` to compare worktrees/branches, `timeline-report` / `weekly-digests` for history summaries, and `backup-setup` for SQLite DB snapshots. |
+| **`harness2`** (`harness2` skill + `setup-harness2.mjs`) | Systematically improving an agent's prompts, rules, skills, subagents, tools, and plugins **without changing model weights**, or running Google Research's JobBench / LAB / WorkBuddy-Bench experiments | Audit along the **8 editable components** (`system prompt`, `guardrails`, `memory`, `skills`, `tool guidance`, `scripts`, `subagents`, `plugins`). Run **Propose → Probe → Compose** splitting invariant edits (`inv`) from domain edits (`dom`) under the omitted-is-inherited patch contract, using parallel mode (`--mode parallel`) to explore wider or sequential mode (`--mode sequential`) to refine deeper, then persist lessons via experience reflection. Always preview benchmark runs with `--dry-run` first; run full benchmarks in Linux/WSL2. |
+| **`cli-anything`** (`cli-anything` + `cli-hub-meta-skill`) | Turning any desktop/GUI software or source repo into a stateful, agent-native Python Click CLI (`cli-anything-<app>`), or discovering & installing prebuilt community CLIs (Blender, GIMP, Audacity, QGIS, Calibre, ComfyUI, etc.) | For building a harness, give a **local path or GitHub repo URL** (not just an app name) — the skill follows vendored `references/HARNESS.md` through source analysis, architecture (`<APP>.md`), Click+REPL+`--json` implementation, locked session writes, `TEST.md` + real-backend E2E tests, and packaged `SKILL.md` generation. For installing existing CLIs, install `pip install cli-anything-hub`, run `cli-hub search <topic>`, and always **preflight before installing** workflow matrices (`cli-hub matrix preflight <matrix> --json` → scoped `--capability` install). |
+| **`claude-code-setup`** (`claude-automation-recommender`) | Onboarding a repo or auditing what hooks, subagents, skills, plugins, and MCP servers would save the most time | Invoke on any repo root ("Recommend automations for this codebase") — runs read-only analysis and suggests targeted automations without mutating files. |
+| **`vercel-skills`** (`find-skills` + pre-installed `skills` CLI) | Discovering trusted community Agent Skills from [skills.sh](https://skills.sh) or scaffolding new skills | Ask "find a skill for X" to trigger `find-skills` (verifies install counts, official publishers, and stars before recommending). For Antigravity installs, pass `-a antigravity` (e.g. `npx skills add <owner/repo@skill> -a antigravity -g` installs to `~/.gemini/config/skills`, or omit `-g` for workspace `.agents/skills`). |
+| **`anydoc`** (`convert-documents-to-markdown` + pre-installed `@firecrawl/anydoc`) | Extracting clean GitHub-Flavored Markdown from `.doc/.docx/.docm`, `.ppt/.pptx/.ppsx`, `.xls/.xlsx/.xlsb/.xlsm`, `.odt/.ods/.odp`, `.rtf`, `.epub`, `.csv`, and `.pdf` files you cannot read directly | Run `npx -y @firecrawl/anydoc <file> -o out.md` (prefer `-o` on large documents and read only needed sections rather than streaming everything into context). If a scanned PDF exits with code `3`, rerun with `--ocr hosted` (Firecrawl Parse). Inside Node/Python/Rust codebases, import `@firecrawl/anydoc` / `firecrawl-anydoc` / `anydoc` directly. |
+
+### 3. Architecture, Full-Stack Engineering & Clean-Room Cloning
+
+| Tool / Plugin | Where to Use | How to Use Properly |
+| :--- | :--- | :--- |
+| **`architecture-studio`** (4 skills + `system-architect` subagent) | Designing greenfield or clean-room systems from requirements or REA forensic findings, authoring ADRs, and producing shareable visual topologies | Start with `system-design` (5-phase EventStorming, Mermaid ERDs, state charts, sequence diagrams), record key decisions with `documentation-and-adrs`, and generate either static SVG maps (`layered-architecture-diagram`) or click-through animated data-packet walkthroughs (`interactive-architecture-diagram`). |
+| **`engineering-craft`** (20 skills + `staff-code-reviewer`, `qa-test-engineer`, `web-perf-auditor`) | Production SDLC across frontend & backend: API contracts, incremental vertical slices, zero-downtime DB expand/contract migrations, observability, CI/CD, React/Next.js performance, and launch checklists | Use `source-driven-development` + Context7 before coding against unfamiliar SDKs; `api-and-interface-design` before defining boundaries; `vercel-react-best-practices` + `frontend-ui-engineering` for React/Next UIs; `deprecation-and-migration` for safe schema/API rollouts; `shipping-and-launch` before production deploy. |
+| **`ecc-core`** (32 skills + 15 active subagents) | Day-to-day polyglot backend/DB/desktop engineering: PostgreSQL, MySQL, Prisma, Redis, Node/NestJS/FastAPI/Django/Laravel/.NET/C#/TypeScript/Python, Docker/Kubernetes/Terraform, Windows native desktop E2E (`pywinauto`), Bengali NLP, and agent evals | Invoke stack-specific skills when writing or reviewing that layer (e.g. `postgres-patterns` + `database-reviewer` for SQL/migrations; `dotnet-patterns` + `csharp-testing` + `csharp-reviewer` for .NET; `laravel-patterns` + `laravel-tdd` + `php-reviewer` for PHP/Laravel; `bengali-nlp` + `bengali-reviewer` for Bangla Unicode/NLP; `windows-desktop-e2e` for WPF/WinForms/Win32/Qt). Use `strategic-compact` at phase boundaries on long sessions. |
+| **`ecc-languages`, `ecc-agentic-ai`, `ecc-ops-business`** *(on-demand)* | Enable temporarily when working deeply in Go/Rust/C++/Java/Kotlin/Swift/Flutter/Vue/Angular/Rails/Godot (`ecc-languages`), ML/PyTorch/evals/OSINT/research (`ecc-agentic-ai`), or networking/ClickHouse/DeFi/HIPAA/SEO/marketing (`ecc-ops-business`) | Toggle on in Plugins Manager or `~/.gemini/config/config.json`, restart Antigravity, complete the work, and toggle back off to keep your active prompt surface small and crisp. |
+| **`replica-suite`** (11 skills) | Clean-room product cloning & rebranding from observation to deployment | Follow the ordered chain: `replica-recon` → `replica-architect` → `replica-design` → `replica-build` + `replica-backend` → `replica-test` → `replica-diff` (visual/behavioral parity) → `replica-brand` → `replica-launch` → `replica-deploy` (plus `replica-entrepreneur` for market/monetization validation). |
+
+### 4. UI Design Craft, Award-Grade Web & Browser Verification
+
+| Tool / Plugin | Where to Use | How to Use Properly |
+| :--- | :--- | :--- |
+| **`awwwards`** (1 skill, 19 guides, 3 inspiration cards, starter & WebGL templates) | Building high-craft portfolio, studio, brand, or launch sites aiming for jury-grade quality (**Design 40% / Usability 30% / Creativity 20% / Content 10%**), or scoring an existing live site | **Never jump straight into code.** Complete Phases 0–2 first (1-sentence concept statement → art direction tokens → **one** signature hero moment with mobile + reduced-motion fallbacks), build with GSAP/Lenis or WebGL only when justified by the concept, then run the real-browser audit in `references/15-audit.md` and `references/14-anti-patterns.md` until predicted score ≥ 7.0. |
+| **`unslop`** (1 skill + Playwright snapshot & before/after story video scripts) | Turning generic AI-generated dashboards, SaaS screens, or landing pages into sharp, product-authentic interfaces | Run on existing UI code or snapshot a live site via `scripts/snapshot.mjs`. Audits AI-slop tells (purple gradients, neon glows, emoji headings, bloated cards, weak copy), sets a 5-line product-derived direction, executes **9 ordered craft passes** (Spacing → Color → Icons → Copy → Type → Layout → Details → Visuals → Motion), and optionally renders a before/after story video (`scripts/story.mjs`). |
+| **`playwright-qa`** (`playwright` MCP + `playwright-e2e-har`) | Automated browser E2E flows, accessibility tree verification, console/network error assertions, and recording Playwright traces / HAR captures for REA | Use accessibility snapshots (`browser_snapshot`) over fragile CSS selectors; export traces/HARs to feed directly into REA's `inspect_playwright_trace` and `inspect_web_network_capture`. |
+| **`chrome-devtools-plugin`** (`chrome-devtools` MCP + `chrome-devtools-perf`) | Live performance profiling (LCP, INP, CLS), Lighthouse audits, DOM/CSS inspection, heap snapshots, and real-time network payload debugging | Measure before and after any optimization; combine with `web-perf-auditor` and `awwwards` Phase 5 hardening to verify real runtime Core Web Vitals instead of guessing. |
+
+### 5. Video Production, Motion Graphics & Media Pipelines
+
+| Tool / Plugin | Where to Use | How to Use Properly |
+| :--- | :--- | :--- |
+| **`yt-dlp-media`** | Downloading source video, audio, subtitles, metadata, or time-range clips (`--download-sections`) cleanly into edit-ready H.264/MP4 | Use its bundled shell-free Python helper for safe downloads without API keys. |
+| **`whisper-captions`** | Transcribing videos/audio locally via Whisper / `faster-whisper` / WhisperX | Export `.srt`, `.vtt`, Remotion `.captions.json`, or viral 9:16 `.ass` karaoke/pop subtitles in one pass. |
+| **`ffmpeg-skill`** (`ffmpeg-skill` MCP, 42 Python tools) | Precision local video/audio editing, silence removal, LUFS loudness normalization, subtitle burn-in, HDR-to-SDR conversion, and platform spec validation | Prefer the MCP tools over ad-hoc raw `ffmpeg` shell commands so filters, codecs, and delivery QA stay validated and reproducible. |
+| **`hyperframes`** (`v0.9.104`, 9 skills) | Deterministic HTML/CSS/GSAP motion graphics, launch films, explainers, charts, slideshows (`hyperframes present`), or frame-by-frame video recreation | **Always read `hyperframes` first** for the render contract; check `hyperframes-registry` (~450 ready-made blocks) before hand-coding common effects; use `reverse-any-video` to recreate a reference clip frame by frame, `style-sampling` for new episodes in a proven style, `figma` for Figma-to-motion, and `remotion-to-hyperframes` for porting animations. |
+| **`remotion-suite`** (`v4.0.545`, 13 skills) | Programmatic React/TypeScript video compositions, SaaS render pipelines, maps, animated captions, and OpenTimelineIO exports | Start with `remotion-best-practices` as router, then load only the specific sub-skill needed (`remotion-create`, `remotion-captions`, `remotion-maps`, `remotion-render`, `remotion-saas`, etc.). |
+| **`ghost-editor`** | Turning raw talking-head footage into polished `1080x1920` vertical reels | Follows take selection → pause removal → face-tracked captions → 19 named visual style recipes → visual contact-sheet approval → QA-checked render. |
+| **`claude-shorts`** | Extracting viral short-form clips from long-form videos/podcasts | Runs the 10-step pipeline: `faster-whisper` transcription → 5-dimension viral scoring → audio-aware boundary snapping → 9:16 reframing → Remotion captions → loudness & platform export. |
+| **`higgsfield-studio`** (10 skills + `higgsfield-mcp` HTTP) | Vox/editorial mixed-media explainers (`editorial-motion-graphics`), consistent Soul ID AI characters, product photoshoots, brandkits, faceless videos, and YouTube thumbnails | Connects directly to `https://mcp.higgsfield.ai/mcp`; pair with `editorial-motion-graphics` for documentary/cutout pacing. |
+| **`openmontage-studio`** (`openmontage` + `openmontage-reference-analyst`) | Full multi-stage agentic video production across 12 YAML pipelines | Deconstruct any inspiration video first with `openmontage-reference-analyst` (5-aspect breakdown), then run `openmontage` for scripting, Backlot storyboard review, asset generation, and composition. |
+| **`lemo-opuscar`** (`v2.0.0`) | Code-rendered short films across 99 artistic & technical styles (Impasto Oil, Watercolor, Ukiyo-e, Blueprint, Exploded Teardown, Satellite Briefing, etc.) with **no video model required** | Run its `setup.sh` once to sparse-clone `~/lemo-opuscar`, pick a style (or author reusable styles in `~/lemo-my-styles/`), and render canvas/WebGL visuals + synthesized audio directly from code. |
+
+---
+
+## Specialist Subagent Roster (20 Active + 57 On-Demand)
+
+Delegate targeted tasks to the matching subagent instead of doing broad monolithic passes in one context:
+
+### Active by Default (20 Subagents)
+
+| Subagent | Plugin | When to Invoke |
+| :--- | :--- | :--- |
+| **`rea-security-auditor`** | `rea-security-forensics` | Vulnerability detection, threat modeling, exploitability triage, and REA forensic evidence audits |
+| **`system-architect`** | `architecture-studio` | Clean-room architecture synthesis, EventStorming, ADRs, and layered/interactive topology design |
+| **`staff-code-reviewer`** | `engineering-craft` | Pre-merge staff-level diff reviews across correctness, readability, architecture, security, and performance |
+| **`qa-test-engineer`** | `engineering-craft` | Boundary regression design, integration/E2E strategy, and eliminating false-pass tests |
+| **`web-perf-auditor`** | `engineering-craft` | Core Web Vitals profiling, rendering/layout thrash diagnosis, and bundle-size reduction |
+| **`build-error-resolver`** | `ecc-core` | Minimal-diff resolution when builds or TypeScript typechecks fail (no architectural churn) |
+| **`database-reviewer`** | `ecc-core` | PostgreSQL/SQL query optimization, indexing, schema design, RLS/security, and safe migrations |
+| **`silent-failure-hunter`** | `ecc-core` | Auditing diffs for swallowed errors, bad fallbacks, empty catches, and missing error propagation |
+| **`type-design-analyzer`** | `ecc-core` | Auditing type encapsulation, illegal-state prevention, and invariant enforcement |
+| **`pr-test-analyzer`** | `ecc-core` | Reviewing PR test quality for real behavioral coverage and bug prevention |
+| **`refactor-cleaner`** | `ecc-core` | Dead-code removal and consolidation using `knip`, `depcheck`, and static analysis |
+| **`e2e-runner`** | `ecc-core` | Writing, maintaining, and quarantining flaky E2E browser journeys |
+| **`a11y-architect`** | `ecc-core` | WCAG 2.2 accessibility architecture and audits across Web and Native UIs |
+| **`code-explorer`** | `ecc-core` | Deep execution-path tracing and architecture-layer mapping in unfamiliar features |
+| **`spec-miner`** | `ecc-core` | Extracting flat behavioral Requirement/Invariant specs from brownfield codebases |
+| **`doc-updater`** | `ecc-core` | Updating READMEs, guides, and `docs/CODEMAPS/*` to match real code |
+| **`commit-reviewer`** | `ecc-core` | Auditing staged diffs and drafting Conventional Commits messages matching repo norms |
+| **`csharp-reviewer`** | `ecc-core` | .NET/C# conventions, nullable reference types, async/DI safety, security, and performance |
+| **`php-reviewer`** | `ecc-core` | PHP PSR-12 compliance, type safety, Eloquent/Laravel security, and performance |
+| **`bengali-reviewer`** | `ecc-core` | Bengali (Bangla) Unicode normalization (NFC), conjunct handling, and script-aware i18n/NLP reviews |
+
+### On-Demand Subagents (57 Total — Enable Plugin When Needed)
+- **`ecc-languages` (26 subagents):** Dedicated reviewers & build resolvers for Go, Rust, C++, Java/Spring/Quarkus, Kotlin, Swift/Apple, Flutter/Dart, Django, FastAPI, Rails, Vue/Nuxt/Angular, F#, Perl, and Godot.
+- **`ecc-agentic-ai` (24 subagents):** Agent evaluators, multi-model architects, chief-of-staff planners, conversation/comment analyzers, ML/PyTorch specialists, and research orchestrators.
+- **`ecc-ops-business` (7 subagents):** `network-architect`, `network-config-reviewer`, `network-troubleshooter`, `homelab-architect`, `healthcare-reviewer`, `seo-specialist`, and `marketing-agent`.
+
+---
+
+## End-to-End Multi-Plugin Workflows
+
+### 1. Software Forensics → Clean-Room Architecture → Verified Rebuild
+1. **Forensics & Product Recon (`rea` + `craft-anything` + `rea-security-forensics` / `replica-recon`):** Extract verified observations, call paths, network captures, and reconstruction obligations with REA (275 tools) or Craft Anything (320 pure-Rust tools), or build a clean-room `replica/recon.md` + `features.csv` inventory.
+2. **Architecture & Design Tokens (`architecture-studio` + `system-architect` / `replica-architect` + `replica-design`):** Synthesize EventStorming catalogs, Mermaid ERDs/sequences, ADRs, SQL schemas, WCAG-checked tokens, and interactive HTML architecture diagrams.
+3. **Implementation & UI Craft (`superpowers` + `engineering-craft` + `ecc-core` + `awwwards` + `unslop` + `context7`):** Pull version-pinned docs via Context7, implement in thin TDD-verified slices, craft signature web experiences against the `awwwards` 8-phase rubric, and run `unslop` redline passes to strip AI-slop tells.
+4. **Verification, Parity & Launch (`playwright-qa` + `chrome-devtools-plugin` + `staff-code-reviewer` + `silent-failure-hunter` + `rea-security-auditor`):** Run E2E suites, profile Core Web Vitals, audit silent failures & security, and verify reconstruction coverage.
+
+### 2. Persistent Memory & Recursive Agent Harness Improvement
+1. **Capture & Recall (`claude-mem`):** Let the 5 Antigravity hooks record session work automatically; start complex follow-up tasks with `mem-search` (`search` → `timeline` → `get_observations`), use `smart-explore` before reading large files, and end long sessions with `handoff`.
+2. **Audit & Refine Your Harness (`claude-code-setup` + `harness2` + `vercel-skills`):** Analyze automation gaps via `claude-automation-recommender`, discover missing skills via `find-skills`, and iteratively optimize your rules/skills/subagents/scripts with `harness2`'s contrastive Propose–Probe–Compose loop.
+3. **Make External Apps Agent-Native (`cli-anything` + `anydoc`):** Convert office/PDF source specs to Markdown with `anydoc`, discover existing app CLIs via `cli-hub-meta-skill`, or wrap any desktop/GUI app into a stateful Click+REPL+`--json` harness using `cli-anything`.
+
+### 3. Video Production, Motion Graphics & Short-Form Editing
+- **Media Ingest & Auto-Captions (`yt-dlp-media` + `whisper-captions` + `ffmpeg-skill`):** Pull edit-ready H.264 MP4s or clipped sections via `yt-dlp`, transcribe locally to `.srt`/`.vtt`/Remotion `.captions.json`/viral 9:16 `.ass`, normalize LUFS, and validate platform delivery.
+- **HTML/GSAP & React Motion Graphics (`hyperframes` + `remotion-suite`):** Author deterministic HTML/GSAP motion graphics (`hyperframes` + ~450 `hyperframes-registry` blocks + `reverse-any-video` + `figma`) or programmatic React compositions (`remotion-suite`).
+- **Longform-to-Shorts Extraction (`claude-shorts` + `remotion-suite` + `ffmpeg-skill`):** Transcribe, score viral moments, snap audio boundaries, reframe `9:16`, render animated Remotion captions, normalize LUFS, and validate delivery.
+- **Talking-Head Reels (`ghost-editor` + `ffmpeg-skill`):** Select best takes, trim pauses, face-track captions, apply 19 named visual recipes, approve via contact sheet, and render QA-checked masters.
+- **Editorial Motion Graphics & Full Studio Pipelines (`higgsfield-studio` + `openmontage-studio` + `lemo-opuscar`):** Use `higgsfield-studio` for Vox-style cutouts & Soul ID characters, `openmontage-studio` for 12-pipeline studio orchestration, or `lemo-opuscar` for 99 zero-model code-rendered film styles.
+
+---
+
+## Verification & Maintenance
+
+```bash
+# Verify REA installation, client MCP registrations, and skill alignment
+node scripts/rea.mjs doctor --client antigravity --client gemini_cli --skill
+
+# Verify Claude-Mem hooks, Bun/uv runtime, and worker daemon health (if activated)
+npx -y claude-mem@17.1.1 doctor
+npx -y claude-mem@17.1.1 antigravity-cli status
+
+# Run companion plugin bundle tests
+node antigravity-pack/plugins/anydoc/tests/test_anydoc_bundle.mjs
+node antigravity-pack/plugins/awwwards/tests/test_awwwards_bundle.mjs
+node antigravity-pack/plugins/claude-mem/tests/test_claude_mem_bundle.mjs
+node antigravity-pack/plugins/cli-anything/tests/test_cli_anything_bundle.mjs
+node antigravity-pack/plugins/craft-anything/tests/test_craft_anything_bundle.mjs
+node antigravity-pack/plugins/harness2/tests/test_harness2_bundle.mjs
+node antigravity-pack/plugins/lemo-opuscar/tests/test_lemo_opuscar_bundle.mjs
+node antigravity-pack/plugins/unslop/tests/test_unslop_bundle.mjs
+node antigravity-pack/plugins/vercel-skills/tests/test_vercel_skills_bundle.mjs
+```
+
+---
+
+## Licensing Notes
+
+Each standalone companion plugin preserves its upstream `LICENSE` (and `NOTICE` / `CITATION.cff` where provided), separate from REA's MIT core:
+- **GNU AGPL v3.0:** `openmontage-studio`
+- **Apache-2.0:** `claude-code-setup`, `claude-mem`, `harness2`, `cli-anything`, `hyperframes`
+- **MIT / Apache-2.0 (dual):** `craft-anything`
+- **MIT (code) & CC BY-NC 4.0 (docs, with Lemomo's irrevocable permission for films you create):** `lemo-opuscar`
+- **CC BY 4.0:** `unslop` (preserving `@heydamir` attribution and `CITATION.cff`)
+- **MIT:** All remaining plugins (`rea-security-forensics`, `architecture-studio`, `engineering-craft`, `ecc-*`, `vercel-skills`, `anydoc`, `replica-suite`, `awwwards`, `playwright-qa`, `chrome-devtools-plugin`, `remotion-suite`, `ghost-editor`, `ffmpeg-skill`, `whisper-captions`, `yt-dlp-media`, `higgsfield-studio`, `claude-shorts`)
