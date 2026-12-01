@@ -29,6 +29,7 @@ const PLUGIN_NAMES = [
   "claude-code-setup",
   "claude-mem",
   "harness2",
+  "cli-anything",
   "vercel-skills",
   "anydoc",
   "replica-suite",

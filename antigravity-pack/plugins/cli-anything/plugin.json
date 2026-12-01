@@ -1,0 +1,18 @@
+{
+  "name": "cli-anything",
+  "displayName": "CLI-Anything (Make Any Software Agent-Native)",
+  "version": "0.4.0",
+  "description": "HKUDS CLI-Anything methodology and CLI-Hub discovery plugin (arXiv:2606.03854): build, refine, test, and validate stateful Python/Click CLI harnesses (with REPL, --json mode, undo/redo, preview protocol, and SKILL.md generator) for any GUI application or repo, plus discover and install community agent-native CLIs via CLI-Hub.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Build a stateful CLI-Anything harness for this GUI application or repository",
+    "Discover and preflight community agent-native CLIs or workflow matrices via cli-hub",
+    "Validate and test an existing cli-anything-<software> harness against HARNESS.md"
+  ],
+  "author": {
+    "name": "HKUDS / CLI-Anything Contributors (Packaged for REA Antigravity Pack — Apache-2.0)",
+    "url": "https://github.com/HKUDS/CLI-Anything"
+  },
+  "homepage": "https://clianything.cc/",
+  "repository": "https://github.com/HKUDS/CLI-Anything"
+}

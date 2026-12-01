@@ -10,7 +10,7 @@ This `enhanced` branch pairs **REA (`rea-agents`)** with a curated, zero-collisi
 # 1. Preview planned global Antigravity plugin & MCP runtime actions
 npm run setup:antigravity-pack -- --dry-run
 
-# 2. Install all 28 plugins & local/remote MCP runtimes into ~/.gemini/config/
+# 2. Install all 29 plugins & local/remote MCP runtimes into ~/.gemini/config/
 npm run setup:antigravity-pack
 
 # 3. Optional: Activate live Claude-Mem daemon, Antigravity hooks & MCP (provisions Bun/uv if missing)
@@ -41,6 +41,7 @@ Also add the two companion Antigravity Marketplace plugins from the Antigravity 
 | **`claude-code-setup`** | 1 | — | — | Apache-2.0 | Official Anthropic `claude-automation-recommender` (`anthropics/claude-plugins-official` v1.0.0): read-only codebase analyzer recommending tailored hooks, subagents, skills, plugins, and MCP servers |
 | **`claude-mem`** | 13 | — | `claude-mem` (via `setup-runtime.mjs`) | Apache-2.0 | Persistent cross-session memory ecosystem (`github.com/thedotmack/claude-mem` v17.1.1): 13 curated skills (`mem-search`, `how-it-works`, `request-progress`, `owner-goals`, `knowledge-agent`, `smart-explore`, `timeline-report`, `weekly-digests`, `handoff`, `standup`, `backup-setup`, `cloud-sync`, `mode-creator`) + additive Antigravity hooks/worker setup helper |
 | **`harness2`** | 1 | — | — | Apache-2.0 | Google Research recursive agent harnessing (`github.com/google-research/harness2` v0.1.0, arXiv:2610.14224): optimize the 8 editable harness components via contrastive Propose–Probe–Compose recursion and harnessing-level experience reflection, plus JobBench/LAB/WorkBuddy-Bench guides and `uv` workspace setup helper |
+| **`cli-anything`** | 2 | — | — | Apache-2.0 | HKUDS CLI-Anything (`github.com/HKUDS/CLI-Anything` v0.4.0, arXiv:2606.03854): `cli-anything` stateful Python/Click GUI-to-CLI harness builder (`HARNESS.md`, 5 command specs, 8 guides, `PREVIEW_PROTOCOL.md`, `repl_skin.py`/`preview_bundle.py`/`skill_generator.py`) + `cli-hub-meta-skill` for discovering & installing community agent-native CLIs |
 | **`vercel-skills`** | 1 | — | — | MIT | Official open agent skills CLI & discovery skill (`github.com/vercel-labs/skills` v1.9.1, `npx skills`, `skills.sh`): `find-skills` discovery plus Antigravity-native global/project skill management (`-a antigravity`) |
 | **`anydoc`** | 1 | — | — | MIT | Fast Rust document-to-Markdown converter (`github.com/firecrawl/anydoc` v0.2.5, `@firecrawl/anydoc`): `convert-documents-to-markdown` skill for Word, PowerPoint, Excel, OpenDocument, RTF, EPUB, CSV, and PDF (with optional hosted OCR) |
 | **`replica-suite`** | 11 | — | — | MIT | Clean-room app-cloning lifecycle (`replica-recon` -> `architect` -> `design` -> `build` -> `backend` -> `test` -> `diff` -> `entrepreneur` -> `brand` -> `launch` -> `deploy`) + 6 stdlib Python tools |
