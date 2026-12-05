@@ -9,6 +9,12 @@ import {
   ensureCraftAnythingRuntime,
   resolveInstalledCraftAnythingCli
 } from "./plugins/craft-anything/scripts/install-runtime.mjs";
+import {
+  SERENA_VERSION,
+  ensureSerenaRuntime,
+  getManagedSerenaPaths,
+  resolveInstalledSerenaCli
+} from "./plugins/serena/scripts/install-runtime.mjs";
 
 const args = new Set(process.argv.slice(2));
 const dryRun = args.has("--dry-run");
@@ -30,6 +36,7 @@ const PLUGIN_NAMES = [
   "claude-mem",
   "harness2",
   "cli-anything",
+  "serena",
   "vercel-skills",
   "anydoc",
   "replica-suite",
@@ -89,24 +96,32 @@ const plannedCraftAnythingCli =
     `v${CRAFT_ANYTHING_VERSION}`,
     process.platform === "win32" ? "craft-anything-cli.exe" : "craft-anything-cli"
   );
+const existingSerenaCli = resolveInstalledSerenaCli(mcpRuntimesDir);
+const { cliPath: managedSerenaCli, venvDir: managedSerenaVenv } = getManagedSerenaPaths(mcpRuntimesDir);
+const plannedSerenaCli = existingSerenaCli ?? managedSerenaCli;
 
 const planned = [
   `Install @playwright/mcp, chrome-devtools-mcp, skills & @firecrawl/anydoc in ${mcpRuntimesDir}`,
   existingCraftAnythingCli
     ? `Use existing craft-anything-cli: ${existingCraftAnythingCli}`
     : `Download & SHA-256 verify craft-anything v${CRAFT_ANYTHING_VERSION} runtime into ${path.join(mcpRuntimesDir, "craft-anything", `v${CRAFT_ANYTHING_VERSION}`)}`,
+  existingSerenaCli
+    ? `Use existing serena CLI: ${existingSerenaCli}`
+    : `Download & SHA-256 verify serena-agent v${SERENA_VERSION} into isolated Python venv ${managedSerenaVenv}`,
   ...PLUGIN_NAMES.map((name) => {
     const verb =
       name === "chrome-devtools-plugin" ||
       name === "playwright-qa" ||
       name === "ffmpeg-skill" ||
-      name === "craft-anything"
+      name === "craft-anything" ||
+      name === "serena"
         ? "Deploy/wire plugin"
         : "Deploy plugin";
     return `${verb}: ${name} -> ${path.join(targetPluginsDir, name)}`;
   }),
   `Wire ffmpeg-skill local stdio MCP using Python: ${pythonExe}`,
   `Wire craft-anything local stdio MCP: ${plannedCraftAnythingCli} mcp`,
+  `Wire serena local stdio MCP: ${plannedSerenaCli} start-mcp-server --context=antigravity --open-web-dashboard false`,
   "Wire higgsfield-studio Streamable HTTP MCP: https://mcp.higgsfield.ai/mcp"
 ];
 
@@ -173,6 +188,7 @@ function syncPluginDirectory(srcDir, destDir) {
 }
 
 const { cliPath: craftAnythingCli } = await ensureCraftAnythingRuntime(mcpRuntimesDir);
+const { cliPath: serenaCli } = await ensureSerenaRuntime(mcpRuntimesDir);
 
 for (const pluginName of PLUGIN_NAMES) {
   const srcDir = path.join(packPluginsDir, pluginName);
@@ -189,7 +205,8 @@ for (const pluginName of PLUGIN_NAMES) {
       .replaceAll("{{PLAYWRIGHT_CLI}}", playwrightCli.replaceAll("\\", "\\\\"))
       .replaceAll("{{CHROME_DEVTOOLS_CLI}}", chromeDevtoolsCli.replaceAll("\\", "\\\\"))
       .replaceAll("{{FFMPEG_SKILL_MCP_SERVER}}", ffmpegSkillMcpServer.replaceAll("\\", "\\\\"))
-      .replaceAll("{{CRAFT_ANYTHING_CLI}}", craftAnythingCli.replaceAll("\\", "\\\\"));
+      .replaceAll("{{CRAFT_ANYTHING_CLI}}", craftAnythingCli.replaceAll("\\", "\\\\"))
+      .replaceAll("{{SERENA_CLI}}", serenaCli.replaceAll("\\", "\\\\"));
     fs.writeFileSync(path.join(destDir, "mcp_config.json"), rendered, "utf8");
     fs.rmSync(templatePath, { force: true });
   }

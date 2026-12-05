@@ -1,6 +1,6 @@
 # REA Enhanced — Antigravity Companion Pack
 
-This `enhanced007` branch pairs **REA (`rea-agents` v7.0.0)** with a curated, zero-collision ecosystem of **29 Google Antigravity Plugins**, **428 Skills** (**144 active by default** + **284 on-demand**), **77 Specialist Subagents** (**20 active by default** + **57 on-demand**), **7 MCP Servers**, and **2 pre-installed local CLI runtimes** — covering reverse engineering, security auditing, persistent cross-session memory, recursive agent harnessing, GUI-to-CLI generation, clean-room architecture, full-stack TDD, award-grade UI craft, E2E browser QA, document parsing, and programmatic/agentic video production.
+This `enhanced007` branch pairs **REA (`rea-agents` v7.0.0)** with a curated, zero-collision ecosystem of **30 Google Antigravity Plugins**, **429 Skills** (**145 active by default** + **284 on-demand**), **77 Specialist Subagents** (**20 active by default** + **57 on-demand**), **8 MCP Servers**, and **2 pre-installed local CLI runtimes** — covering reverse engineering, security auditing, LSP semantic code navigation & refactoring, persistent cross-session memory, recursive agent harnessing, GUI-to-CLI generation, clean-room architecture, full-stack TDD, award-grade UI craft, E2E browser QA, document parsing, and programmatic/agentic video production.
 
 ---
 
@@ -9,10 +9,10 @@ This `enhanced007` branch pairs **REA (`rea-agents` v7.0.0)** with a curated, ze
 | Layer | Count | Active by Default | Details |
 | :--- | :---: | :---: | :--- |
 | **REA Core (`rea-agents` v7.0.0)** | 1 | Yes | `rea` MCP server (**275 MCP tools**, **217 CLI commands**, **6 prompts**, skill **v63**) + Antigravity/Gemini CLI/Claude Code/shared skill installer |
-| **Bundled Modular Plugins** | **29** | **26** (`3` on-demand) | Zero-collision packages in `antigravity-pack/plugins/` deployed to `~/.gemini/config/plugins/` |
-| **Agent Skills** | **428** | **144** (+284 on-demand) | Progressive-disclosure `SKILL.md` playbooks (loaded on demand when triggered) |
+| **Bundled Modular Plugins** | **30** | **27** (`3` on-demand) | Zero-collision packages in `antigravity-pack/plugins/` deployed to `~/.gemini/config/plugins/` |
+| **Agent Skills** | **429** | **145** (+284 on-demand) | Progressive-disclosure `SKILL.md` playbooks (loaded on demand when triggered) |
 | **Specialist Subagents** | **77** | **20** (+57 on-demand) | Dedicated role agents across security, architecture, code review, DB, QA, a11y, C#, PHP, Bengali, and polyglot/AI/ops packs |
-| **MCP Servers** | **7** | **6** (+1 opt-in) | `rea`, `craft-anything` (320 Rust tools), `playwright`, `chrome-devtools`, `ffmpeg-skill` (42 Python tools), `higgsfield-mcp` (HTTP), plus opt-in `claude-mem` (21 tools + 5 lifecycle hooks) |
+| **MCP Servers** | **8** | **7** (+1 opt-in) | `rea`, `craft-anything` (320 Rust tools), `serena` (LSP semantic coding), `playwright`, `chrome-devtools`, `ffmpeg-skill` (42 Python tools), `higgsfield-mcp` (HTTP), plus opt-in `claude-mem` (21 tools + 5 lifecycle hooks) |
 | **Local CLI Runtimes** | **2** | Yes | Pre-installed in `~/.gemini/config/mcp-runtimes`: `skills` (`v1.9.1`) and `@firecrawl/anydoc` (`v0.2.5`) |
 
 ---
@@ -23,7 +23,7 @@ This `enhanced007` branch pairs **REA (`rea-agents` v7.0.0)** with a curated, ze
 # 1. Preview planned global Antigravity plugin & MCP runtime actions (no files written)
 npm run setup:antigravity-pack -- --dry-run
 
-# 2. Install all 29 plugins & local/remote MCP/CLI runtimes into ~/.gemini/config/
+# 2. Install all 30 plugins & local/remote MCP/CLI runtimes into ~/.gemini/config/
 npm run setup:antigravity-pack
 
 # 3. Optional: Activate live Claude-Mem daemon, 5 Antigravity lifecycle hooks & MCP
@@ -80,6 +80,7 @@ Three large ECC expansion packs (`ecc-languages`, `ecc-agentic-ai`, `ecc-ops-bus
 | **`claude-mem`** | `17.1.1` | 13 | 0 | `claude-mem` (opt-in via `setup-runtime.mjs`) | Active | Apache-2.0 | Persistent cross-session memory (`github.com/thedotmack/claude-mem`): 13 curated skills + live Bun/SQLite/Chroma worker, 21 MCP tools, and 5 Antigravity lifecycle hooks |
 | **`harness2`** | `0.1.0` | 1 | 0 | `setup-harness2.mjs` (`uv` helper) | Active | Apache-2.0 | Google Research recursive agent harnessing (`github.com/google-research/harness2`, arXiv:2610.14224): 8-component contrastive Propose–Probe–Compose optimization + JobBench/LAB/WorkBuddy-Bench guides |
 | **`cli-anything`** | `0.4.0` | 2 | 0 | `cli-anything-hub` (optional `pip`) | Active | Apache-2.0 | HKUDS CLI-Anything (`github.com/HKUDS/CLI-Anything`, arXiv:2606.03854): `cli-anything` GUI-to-CLI harness builder (`HARNESS.md`, 5 commands, 8 guides, 3 Python scripts) + `cli-hub-meta-skill` |
+| **`serena`** | `2.1.0` | 1 | 0 | `serena` (stdio Python LSP) | Active | **GPL-3.0 / MIT** | Oraios Serena (`github.com/oraios/serena`): LSP-powered semantic symbol overview/search, cross-file reference tracing, atomic `replace_symbol_body` / `rename_symbol` refactoring, and project memories using `--context=antigravity` |
 | **`vercel-skills`** | `1.9.1` | 1 | 0 | `skills` CLI (in `mcp-runtimes`) | Active | MIT | Official open agent skills CLI & `find-skills` discovery workflow (`github.com/vercel-labs/skills`, `skills.sh`) with native Antigravity targeting (`-a antigravity`) |
 | **`anydoc`** | `0.2.5` | 1 | 0 | `@firecrawl/anydoc` CLI (in `mcp-runtimes`) | Active | MIT | Fast Rust document-to-Markdown converter (`github.com/firecrawl/anydoc`): `convert-documents-to-markdown` for Word, PowerPoint, Excel, OpenDocument, RTF, EPUB, CSV, and PDF |
 | **`replica-suite`** | `1.0.0` | 11 | 0 | — | Active | MIT | Clean-room app-cloning lifecycle (`replica-recon` → `architect` → `design` → `build` → `backend` → `test` → `diff` → `entrepreneur` → `brand` → `launch` → `deploy`) + 6 stdlib Python tools |
@@ -129,6 +130,7 @@ Antigravity uses **progressive disclosure**: active skills are discovered automa
 | Tool / Plugin | Where to Use | How to Use Properly |
 | :--- | :--- | :--- |
 | **`architecture-studio`** (4 skills + `system-architect` subagent) | Designing greenfield or clean-room systems from requirements or REA forensic findings, authoring ADRs, and producing shareable visual topologies | Start with `system-design` (5-phase EventStorming, Mermaid ERDs, state charts, sequence diagrams), record key decisions with `documentation-and-adrs`, and generate either static SVG maps (`layered-architecture-diagram`) or click-through animated data-packet walkthroughs (`interactive-architecture-diagram`). |
+| **`serena`** (`serena` MCP + `serena` skill) | Symbol-aware code navigation, tracing callers/references across large polyglot repos, and atomic symbol-level editing/refactoring (TypeScript, Python, Rust, Go, Java, C#, C/C++, PHP, etc.) | Call `activate_project` once per workspace session, explore with `get_symbols_overview` → `find_symbol(include_body=false)` → targeted `include_body=true` reads, trace callers via `find_referencing_symbols`, and refactor cleanly with `replace_symbol_body`, `insert_after_symbol`, and `rename_symbol`. |
 | **`engineering-craft`** (20 skills + `staff-code-reviewer`, `qa-test-engineer`, `web-perf-auditor`) | Production SDLC across frontend & backend: API contracts, incremental vertical slices, zero-downtime DB expand/contract migrations, observability, CI/CD, React/Next.js performance, and launch checklists | Use `source-driven-development` + Context7 before coding against unfamiliar SDKs; `api-and-interface-design` before defining boundaries; `vercel-react-best-practices` + `frontend-ui-engineering` for React/Next UIs; `deprecation-and-migration` for safe schema/API rollouts; `shipping-and-launch` before production deploy. |
 | **`ecc-core`** (32 skills + 15 active subagents) | Day-to-day polyglot backend/DB/desktop engineering: PostgreSQL, MySQL, Prisma, Redis, Node/NestJS/FastAPI/Django/Laravel/.NET/C#/TypeScript/Python, Docker/Kubernetes/Terraform, Windows native desktop E2E (`pywinauto`), Bengali NLP, and agent evals | Invoke stack-specific skills when writing or reviewing that layer (e.g. `postgres-patterns` + `database-reviewer` for SQL/migrations; `dotnet-patterns` + `csharp-testing` + `csharp-reviewer` for .NET; `laravel-patterns` + `laravel-tdd` + `php-reviewer` for PHP/Laravel; `bengali-nlp` + `bengali-reviewer` for Bangla Unicode/NLP; `windows-desktop-e2e` for WPF/WinForms/Win32/Qt). Use `strategic-compact` at phase boundaries on long sessions. |
 | **`ecc-languages`, `ecc-agentic-ai`, `ecc-ops-business`** *(on-demand)* | Enable temporarily when working deeply in Go/Rust/C++/Java/Kotlin/Swift/Flutter/Vue/Angular/Rails/Godot (`ecc-languages`), ML/PyTorch/evals/OSINT/research (`ecc-agentic-ai`), or networking/ClickHouse/DeFi/HIPAA/SEO/marketing (`ecc-ops-business`) | Toggle on in Plugins Manager or `~/.gemini/config/config.json`, restart Antigravity, complete the work, and toggle back off to keep your active prompt surface small and crisp. |
@@ -201,7 +203,7 @@ Delegate targeted tasks to the matching subagent instead of doing broad monolith
 ### 1. Software Forensics → Clean-Room Architecture → Verified Rebuild
 1. **Forensics & Product Recon (`rea` + `craft-anything` + `rea-security-forensics` / `replica-recon`):** Extract verified observations, call paths, network captures, and reconstruction obligations with REA (275 tools) or Craft Anything (320 pure-Rust tools), or build a clean-room `replica/recon.md` + `features.csv` inventory.
 2. **Architecture & Design Tokens (`architecture-studio` + `system-architect` / `replica-architect` + `replica-design`):** Synthesize EventStorming catalogs, Mermaid ERDs/sequences, ADRs, SQL schemas, WCAG-checked tokens, and interactive HTML architecture diagrams.
-3. **Implementation & UI Craft (`superpowers` + `engineering-craft` + `ecc-core` + `awwwards` + `unslop` + `context7`):** Pull version-pinned docs via Context7, implement in thin TDD-verified slices, craft signature web experiences against the `awwwards` 8-phase rubric, and run `unslop` redline passes to strip AI-slop tells.
+3. **Implementation & UI Craft (`superpowers` + `serena` + `engineering-craft` + `ecc-core` + `awwwards` + `unslop` + `context7`):** Pull version-pinned docs via Context7, navigate and refactor semantically with Serena's LSP tools, implement in thin TDD-verified slices, craft signature web experiences against the `awwwards` 8-phase rubric, and run `unslop` redline passes to strip AI-slop tells.
 4. **Verification, Parity & Launch (`playwright-qa` + `chrome-devtools-plugin` + `staff-code-reviewer` + `silent-failure-hunter` + `rea-security-auditor`):** Run E2E suites, profile Core Web Vitals, audit silent failures & security, and verify reconstruction coverage.
 
 ### 2. Persistent Memory & Recursive Agent Harness Improvement
@@ -236,6 +238,7 @@ node antigravity-pack/plugins/cli-anything/tests/test_cli_anything_bundle.mjs
 node antigravity-pack/plugins/craft-anything/tests/test_craft_anything_bundle.mjs
 node antigravity-pack/plugins/harness2/tests/test_harness2_bundle.mjs
 node antigravity-pack/plugins/lemo-opuscar/tests/test_lemo_opuscar_bundle.mjs
+node antigravity-pack/plugins/serena/tests/test_serena_bundle.mjs
 node antigravity-pack/plugins/unslop/tests/test_unslop_bundle.mjs
 node antigravity-pack/plugins/vercel-skills/tests/test_vercel_skills_bundle.mjs
 ```
@@ -246,6 +249,7 @@ node antigravity-pack/plugins/vercel-skills/tests/test_vercel_skills_bundle.mjs
 
 Each standalone companion plugin preserves its upstream `LICENSE` (and `NOTICE` / `CITATION.cff` where provided), separate from REA's MIT core:
 - **GNU AGPL v3.0:** `openmontage-studio`
+- **GNU GPL v3.0-or-later (SolidLSP MIT):** `serena`
 - **Apache-2.0:** `claude-code-setup`, `claude-mem`, `harness2`, `cli-anything`, `hyperframes`
 - **MIT / Apache-2.0 (dual):** `craft-anything`
 - **MIT (code) & CC BY-NC 4.0 (docs, with Lemomo's irrevocable permission for films you create):** `lemo-opuscar`

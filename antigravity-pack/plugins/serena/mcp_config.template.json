@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "serena": {
+      "command": "{{SERENA_CLI}}",
+      "args": [
+        "start-mcp-server",
+        "--context=antigravity",
+        "--open-web-dashboard",
+        "false"
+      ]
+    }
+  }
+}

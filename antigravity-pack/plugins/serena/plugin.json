@@ -1,0 +1,18 @@
+{
+  "name": "serena",
+  "displayName": "Serena (Semantic LSP Code Navigation & Refactoring)",
+  "version": "2.1.0",
+  "description": "LSP-powered semantic code retrieval, symbol-level editing, cross-file refactoring, and project memory MCP toolkit by Oraios AI (v2.1.0) using the official Antigravity context.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Activate the current workspace with Serena and map its top-level symbols",
+    "Use Serena to find all references to this symbol and safely rename it across the codebase",
+    "Onboard this repository with Serena and save key architectural memories"
+  ],
+  "author": {
+    "name": "Oraios AI & Serena Contributors (Packaged for REA Antigravity Pack — GPL-3.0-or-later / SolidLSP MIT)",
+    "url": "https://github.com/oraios/serena"
+  },
+  "homepage": "https://oraios.github.io/serena/",
+  "repository": "https://github.com/oraios/serena"
+}
