@@ -10,6 +10,13 @@ import {
   resolveInstalledCraftAnythingCli
 } from "./plugins/craft-anything/scripts/install-runtime.mjs";
 import {
+  EARSHOT_VERSION,
+  ensureEarshotRuntime,
+  findUvExecutable,
+  getManagedEarshotPaths,
+  resolveInstalledEarshotCli
+} from "./plugins/earshot/scripts/install-runtime.mjs";
+import {
   SERENA_VERSION,
   ensureSerenaRuntime,
   getManagedSerenaPaths,
@@ -44,6 +51,7 @@ const PLUGIN_NAMES = [
   "hyperframes",
   "ghost-editor",
   "ffmpeg-skill",
+  "earshot",
   "whisper-captions",
   "yt-dlp-media",
   "higgsfield-studio",
@@ -70,12 +78,10 @@ function resolvePythonExecutable() {
           { cmd: "python", prefix: [] }
         ];
 
+  const probeCode = "import sys; print(sys.executable) if sys.version_info >= (3, 10) else sys.exit(1)";
+
   for (const { cmd, prefix } of candidates) {
-    const res = spawnSync(
-      cmd,
-      [...prefix, "-c", "import sys; print(sys.executable) if sys.version_info >= (3, 10) else sys.exit(1)"],
-      { encoding: "utf8", shell: false }
-    );
+    const res = spawnSync(cmd, [...prefix, "-c", probeCode], { encoding: "utf8", shell: false });
     if (res.status === 0) {
       const exe = (res.stdout || "").trim().split(/\r?\n/).pop();
       if (exe && fs.existsSync(exe)) {
@@ -83,6 +89,28 @@ function resolvePythonExecutable() {
       }
     }
   }
+
+  // Fallback: reuse an already-installed uv-managed Python without downloading anything.
+  const uvExe = findUvExecutable();
+  if (uvExe) {
+    const uvRes = spawnSync(uvExe, ["python", "find", "--no-python-downloads", ">=3.10"], {
+      encoding: "utf8",
+      shell: false
+    });
+    if (uvRes.status === 0) {
+      const candidate = (uvRes.stdout || "").trim().split(/\r?\n/).pop();
+      if (candidate && fs.existsSync(candidate)) {
+        const verifyRes = spawnSync(candidate, ["-c", probeCode], { encoding: "utf8", shell: false });
+        if (verifyRes.status === 0) {
+          const exe = (verifyRes.stdout || "").trim().split(/\r?\n/).pop();
+          if (exe && fs.existsSync(exe)) {
+            return exe;
+          }
+        }
+      }
+    }
+  }
+
   return process.platform === "win32" ? "python" : "python3";
 }
 
@@ -99,6 +127,9 @@ const plannedCraftAnythingCli =
 const existingSerenaCli = resolveInstalledSerenaCli(mcpRuntimesDir);
 const { cliPath: managedSerenaCli, venvDir: managedSerenaVenv } = getManagedSerenaPaths(mcpRuntimesDir);
 const plannedSerenaCli = existingSerenaCli ?? managedSerenaCli;
+const existingEarshotCli = resolveInstalledEarshotCli(mcpRuntimesDir);
+const { cliPath: managedEarshotCli, venvDir: managedEarshotVenv } = getManagedEarshotPaths(mcpRuntimesDir);
+const plannedEarshotCli = existingEarshotCli ?? managedEarshotCli;
 
 const planned = [
   `Install @playwright/mcp, chrome-devtools-mcp, skills & @firecrawl/anydoc in ${mcpRuntimesDir}`,
@@ -108,13 +139,17 @@ const planned = [
   existingSerenaCli
     ? `Use existing serena CLI: ${existingSerenaCli}`
     : `Download & SHA-256 verify serena-agent v${SERENA_VERSION} into isolated Python venv ${managedSerenaVenv}`,
+  existingEarshotCli
+    ? `Use existing earshot CLI: ${existingEarshotCli}`
+    : `Download & SHA-256 verify earshot v${EARSHOT_VERSION} ([mcp]) into isolated Python venv ${managedEarshotVenv}`,
   ...PLUGIN_NAMES.map((name) => {
     const verb =
       name === "chrome-devtools-plugin" ||
       name === "playwright-qa" ||
       name === "ffmpeg-skill" ||
       name === "craft-anything" ||
-      name === "serena"
+      name === "serena" ||
+      name === "earshot"
         ? "Deploy/wire plugin"
         : "Deploy plugin";
     return `${verb}: ${name} -> ${path.join(targetPluginsDir, name)}`;
@@ -122,6 +157,7 @@ const planned = [
   `Wire ffmpeg-skill local stdio MCP using Python: ${pythonExe}`,
   `Wire craft-anything local stdio MCP: ${plannedCraftAnythingCli} mcp`,
   `Wire serena local stdio MCP: ${plannedSerenaCli} start-mcp-server --context=antigravity --open-web-dashboard false`,
+  `Wire earshot local stdio MCP: ${plannedEarshotCli} mcp (EARSHOT_THREADS=3)`,
   "Wire higgsfield-studio Streamable HTTP MCP: https://mcp.higgsfield.ai/mcp"
 ];
 
@@ -189,6 +225,7 @@ function syncPluginDirectory(srcDir, destDir) {
 
 const { cliPath: craftAnythingCli } = await ensureCraftAnythingRuntime(mcpRuntimesDir);
 const { cliPath: serenaCli } = await ensureSerenaRuntime(mcpRuntimesDir);
+const { cliPath: earshotCli } = await ensureEarshotRuntime(mcpRuntimesDir);
 
 for (const pluginName of PLUGIN_NAMES) {
   const srcDir = path.join(packPluginsDir, pluginName);
@@ -206,7 +243,8 @@ for (const pluginName of PLUGIN_NAMES) {
       .replaceAll("{{CHROME_DEVTOOLS_CLI}}", chromeDevtoolsCli.replaceAll("\\", "\\\\"))
       .replaceAll("{{FFMPEG_SKILL_MCP_SERVER}}", ffmpegSkillMcpServer.replaceAll("\\", "\\\\"))
       .replaceAll("{{CRAFT_ANYTHING_CLI}}", craftAnythingCli.replaceAll("\\", "\\\\"))
-      .replaceAll("{{SERENA_CLI}}", serenaCli.replaceAll("\\", "\\\\"));
+      .replaceAll("{{SERENA_CLI}}", serenaCli.replaceAll("\\", "\\\\"))
+      .replaceAll("{{EARSHOT_CLI}}", earshotCli.replaceAll("\\", "\\\\"));
     fs.writeFileSync(path.join(destDir, "mcp_config.json"), rendered, "utf8");
     fs.rmSync(templatePath, { force: true });
   }

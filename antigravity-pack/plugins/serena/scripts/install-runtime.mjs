@@ -35,9 +35,32 @@ export function findOnPath(binaryName) {
   return null;
 }
 
+export function findUvExecutable() {
+  const uvName = process.platform === "win32" ? "uv.exe" : "uv";
+  const onPath = findOnPath(uvName);
+  if (onPath) return onPath;
+  const userLocalUv = path.join(os.homedir(), ".local", "bin", uvName);
+  if (fs.existsSync(userLocalUv)) return userLocalUv;
+  return null;
+}
+
 export function resolveInstalledSerenaCli(mcpRuntimesDir) {
   const { cliPath } = getManagedSerenaPaths(mcpRuntimesDir);
   if (fs.existsSync(cliPath)) return cliPath;
+  return null;
+}
+
+function probePythonExecutable(cmd, prefix, probeCode) {
+  const res = spawnSync(cmd, [...prefix, "-c", probeCode], {
+    encoding: "utf8",
+    shell: false
+  });
+  if (res.status === 0) {
+    const exe = (res.stdout || "").trim().split(/\r?\n/).pop();
+    if (exe && fs.existsSync(exe)) {
+      return exe;
+    }
+  }
   return null;
 }
 
@@ -66,17 +89,26 @@ export function resolveCompatiblePython() {
     "import sys; print(sys.executable) if (3, 11) <= sys.version_info[:2] < (3, 15) else sys.exit(1)";
 
   for (const { cmd, prefix } of candidates) {
-    const res = spawnSync(cmd, [...prefix, "-c", probeCode], {
+    const found = probePythonExecutable(cmd, prefix, probeCode);
+    if (found) return found;
+  }
+
+  // Fallback: reuse an already-installed uv-managed Python without downloading anything.
+  const uvExe = findUvExecutable();
+  if (uvExe) {
+    const res = spawnSync(uvExe, ["python", "find", "--no-python-downloads", ">=3.11,<3.15"], {
       encoding: "utf8",
       shell: false
     });
     if (res.status === 0) {
-      const exe = (res.stdout || "").trim().split(/\r?\n/).pop();
-      if (exe && fs.existsSync(exe)) {
-        return exe;
+      const candidate = (res.stdout || "").trim().split(/\r?\n/).pop();
+      if (candidate && fs.existsSync(candidate)) {
+        const verified = probePythonExecutable(candidate, [], probeCode);
+        if (verified) return verified;
       }
     }
   }
+
   return null;
 }
 
@@ -137,13 +169,13 @@ export async function ensureSerenaRuntime(mcpRuntimesDir, { force = false } = {}
       fs.rmSync(venvDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 });
     }
 
+    const uvExe = findUvExecutable();
     console.log(`Creating isolated Python venv for Serena v${SERENA_VERSION} at ${venvDir}...`);
-    runChecked(pythonExe, ["-m", "venv", venvDir], "Create Serena venv");
-
-    const uvExe = findOnPath(process.platform === "win32" ? "uv.exe" : "uv");
     if (uvExe) {
+      runChecked(uvExe, ["venv", "--seed", "--python", pythonExe, venvDir], "Create Serena venv with uv");
       runChecked(uvExe, ["pip", "install", "--python", venvPython, wheelPath], "Install Serena with uv");
     } else {
+      runChecked(pythonExe, ["-m", "venv", venvDir], "Create Serena venv");
       runChecked(
         venvPython,
         ["-m", "pip", "install", "--disable-pip-version-check", "--no-input", wheelPath],

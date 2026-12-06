@@ -1,6 +1,6 @@
 # REA Enhanced — Antigravity Companion Pack
 
-This `enhanced007` branch pairs **REA (`rea-agents` v7.0.0)** with a curated, zero-collision ecosystem of **30 Google Antigravity Plugins**, **429 Skills** (**145 active by default** + **284 on-demand**), **77 Specialist Subagents** (**20 active by default** + **57 on-demand**), **8 MCP Servers**, and **2 pre-installed local CLI runtimes** — covering reverse engineering, security auditing, LSP semantic code navigation & refactoring, persistent cross-session memory, recursive agent harnessing, GUI-to-CLI generation, clean-room architecture, full-stack TDD, award-grade UI craft, E2E browser QA, document parsing, and programmatic/agentic video production.
+This `enhanced007` branch pairs **REA (`rea-agents` v7.0.0)** with a curated, zero-collision ecosystem of **31 Google Antigravity Plugins**, **431 Skills** (**147 active by default** + **284 on-demand**), **77 Specialist Subagents** (**20 active by default** + **57 on-demand**), **9 MCP Servers**, and **2 pre-installed local CLI runtimes** — covering reverse engineering, security auditing, LSP semantic code navigation & refactoring, persistent cross-session memory, recursive agent harnessing, GUI-to-CLI generation, clean-room architecture, full-stack TDD, award-grade UI craft, E2E browser QA, document parsing, procedural sound-effects & audio design, and programmatic/agentic video production.
 
 ---
 
@@ -8,11 +8,11 @@ This `enhanced007` branch pairs **REA (`rea-agents` v7.0.0)** with a curated, ze
 
 | Layer | Count | Active by Default | Details |
 | :--- | :---: | :---: | :--- |
-| **REA Core (`rea-agents` v7.0.0)** | 1 | Yes | `rea` MCP server (**275 MCP tools**, **217 CLI commands**, **6 prompts**, skill **v63**) + Antigravity/Gemini CLI/Claude Code/shared skill installer |
-| **Bundled Modular Plugins** | **30** | **27** (`3` on-demand) | Zero-collision packages in `antigravity-pack/plugins/` deployed to `~/.gemini/config/plugins/` |
-| **Agent Skills** | **429** | **145** (+284 on-demand) | Progressive-disclosure `SKILL.md` playbooks (loaded on demand when triggered) |
+| **REA Core (`rea-agents` v7.0.0)** | 1 | Yes | `rea` MCP server (**282 MCP tools**, **225 CLI commands**, **6 prompts**, skill **v63**) + Antigravity/Gemini CLI/Claude Code/shared skill installer |
+| **Bundled Modular Plugins** | **31** | **28** (`3` on-demand) | Zero-collision packages in `antigravity-pack/plugins/` deployed to `~/.gemini/config/plugins/` |
+| **Agent Skills** | **431** | **147** (+284 on-demand) | Progressive-disclosure `SKILL.md` playbooks (loaded on demand when triggered) |
 | **Specialist Subagents** | **77** | **20** (+57 on-demand) | Dedicated role agents across security, architecture, code review, DB, QA, a11y, C#, PHP, Bengali, and polyglot/AI/ops packs |
-| **MCP Servers** | **8** | **7** (+1 opt-in) | `rea`, `craft-anything` (320 Rust tools), `serena` (LSP semantic coding), `playwright`, `chrome-devtools`, `ffmpeg-skill` (42 Python tools), `higgsfield-mcp` (HTTP), plus opt-in `claude-mem` (21 tools + 5 lifecycle hooks) |
+| **MCP Servers** | **9** | **8** (+1 opt-in) | `rea`, `craft-anything` (320 Rust tools), `serena` (LSP semantic coding), `playwright`, `chrome-devtools`, `ffmpeg-skill` (42 Python tools), `earshot` (20 Python SFX/audio tools), `higgsfield-mcp` (HTTP), plus opt-in `claude-mem` (21 tools + 5 lifecycle hooks) |
 | **Local CLI Runtimes** | **2** | Yes | Pre-installed in `~/.gemini/config/mcp-runtimes`: `skills` (`v1.9.1`) and `@firecrawl/anydoc` (`v0.2.5`) |
 
 ---
@@ -23,7 +23,7 @@ This `enhanced007` branch pairs **REA (`rea-agents` v7.0.0)** with a curated, ze
 # 1. Preview planned global Antigravity plugin & MCP runtime actions (no files written)
 npm run setup:antigravity-pack -- --dry-run
 
-# 2. Install all 30 plugins & local/remote MCP/CLI runtimes into ~/.gemini/config/
+# 2. Install all 31 plugins & local/remote MCP/CLI runtimes into ~/.gemini/config/
 npm run setup:antigravity-pack
 
 # 3. Optional: Activate live Claude-Mem daemon, 5 Antigravity lifecycle hooks & MCP
@@ -92,6 +92,7 @@ Three large ECC expansion packs (`ecc-languages`, `ecc-agentic-ai`, `ecc-ops-bus
 | **`hyperframes`** | `0.9.104` | 9 | 0 | — | Active | Apache-2.0 | Official **HyperFrames by HeyGen**: HTML/CSS/GSAP deterministic motion graphics (`hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `remotion-to-hyperframes`, `reverse-any-video`, `style-sampling`, `slideshow`, `figma`) |
 | **`ghost-editor`** | `0.3.0` | 1 | 0 | — | Active | MIT | Talking-head raw footage to finished `1080x1920` reels (`github.com/kurbaitaev/ghost-editor`): take selection, pause removal, face tracking, 19 named visual style recipes, approval sheets, and render QA |
 | **`ffmpeg-skill`** | `4.3.6` | 1 | 0 | `ffmpeg-skill` (stdio Python) | Active | MIT | Local FFmpeg video/audio editor (`github.com/kajisho5/ffmpeg-skill`, 42 zero-dependency stdlib Python tools): loudness, silence removal, captions, HDR-to-SDR, platform checks |
+| **`earshot`** | `1.0.0` | 2 | 0 | `earshot` (stdio Python SFX/Audio) | Active | MIT | Procedural SFX synthesis & audio reasoning (`github.com/Leonxlnx/earshot`, 20 MCP tools): 922 catalogue designs, 99 recipe cookbook, 252-sound film bank, `earshot` + `real-sound` launch-film soundtrack toolkit, and optional CLAP/AudioSet listening models |
 | **`whisper-captions`** | `1.0.0` | 1 | 0 | — | Active | MIT | Local Whisper / `faster-whisper` / WhisperX auto-captions with bundled Python exporter for `.srt`, `.vtt`, Remotion `.captions.json`, and viral 9:16 `.ass` karaoke/pop subtitles |
 | **`yt-dlp-media`** | `1.0.0` | 1 | 0 | — | Active | MIT | Zero-API-key `yt-dlp` video, audio, subtitle, metadata, and time-range clip downloader (`--download-sections`, edit-ready H.264/MP4) with safe shell-free Python helper |
 | **`higgsfield-studio`** | `0.14.0` | 10 | 0 | `higgsfield-mcp` (Streamable HTTP) | Active | MIT | `editorial-motion-graphics` (Vox/documentary cutouts) + official Higgsfield Streamable HTTP MCP + all 9 official `higgsfield-ai/skills` (`faceless-video`, `generate`, `soul-id`, `product-photoshoot`, `brandkit`, `marketplace-cards`, `websites`, `youtube-thumbnail`, `video-explainer`) |
@@ -152,6 +153,7 @@ Antigravity uses **progressive disclosure**: active skills are discovered automa
 | **`yt-dlp-media`** | Downloading source video, audio, subtitles, metadata, or time-range clips (`--download-sections`) cleanly into edit-ready H.264/MP4 | Use its bundled shell-free Python helper for safe downloads without API keys. |
 | **`whisper-captions`** | Transcribing videos/audio locally via Whisper / `faster-whisper` / WhisperX | Export `.srt`, `.vtt`, Remotion `.captions.json`, or viral 9:16 `.ass` karaoke/pop subtitles in one pass. |
 | **`ffmpeg-skill`** (`ffmpeg-skill` MCP, 42 Python tools) | Precision local video/audio editing, silence removal, LUFS loudness normalization, subtitle burn-in, HDR-to-SDR conversion, and platform spec validation | Prefer the MCP tools over ad-hoc raw `ffmpeg` shell commands so filters, codecs, and delivery QA stay validated and reproducible. |
+| **`earshot`** (`earshot` MCP, 20 Python tools + `earshot` & `real-sound` skills) | Synthesizing UI sounds, everyday foley, ambience beds, game/arcade/film SFX sets, building missing sounds from recipes, or supervising launch-film soundtracks | Use `make` / `make_set` for single sounds or cohesive families (`ui`, `game`, `arcade`, `film`), and `real-sound` for cue-synced licensed soundtracks (pass `~/.gemini/config/mcp-runtimes/earshot/v1.0.0/Scripts/python.exe` or `bin/python` as `{{PY}}`). Run `node antigravity-pack/plugins/earshot/scripts/install-runtime.mjs --with-listen` to add optional CLAP/AudioSet listening & critique models. |
 | **`hyperframes`** (`v0.9.104`, 9 skills) | Deterministic HTML/CSS/GSAP motion graphics, launch films, explainers, charts, slideshows (`hyperframes present`), or frame-by-frame video recreation | **Always read `hyperframes` first** for the render contract; check `hyperframes-registry` (~450 ready-made blocks) before hand-coding common effects; use `reverse-any-video` to recreate a reference clip frame by frame, `style-sampling` for new episodes in a proven style, `figma` for Figma-to-motion, and `remotion-to-hyperframes` for porting animations. |
 | **`remotion-suite`** (`v4.0.545`, 13 skills) | Programmatic React/TypeScript video compositions, SaaS render pipelines, maps, animated captions, and OpenTimelineIO exports | Start with `remotion-best-practices` as router, then load only the specific sub-skill needed (`remotion-create`, `remotion-captions`, `remotion-maps`, `remotion-render`, `remotion-saas`, etc.). |
 | **`ghost-editor`** | Turning raw talking-head footage into polished `1080x1920` vertical reels | Follows take selection → pause removal → face-tracked captions → 19 named visual style recipes → visual contact-sheet approval → QA-checked render. |
@@ -213,7 +215,7 @@ Delegate targeted tasks to the matching subagent instead of doing broad monolith
 
 ### 3. Video Production, Motion Graphics & Short-Form Editing
 - **Media Ingest & Auto-Captions (`yt-dlp-media` + `whisper-captions` + `ffmpeg-skill`):** Pull edit-ready H.264 MP4s or clipped sections via `yt-dlp`, transcribe locally to `.srt`/`.vtt`/Remotion `.captions.json`/viral 9:16 `.ass`, normalize LUFS, and validate platform delivery.
-- **HTML/GSAP & React Motion Graphics (`hyperframes` + `remotion-suite`):** Author deterministic HTML/GSAP motion graphics (`hyperframes` + ~450 `hyperframes-registry` blocks + `reverse-any-video` + `figma`) or programmatic React compositions (`remotion-suite`).
+- **HTML/GSAP & React Motion Graphics (`hyperframes` + `remotion-suite` + `earshot`):** Author deterministic HTML/GSAP motion graphics (`hyperframes` + ~450 `hyperframes-registry` blocks + `reverse-any-video` + `figma`) or programmatic React compositions (`remotion-suite`), then add procedural SFX sets (`earshot`) or cue-synced licensed soundtracks (`real-sound`).
 - **Longform-to-Shorts Extraction (`claude-shorts` + `remotion-suite` + `ffmpeg-skill`):** Transcribe, score viral moments, snap audio boundaries, reframe `9:16`, render animated Remotion captions, normalize LUFS, and validate delivery.
 - **Talking-Head Reels (`ghost-editor` + `ffmpeg-skill`):** Select best takes, trim pauses, face-track captions, apply 19 named visual recipes, approve via contact sheet, and render QA-checked masters.
 - **Editorial Motion Graphics & Full Studio Pipelines (`higgsfield-studio` + `openmontage-studio` + `lemo-opuscar`):** Use `higgsfield-studio` for Vox-style cutouts & Soul ID characters, `openmontage-studio` for 12-pipeline studio orchestration, or `lemo-opuscar` for 99 zero-model code-rendered film styles.
@@ -236,6 +238,7 @@ node antigravity-pack/plugins/awwwards/tests/test_awwwards_bundle.mjs
 node antigravity-pack/plugins/claude-mem/tests/test_claude_mem_bundle.mjs
 node antigravity-pack/plugins/cli-anything/tests/test_cli_anything_bundle.mjs
 node antigravity-pack/plugins/craft-anything/tests/test_craft_anything_bundle.mjs
+node antigravity-pack/plugins/earshot/tests/test_earshot_bundle.mjs
 node antigravity-pack/plugins/harness2/tests/test_harness2_bundle.mjs
 node antigravity-pack/plugins/lemo-opuscar/tests/test_lemo_opuscar_bundle.mjs
 node antigravity-pack/plugins/serena/tests/test_serena_bundle.mjs
@@ -254,4 +257,4 @@ Each standalone companion plugin preserves its upstream `LICENSE` (and `NOTICE` 
 - **MIT / Apache-2.0 (dual):** `craft-anything`
 - **MIT (code) & CC BY-NC 4.0 (docs, with Lemomo's irrevocable permission for films you create):** `lemo-opuscar`
 - **CC BY 4.0:** `unslop` (preserving `@heydamir` attribution and `CITATION.cff`)
-- **MIT:** All remaining plugins (`rea-security-forensics`, `architecture-studio`, `engineering-craft`, `ecc-*`, `vercel-skills`, `anydoc`, `replica-suite`, `awwwards`, `playwright-qa`, `chrome-devtools-plugin`, `remotion-suite`, `ghost-editor`, `ffmpeg-skill`, `whisper-captions`, `yt-dlp-media`, `higgsfield-studio`, `claude-shorts`)
+- **MIT:** All remaining plugins (`rea-security-forensics`, `architecture-studio`, `engineering-craft`, `ecc-*`, `vercel-skills`, `anydoc`, `replica-suite`, `awwwards`, `playwright-qa`, `chrome-devtools-plugin`, `remotion-suite`, `ghost-editor`, `ffmpeg-skill`, `earshot`, `whisper-captions`, `yt-dlp-media`, `higgsfield-studio`, `claude-shorts`)

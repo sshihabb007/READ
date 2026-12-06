@@ -1,0 +1,18 @@
+{
+  "name": "earshot",
+  "displayName": "Earshot (Procedural SFX & Acoustic Audio Reasoning)",
+  "version": "1.0.0",
+  "description": "Procedural sound-effect synthesis (922 catalogue designs + recipe builder), real-sound launch-film soundtrack toolkit, and 20-tool acoustic listening/critique MCP server by Leon Lin (v1.0.0).",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Use Earshot to generate a cohesive UI sound set (taps, toggles, success, error) in sounds/",
+    "Generate three variations of a footstep on gravel with Earshot and report loudness and cleanliness",
+    "Use the real-sound workflow to plan a cue list, sound brief, and mixed soundtrack for my launch video"
+  ],
+  "author": {
+    "name": "Leon Lin (Packaged for REA Antigravity Pack — MIT)",
+    "url": "https://github.com/Leonxlnx/earshot"
+  },
+  "homepage": "https://leonxlnx.github.io/earshot-site/",
+  "repository": "https://github.com/Leonxlnx/earshot"
+}
