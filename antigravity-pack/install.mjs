@@ -16,6 +16,13 @@ import {
   getManagedEarshotPaths,
   resolveInstalledEarshotCli
 } from "./plugins/earshot/scripts/install-runtime.mjs";
+import { GEMINI_MCP_PACKAGE, GEMINI_MCP_VERSION } from "./plugins/gemini-mcp/scripts/setup-mcp.mjs";
+import {
+  GRAVITAS_VERSION,
+  ensureGravitasRuntime,
+  getManagedGravitasPaths,
+  resolveInstalledGravitasCli
+} from "./plugins/gravitas/scripts/install-runtime.mjs";
 import {
   SERENA_VERSION,
   ensureSerenaRuntime,
@@ -42,8 +49,10 @@ const PLUGIN_NAMES = [
   "claude-code-setup",
   "claude-mem",
   "harness2",
+  "gravitas",
   "cli-anything",
   "serena",
+  "gemini-mcp",
   "vercel-skills",
   "anydoc",
   "replica-suite",
@@ -130,9 +139,12 @@ const plannedSerenaCli = existingSerenaCli ?? managedSerenaCli;
 const existingEarshotCli = resolveInstalledEarshotCli(mcpRuntimesDir);
 const { cliPath: managedEarshotCli, venvDir: managedEarshotVenv } = getManagedEarshotPaths(mcpRuntimesDir);
 const plannedEarshotCli = existingEarshotCli ?? managedEarshotCli;
+const existingGravitasCli = resolveInstalledGravitasCli(mcpRuntimesDir);
+const { cliPath: managedGravitasCli, venvDir: managedGravitasVenv } = getManagedGravitasPaths(mcpRuntimesDir);
+const plannedGravitasCli = existingGravitasCli ?? managedGravitasCli;
 
 const planned = [
-  `Install @playwright/mcp, chrome-devtools-mcp, skills & @firecrawl/anydoc in ${mcpRuntimesDir}`,
+  `Install @playwright/mcp, chrome-devtools-mcp, skills, @firecrawl/anydoc & ${GEMINI_MCP_PACKAGE}@${GEMINI_MCP_VERSION} in ${mcpRuntimesDir}`,
   existingCraftAnythingCli
     ? `Use existing craft-anything-cli: ${existingCraftAnythingCli}`
     : `Download & SHA-256 verify craft-anything v${CRAFT_ANYTHING_VERSION} runtime into ${path.join(mcpRuntimesDir, "craft-anything", `v${CRAFT_ANYTHING_VERSION}`)}`,
@@ -142,6 +154,9 @@ const planned = [
   existingEarshotCli
     ? `Use existing earshot CLI: ${existingEarshotCli}`
     : `Download & SHA-256 verify earshot v${EARSHOT_VERSION} ([mcp]) into isolated Python venv ${managedEarshotVenv}`,
+  existingGravitasCli
+    ? `Use existing gravitas CLI: ${existingGravitasCli}`
+    : `Download & SHA-256 verify gravitas v${GRAVITAS_VERSION} into isolated Python venv ${managedGravitasVenv}`,
   ...PLUGIN_NAMES.map((name) => {
     const verb =
       name === "chrome-devtools-plugin" ||
@@ -158,6 +173,7 @@ const planned = [
   `Wire craft-anything local stdio MCP: ${plannedCraftAnythingCli} mcp`,
   `Wire serena local stdio MCP: ${plannedSerenaCli} start-mcp-server --context=antigravity --open-web-dashboard false`,
   `Wire earshot local stdio MCP: ${plannedEarshotCli} mcp (EARSHOT_THREADS=3)`,
+  `Provision gravitas CLI runtime: ${plannedGravitasCli} (Native hooks remain opt-in via setup-hooks.mjs)`,
   "Wire higgsfield-studio Streamable HTTP MCP: https://mcp.higgsfield.ai/mcp"
 ];
 
@@ -187,7 +203,16 @@ if (!fs.existsSync(runtimePkgPath)) {
 const npmCmd = process.platform === "win32" ? "npm.cmd" : "npm";
 const npmRes = spawnSync(
   npmCmd,
-  ["install", "--no-audit", "--no-fund", "@playwright/mcp", "chrome-devtools-mcp", "skills", "@firecrawl/anydoc"],
+  [
+    "install",
+    "--no-audit",
+    "--no-fund",
+    "@playwright/mcp",
+    "chrome-devtools-mcp",
+    "skills",
+    "@firecrawl/anydoc",
+    `${GEMINI_MCP_PACKAGE}@${GEMINI_MCP_VERSION}`
+  ],
   { cwd: mcpRuntimesDir, stdio: "inherit", shell: process.platform === "win32" }
 );
 if (npmRes.status !== 0) {
@@ -226,11 +251,38 @@ function syncPluginDirectory(srcDir, destDir) {
 const { cliPath: craftAnythingCli } = await ensureCraftAnythingRuntime(mcpRuntimesDir);
 const { cliPath: serenaCli } = await ensureSerenaRuntime(mcpRuntimesDir);
 const { cliPath: earshotCli } = await ensureEarshotRuntime(mcpRuntimesDir);
+await ensureGravitasRuntime(mcpRuntimesDir);
 
 for (const pluginName of PLUGIN_NAMES) {
   const srcDir = path.join(packPluginsDir, pluginName);
   const destDir = path.join(targetPluginsDir, pluginName);
+
+  // Preserve opt-in user activation files across reinstalls.
+  let preservedGeminiMcpConfig = null;
+  let preservedGravitasHooks = null;
+  let preservedGravitasRules = null;
+  if (pluginName === "gemini-mcp" && fs.existsSync(path.join(destDir, "mcp_config.json"))) {
+    preservedGeminiMcpConfig = fs.readFileSync(path.join(destDir, "mcp_config.json"), "utf8");
+  }
+  if (pluginName === "gravitas") {
+    const hooksPath = path.join(destDir, "hooks.json");
+    const rulesPath = path.join(destDir, "rules", "gravitas-invariants.md");
+    if (fs.existsSync(hooksPath)) preservedGravitasHooks = fs.readFileSync(hooksPath, "utf8");
+    if (fs.existsSync(rulesPath)) preservedGravitasRules = fs.readFileSync(rulesPath, "utf8");
+  }
+
   syncPluginDirectory(srcDir, destDir);
+
+  if (preservedGeminiMcpConfig !== null) {
+    fs.writeFileSync(path.join(destDir, "mcp_config.json"), preservedGeminiMcpConfig, "utf8");
+  }
+  if (preservedGravitasHooks !== null) {
+    fs.writeFileSync(path.join(destDir, "hooks.json"), preservedGravitasHooks, "utf8");
+  }
+  if (preservedGravitasRules !== null) {
+    fs.mkdirSync(path.join(destDir, "rules"), { recursive: true });
+    fs.writeFileSync(path.join(destDir, "rules", "gravitas-invariants.md"), preservedGravitasRules, "utf8");
+  }
 
   const templatePath = path.join(destDir, "mcp_config.template.json");
   if (fs.existsSync(templatePath)) {
@@ -251,8 +303,10 @@ for (const pluginName of PLUGIN_NAMES) {
 }
 
 console.log(`\nSuccessfully installed all ${PLUGIN_NAMES.length} REA Enhanced Antigravity plugins!`);
-console.log("Optional live cross-session memory daemon (Bun + Antigravity hooks + MCP):");
-console.log("  - node antigravity-pack/plugins/claude-mem/scripts/setup-runtime.mjs");
+console.log("Optional opt-in activations:");
+console.log("  - Claude-Mem live daemon & hooks:  node antigravity-pack/plugins/claude-mem/scripts/setup-runtime.mjs");
+console.log("  - Gemini MCP (needs GEMINI_API_KEY): node antigravity-pack/plugins/gemini-mcp/scripts/setup-mcp.mjs --enable --preset full");
+console.log("  - GRAVITAS Native enforcement hooks: node antigravity-pack/plugins/gravitas/scripts/setup-hooks.mjs --enable");
 console.log("Recommended Marketplace plugins to enable alongside this pack:");
 console.log("  - Superpowers (antigravity-plugins-partners/plugin/superpowers)");
 console.log("  - Context7    (antigravity-plugins-partners/plugin/context7)");

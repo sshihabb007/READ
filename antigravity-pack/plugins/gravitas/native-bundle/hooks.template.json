@@ -1,0 +1,49 @@
+{
+  "gravitas-runtime": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "\"{{GRAVITAS_PYTHON}}\" \"{{GRAVITAS_SCRIPTS_DIR}}/session_start.py\"",
+        "timeout": 10
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"{{GRAVITAS_PYTHON}}\" \"{{GRAVITAS_SCRIPTS_DIR}}/pre_tool.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"{{GRAVITAS_PYTHON}}\" \"{{GRAVITAS_SCRIPTS_DIR}}/post_tool.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostInvocation": [
+      {
+        "type": "command",
+        "command": "\"{{GRAVITAS_PYTHON}}\" \"{{GRAVITAS_SCRIPTS_DIR}}/post_invocation.py\"",
+        "timeout": 15
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "\"{{GRAVITAS_PYTHON}}\" \"{{GRAVITAS_SCRIPTS_DIR}}/stop_gate.py\"",
+        "timeout": 10
+      }
+    ]
+  }
+}

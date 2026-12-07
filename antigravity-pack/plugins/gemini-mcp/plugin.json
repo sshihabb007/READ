@@ -1,0 +1,18 @@
+{
+  "name": "gemini-mcp",
+  "displayName": "Gemini MCP (RLabs Gemini 3 Multimodal & Research Server)",
+  "version": "0.8.1",
+  "description": "RLabs Gemini 3 MCP server (@rlabs-inc/gemini-mcp v0.8.1) with 34 tools across 18 groups: Deep Research, 4K image generation & multi-turn editing, Veo video generation, 30-voice TTS/dialogue, Google Search grounding, YouTube & document analysis, URL context, Python code execution, context caching, and token counting (opt-in MCP requiring GEMINI_API_KEY).",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Enable the gemini-mcp server with the research preset and run a grounded deep-research report with citations",
+    "Use gemini-mcp to generate a 2K 16:9 concept image and iteratively refine it in a multi-turn edit session",
+    "Analyze a YouTube video or PDF/DOCX document using gemini-mcp and extract structured tables"
+  ],
+  "author": {
+    "name": "RLabs-Inc (Packaged for REA Antigravity Pack — MIT)",
+    "url": "https://github.com/rlabs-inc/gemini-mcp"
+  },
+  "homepage": "https://github.com/rlabs-inc/gemini-mcp",
+  "repository": "https://github.com/rlabs-inc/gemini-mcp"
+}

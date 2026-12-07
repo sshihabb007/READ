@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "gemini-mcp": {
+      "command": "{{NODE_EXE}}",
+      "args": ["{{GEMINI_MCP_CLI}}"],
+      "env": {
+        "GEMINI_TOOL_PRESET": "{{GEMINI_TOOL_PRESET}}",
+        "QUIET": "true"
+      }
+    }
+  }
+}

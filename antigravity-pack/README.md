@@ -1,6 +1,6 @@
 # REA Enhanced — Antigravity Companion Pack
 
-This `enhanced007` branch pairs **REA (`rea-agents` v7.0.0)** with a curated, zero-collision ecosystem of **31 Google Antigravity Plugins**, **431 Skills** (**147 active by default** + **284 on-demand**), **77 Specialist Subagents** (**20 active by default** + **57 on-demand**), **9 MCP Servers**, and **2 pre-installed local CLI runtimes** — covering reverse engineering, security auditing, LSP semantic code navigation & refactoring, persistent cross-session memory, recursive agent harnessing, GUI-to-CLI generation, clean-room architecture, full-stack TDD, award-grade UI craft, E2E browser QA, document parsing, procedural sound-effects & audio design, and programmatic/agentic video production.
+This `enhanced007` branch pairs **REA (`rea-agents` v7.0.0)** with a curated, zero-collision ecosystem of **33 Google Antigravity Plugins**, **434 Skills** (**150 active by default** + **284 on-demand**), **80 Specialist Subagents** (**23 active by default** + **57 on-demand**), **10 MCP Servers**, and **4 pre-installed local CLI runtimes** — covering reverse engineering, security auditing, LSP semantic code navigation & refactoring, persistent cross-session memory, evidence-backed reliability runtime & recursive agent harnessing, Gemini 3 multimodal research, GUI-to-CLI generation, clean-room architecture, full-stack TDD, award-grade UI craft, E2E browser QA, document parsing, procedural sound-effects & audio design, and programmatic/agentic video production.
 
 ---
 
@@ -9,11 +9,11 @@ This `enhanced007` branch pairs **REA (`rea-agents` v7.0.0)** with a curated, ze
 | Layer | Count | Active by Default | Details |
 | :--- | :---: | :---: | :--- |
 | **REA Core (`rea-agents` v7.0.0)** | 1 | Yes | `rea` MCP server (**282 MCP tools**, **225 CLI commands**, **6 prompts**, skill **v63**) + Antigravity/Gemini CLI/Claude Code/shared skill installer |
-| **Bundled Modular Plugins** | **31** | **28** (`3` on-demand) | Zero-collision packages in `antigravity-pack/plugins/` deployed to `~/.gemini/config/plugins/` |
-| **Agent Skills** | **431** | **147** (+284 on-demand) | Progressive-disclosure `SKILL.md` playbooks (loaded on demand when triggered) |
-| **Specialist Subagents** | **77** | **20** (+57 on-demand) | Dedicated role agents across security, architecture, code review, DB, QA, a11y, C#, PHP, Bengali, and polyglot/AI/ops packs |
-| **MCP Servers** | **9** | **8** (+1 opt-in) | `rea`, `craft-anything` (320 Rust tools), `serena` (LSP semantic coding), `playwright`, `chrome-devtools`, `ffmpeg-skill` (42 Python tools), `earshot` (20 Python SFX/audio tools), `higgsfield-mcp` (HTTP), plus opt-in `claude-mem` (21 tools + 5 lifecycle hooks) |
-| **Local CLI Runtimes** | **2** | Yes | Pre-installed in `~/.gemini/config/mcp-runtimes`: `skills` (`v1.9.1`) and `@firecrawl/anydoc` (`v0.2.5`) |
+| **Bundled Modular Plugins** | **33** | **30** (`3` on-demand) | Zero-collision packages in `antigravity-pack/plugins/` deployed to `~/.gemini/config/plugins/` |
+| **Agent Skills** | **434** | **150** (+284 on-demand) | Progressive-disclosure `SKILL.md` playbooks (loaded on demand when triggered) |
+| **Specialist Subagents** | **80** | **23** (+57 on-demand) | Dedicated role agents across security, architecture, code review, verification/impact auditing, DB, QA, a11y, C#, PHP, Bengali, and polyglot/AI/ops packs |
+| **MCP Servers** | **10** | **8** (+2 opt-in) | `rea`, `craft-anything` (320 Rust tools), `serena` (LSP semantic coding), `playwright`, `chrome-devtools`, `ffmpeg-skill` (42 Python tools), `earshot` (20 Python SFX/audio tools), `higgsfield-mcp` (HTTP), plus opt-in `claude-mem` (21 tools + 5 lifecycle hooks) & `gemini-mcp` (34 Gemini 3 multimodal/research tools) |
+| **Local CLI Runtimes** | **4** | Yes | Pre-installed in `~/.gemini/config/mcp-runtimes`: `skills` (`v1.9.1`), `@firecrawl/anydoc` (`v0.2.5`), `@rlabs-inc/gemini-mcp` (`v0.8.1`), and `gravitas` (`v4.0.0` isolated Python venv) |
 
 ---
 
@@ -23,7 +23,7 @@ This `enhanced007` branch pairs **REA (`rea-agents` v7.0.0)** with a curated, ze
 # 1. Preview planned global Antigravity plugin & MCP runtime actions (no files written)
 npm run setup:antigravity-pack -- --dry-run
 
-# 2. Install all 31 plugins & local/remote MCP/CLI runtimes into ~/.gemini/config/
+# 2. Install all 33 plugins & local/remote MCP/CLI runtimes into ~/.gemini/config/
 npm run setup:antigravity-pack
 
 # 3. Optional: Activate live Claude-Mem daemon, 5 Antigravity lifecycle hooks & MCP
@@ -31,11 +31,19 @@ npm run setup:antigravity-pack
 node antigravity-pack/plugins/claude-mem/scripts/setup-runtime.mjs --dry-run
 node antigravity-pack/plugins/claude-mem/scripts/setup-runtime.mjs
 
-# 4. Optional: Provision local Google Research Harness² Python 3.12 demo workspace
+# 4. Optional: Activate Gemini MCP (requires GEMINI_API_KEY in OS env; presets: minimal|text|image|research|media|full)
+node antigravity-pack/plugins/gemini-mcp/scripts/setup-mcp.mjs --dry-run --preset research
+node antigravity-pack/plugins/gemini-mcp/scripts/setup-mcp.mjs --enable --preset full
+
+# 5. Optional: Activate GRAVITAS Native enforcement hooks (PreToolUse/PostToolUse/Stop + always-on invariants)
+node antigravity-pack/plugins/gravitas/scripts/setup-hooks.mjs --dry-run
+node antigravity-pack/plugins/gravitas/scripts/setup-hooks.mjs --enable
+
+# 6. Optional: Provision local Google Research Harness² Python 3.12 demo workspace
 node antigravity-pack/plugins/harness2/skills/harness2/scripts/setup-harness2.mjs --dry-run
 node antigravity-pack/plugins/harness2/skills/harness2/scripts/setup-harness2.mjs
 
-# 5. Build REA & register REA MCP + skill with Antigravity (and detected clients)
+# 7. Build REA & register REA MCP + skill with Antigravity (and detected clients)
 npm run build:cached
 node scripts/rea.mjs setup --client antigravity --skill-client antigravity --skill
 ```
@@ -79,8 +87,10 @@ Three large ECC expansion packs (`ecc-languages`, `ecc-agentic-ai`, `ecc-ops-bus
 | **`claude-code-setup`** | `1.0.0` | 1 | 0 | — | Active | Apache-2.0 | Official Anthropic `claude-automation-recommender` (`anthropics/claude-plugins-official`): read-only codebase analyzer recommending tailored hooks, subagents, skills, plugins, and MCP servers |
 | **`claude-mem`** | `17.1.1` | 13 | 0 | `claude-mem` (opt-in via `setup-runtime.mjs`) | Active | Apache-2.0 | Persistent cross-session memory (`github.com/thedotmack/claude-mem`): 13 curated skills + live Bun/SQLite/Chroma worker, 21 MCP tools, and 5 Antigravity lifecycle hooks |
 | **`harness2`** | `0.1.0` | 1 | 0 | `setup-harness2.mjs` (`uv` helper) | Active | Apache-2.0 | Google Research recursive agent harnessing (`github.com/google-research/harness2`, arXiv:2610.14224): 8-component contrastive Propose–Probe–Compose optimization + JobBench/LAB/WorkBuddy-Bench guides |
+| **`gravitas`** | `4.0.0` | 2 | 3 | `gravitas` CLI venv + opt-in hooks | Active | MIT | Evidence-backed agent reliability runtime (`github.com/udaysharmadev/Gravitas`): 6 invariants, task contracts, `gravitas` + `gravitas-highstakes` skills, `impact-auditor`/`investigator`/`verifier` subagents, and opt-in Native hooks (`setup-hooks.mjs`) |
 | **`cli-anything`** | `0.4.0` | 2 | 0 | `cli-anything-hub` (optional `pip`) | Active | Apache-2.0 | HKUDS CLI-Anything (`github.com/HKUDS/CLI-Anything`, arXiv:2606.03854): `cli-anything` GUI-to-CLI harness builder (`HARNESS.md`, 5 commands, 8 guides, 3 Python scripts) + `cli-hub-meta-skill` |
 | **`serena`** | `2.1.0` | 1 | 0 | `serena` (stdio Python LSP) | Active | **GPL-3.0 / MIT** | Oraios Serena (`github.com/oraios/serena`): LSP-powered semantic symbol overview/search, cross-file reference tracing, atomic `replace_symbol_body` / `rename_symbol` refactoring, and project memories using `--context=antigravity` |
+| **`gemini-mcp`** | `0.8.1` | 1 | 0 | `gemini-mcp` (opt-in via `setup-mcp.mjs`) | Active | MIT | RLabs Gemini 3 multimodal & research MCP (`github.com/rlabs-inc/gemini-mcp`, 34 tools / 18 groups): Deep Research, 4K Nano Banana Pro image gen/edit, Veo video, 30-voice TTS, YouTube/PDF/URL analysis, Google Search, Python exec, context caching |
 | **`vercel-skills`** | `1.9.1` | 1 | 0 | `skills` CLI (in `mcp-runtimes`) | Active | MIT | Official open agent skills CLI & `find-skills` discovery workflow (`github.com/vercel-labs/skills`, `skills.sh`) with native Antigravity targeting (`-a antigravity`) |
 | **`anydoc`** | `0.2.5` | 1 | 0 | `@firecrawl/anydoc` CLI (in `mcp-runtimes`) | Active | MIT | Fast Rust document-to-Markdown converter (`github.com/firecrawl/anydoc`): `convert-documents-to-markdown` for Word, PowerPoint, Excel, OpenDocument, RTF, EPUB, CSV, and PDF |
 | **`replica-suite`** | `1.0.0` | 11 | 0 | — | Active | MIT | Clean-room app-cloning lifecycle (`replica-recon` → `architect` → `design` → `build` → `backend` → `test` → `diff` → `entrepreneur` → `brand` → `launch` → `deploy`) + 6 stdlib Python tools |
@@ -121,6 +131,8 @@ Antigravity uses **progressive disclosure**: active skills are discovered automa
 | :--- | :--- | :--- |
 | **`claude-mem`** (13 skills + `claude-mem` MCP 21 tools + 5 Antigravity hooks) | Recalling decisions/fixes across past sessions, building project knowledge corpora, generating session handoffs or development timeline reports, and AST-level token-saving code search | **Always follow the 3-step `mem-search` workflow:** `search` (compact ~50–100 token index) → `timeline` (chronological context) → `get_observations(ids=[...])` (fetch full details **only** for filtered IDs; reach for `get_tool_uses` only when exact raw output is required). Save durable decisions via `save_memory`. Use `smart-explore` for tree-sitter AST outlines before reading huge files, `handoff` to generate `HANDOFF.md`, `standup` to compare worktrees/branches, `timeline-report` / `weekly-digests` for history summaries, and `backup-setup` for SQLite DB snapshots. |
 | **`harness2`** (`harness2` skill + `setup-harness2.mjs`) | Systematically improving an agent's prompts, rules, skills, subagents, tools, and plugins **without changing model weights**, or running Google Research's JobBench / LAB / WorkBuddy-Bench experiments | Audit along the **8 editable components** (`system prompt`, `guardrails`, `memory`, `skills`, `tool guidance`, `scripts`, `subagents`, `plugins`). Run **Propose → Probe → Compose** splitting invariant edits (`inv`) from domain edits (`dom`) under the omitted-is-inherited patch contract, using parallel mode (`--mode parallel`) to explore wider or sequential mode (`--mode sequential`) to refine deeper, then persist lessons via experience reflection. Always preview benchmark runs with `--dry-run` first; run full benchmarks in Linux/WSL2. |
+| **`gravitas`** (`gravitas` + `gravitas-highstakes` skills + 3 subagents + `gravitas` CLI + opt-in hooks) | High-discipline engineering tasks requiring explicit write-scope contracts, caller/impact reconnaissance before editing, fresh validator receipts (`gravitas proof`), and Tier-2 checkpoints on irreversible migrations/deletions | Core skills, `impact-auditor`/`investigator`/`verifier` subagents, and the isolated `gravitas` CLI (`~/.gemini/config/mcp-runtimes/gravitas/v4.0.0/`) work out of the box without blocking casual chats. Enable mechanical `PreToolUse`/`PostToolUse`/`Stop` enforcement hooks anytime via `node antigravity-pack/plugins/gravitas/scripts/setup-hooks.mjs --enable` (and revert with `--disable`). |
+| **`gemini-mcp`** (`gemini-mcp` skill + opt-in 34-tool Node.js MCP server) | Gemini 3 Deep Research with citations, 4K Nano Banana Pro image generation & multi-turn editing, Veo 2.0 video generation, 30-voice TTS/dialogue, YouTube timestamp analysis, PDF/DOCX extraction, URL comparison, Google Search grounding, Python code exec, and context caching | Set `GEMINI_API_KEY` in your OS environment, then activate with a lean preset (`minimal`, `text`, `image`, `research`, `media`, or `full`) via `node antigravity-pack/plugins/gemini-mcp/scripts/setup-mcp.mjs --enable --preset research` and restart Antigravity. |
 | **`cli-anything`** (`cli-anything` + `cli-hub-meta-skill`) | Turning any desktop/GUI software or source repo into a stateful, agent-native Python Click CLI (`cli-anything-<app>`), or discovering & installing prebuilt community CLIs (Blender, GIMP, Audacity, QGIS, Calibre, ComfyUI, etc.) | For building a harness, give a **local path or GitHub repo URL** (not just an app name) — the skill follows vendored `references/HARNESS.md` through source analysis, architecture (`<APP>.md`), Click+REPL+`--json` implementation, locked session writes, `TEST.md` + real-backend E2E tests, and packaged `SKILL.md` generation. For installing existing CLIs, install `pip install cli-anything-hub`, run `cli-hub search <topic>`, and always **preflight before installing** workflow matrices (`cli-hub matrix preflight <matrix> --json` → scoped `--capability` install). |
 | **`claude-code-setup`** (`claude-automation-recommender`) | Onboarding a repo or auditing what hooks, subagents, skills, plugins, and MCP servers would save the most time | Invoke on any repo root ("Recommend automations for this codebase") — runs read-only analysis and suggests targeted automations without mutating files. |
 | **`vercel-skills`** (`find-skills` + pre-installed `skills` CLI) | Discovering trusted community Agent Skills from [skills.sh](https://skills.sh) or scaffolding new skills | Ask "find a skill for X" to trigger `find-skills` (verifies install counts, official publishers, and stars before recommending). For Antigravity installs, pass `-a antigravity` (e.g. `npx skills add <owner/repo@skill> -a antigravity -g` installs to `~/.gemini/config/skills`, or omit `-g` for workspace `.agents/skills`). |
@@ -164,11 +176,11 @@ Antigravity uses **progressive disclosure**: active skills are discovered automa
 
 ---
 
-## Specialist Subagent Roster (20 Active + 57 On-Demand)
+## Specialist Subagent Roster (23 Active + 57 On-Demand)
 
 Delegate targeted tasks to the matching subagent instead of doing broad monolithic passes in one context:
 
-### Active by Default (20 Subagents)
+### Active by Default (23 Subagents)
 
 | Subagent | Plugin | When to Invoke |
 | :--- | :--- | :--- |
@@ -192,6 +204,9 @@ Delegate targeted tasks to the matching subagent instead of doing broad monolith
 | **`csharp-reviewer`** | `ecc-core` | .NET/C# conventions, nullable reference types, async/DI safety, security, and performance |
 | **`php-reviewer`** | `ecc-core` | PHP PSR-12 compliance, type safety, Eloquent/Laravel security, and performance |
 | **`bengali-reviewer`** | `ecc-core` | Bengali (Bangla) Unicode normalization (NFC), conjunct handling, and script-aware i18n/NLP reviews |
+| **`impact-auditor`** | `gravitas` | Read-only blast-radius audit of public API changes, shared abstractions, caller graphs, and required verification scope |
+| **`investigator`** | `gravitas` | Read-only deep reconnaissance mapping entry points, dependency graphs, tests, and conventions before editing |
+| **`verifier`** | `gravitas` | Independent adversarial read+test-only verification emitting criterion-by-criterion `VERDICT: PASS` / `FAIL` receipts |
 
 ### On-Demand Subagents (57 Total — Enable Plugin When Needed)
 - **`ecc-languages` (26 subagents):** Dedicated reviewers & build resolvers for Go, Rust, C++, Java/Spring/Quarkus, Kotlin, Swift/Apple, Flutter/Dart, Django, FastAPI, Rails, Vue/Nuxt/Angular, F#, Perl, and Godot.
@@ -210,8 +225,8 @@ Delegate targeted tasks to the matching subagent instead of doing broad monolith
 
 ### 2. Persistent Memory & Recursive Agent Harness Improvement
 1. **Capture & Recall (`claude-mem`):** Let the 5 Antigravity hooks record session work automatically; start complex follow-up tasks with `mem-search` (`search` → `timeline` → `get_observations`), use `smart-explore` before reading large files, and end long sessions with `handoff`.
-2. **Audit & Refine Your Harness (`claude-code-setup` + `harness2` + `vercel-skills`):** Analyze automation gaps via `claude-automation-recommender`, discover missing skills via `find-skills`, and iteratively optimize your rules/skills/subagents/scripts with `harness2`'s contrastive Propose–Probe–Compose loop.
-3. **Make External Apps Agent-Native (`cli-anything` + `anydoc`):** Convert office/PDF source specs to Markdown with `anydoc`, discover existing app CLIs via `cli-hub-meta-skill`, or wrap any desktop/GUI app into a stateful Click+REPL+`--json` harness using `cli-anything`.
+2. **Audit & Refine Your Harness (`claude-code-setup` + `harness2` + `gravitas` + `vercel-skills`):** Analyze automation gaps via `claude-automation-recommender`, discover missing skills via `find-skills`, enforce task contracts & fresh evidence receipts with `gravitas` (`impact-auditor` / `investigator` / `verifier`), and iteratively optimize your rules/skills/subagents/scripts with `harness2`'s contrastive Propose–Probe–Compose loop.
+3. **Research, Multimodal Media & External Apps (`gemini-mcp` + `cli-anything` + `anydoc`):** Run grounded Gemini 3 Deep Research / YouTube / 4K image / Veo / TTS flows via opt-in `gemini-mcp`, convert office/PDF source specs to Markdown with `anydoc`, discover existing app CLIs via `cli-hub-meta-skill`, or wrap any desktop/GUI app into a stateful Click+REPL+`--json` harness using `cli-anything`.
 
 ### 3. Video Production, Motion Graphics & Short-Form Editing
 - **Media Ingest & Auto-Captions (`yt-dlp-media` + `whisper-captions` + `ffmpeg-skill`):** Pull edit-ready H.264 MP4s or clipped sections via `yt-dlp`, transcribe locally to `.srt`/`.vtt`/Remotion `.captions.json`/viral 9:16 `.ass`, normalize LUFS, and validate platform delivery.
@@ -239,6 +254,8 @@ node antigravity-pack/plugins/claude-mem/tests/test_claude_mem_bundle.mjs
 node antigravity-pack/plugins/cli-anything/tests/test_cli_anything_bundle.mjs
 node antigravity-pack/plugins/craft-anything/tests/test_craft_anything_bundle.mjs
 node antigravity-pack/plugins/earshot/tests/test_earshot_bundle.mjs
+node antigravity-pack/plugins/gemini-mcp/tests/test_gemini_mcp_bundle.mjs
+node antigravity-pack/plugins/gravitas/tests/test_gravitas_bundle.mjs
 node antigravity-pack/plugins/harness2/tests/test_harness2_bundle.mjs
 node antigravity-pack/plugins/lemo-opuscar/tests/test_lemo_opuscar_bundle.mjs
 node antigravity-pack/plugins/serena/tests/test_serena_bundle.mjs
@@ -257,4 +274,4 @@ Each standalone companion plugin preserves its upstream `LICENSE` (and `NOTICE` 
 - **MIT / Apache-2.0 (dual):** `craft-anything`
 - **MIT (code) & CC BY-NC 4.0 (docs, with Lemomo's irrevocable permission for films you create):** `lemo-opuscar`
 - **CC BY 4.0:** `unslop` (preserving `@heydamir` attribution and `CITATION.cff`)
-- **MIT:** All remaining plugins (`rea-security-forensics`, `architecture-studio`, `engineering-craft`, `ecc-*`, `vercel-skills`, `anydoc`, `replica-suite`, `awwwards`, `playwright-qa`, `chrome-devtools-plugin`, `remotion-suite`, `ghost-editor`, `ffmpeg-skill`, `earshot`, `whisper-captions`, `yt-dlp-media`, `higgsfield-studio`, `claude-shorts`)
+- **MIT:** All remaining plugins (`rea-security-forensics`, `architecture-studio`, `engineering-craft`, `ecc-*`, `gravitas`, `gemini-mcp`, `vercel-skills`, `anydoc`, `replica-suite`, `awwwards`, `playwright-qa`, `chrome-devtools-plugin`, `remotion-suite`, `ghost-editor`, `ffmpeg-skill`, `earshot`, `whisper-captions`, `yt-dlp-media`, `higgsfield-studio`, `claude-shorts`)

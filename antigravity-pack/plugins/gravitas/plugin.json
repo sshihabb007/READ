@@ -1,0 +1,18 @@
+{
+  "name": "gravitas",
+  "displayName": "GRAVITAS (Evidence-Backed Agent Reliability Runtime)",
+  "version": "4.0.0",
+  "description": "Model-agnostic reliability runtime for coding agents (v4.0.0, MIT): 6 invariants, task contracts, adaptive risk planning (gravitas CLI), 2 skills (gravitas, gravitas-highstakes), 3 read-only/adversarial subagents (impact-auditor, investigator, verifier), and opt-in Antigravity enforcement hooks.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Use the gravitas skill to create a scoped task contract, inspect callers first, and verify with fresh evidence",
+    "Delegate to impact-auditor and investigator to map the blast radius before editing this shared module",
+    "Run the gravitas-highstakes checkpoint protocol before applying this schema migration or production config change"
+  ],
+  "author": {
+    "name": "GRAVITAS Contributors (Packaged for REA Antigravity Pack — MIT)",
+    "url": "https://github.com/udaysharmadev/Gravitas"
+  },
+  "homepage": "https://github.com/udaysharmadev/Gravitas",
+  "repository": "https://github.com/udaysharmadev/Gravitas"
+}
