@@ -29,6 +29,7 @@ const EXPECTED_SKILLS = [
   "geo-report",
   "geo-report-pdf",
   "geo-schema",
+  "geo-seo-master",
   "geo-technical",
   "geo-update"
 ];
@@ -80,7 +81,7 @@ test("manifest, logo, MIT LICENSE, README, requirements, schemas, templates, and
   assert.match(licenseText, /Zubair Trabzada/);
 });
 
-test("all 16 GEO skills and 5 parallel subagents have valid YAML frontmatter and Antigravity paths", () => {
+test("all 17 GEO skills and 5 parallel subagents have valid YAML frontmatter and Antigravity paths", () => {
   for (const skillName of EXPECTED_SKILLS) {
     const skillPath = path.join(PLUGIN_ROOT, "skills", skillName, "SKILL.md");
     assert.ok(fs.existsSync(skillPath), `missing skill ${skillName}`);

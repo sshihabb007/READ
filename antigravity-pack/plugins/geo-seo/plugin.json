@@ -2,7 +2,7 @@
   "name": "geo-seo",
   "displayName": "GEO-SEO (AI Search & Generative Engine Optimization Suite)",
   "version": "1.0.0",
-  "description": "GEO-first, SEO-supported AI search optimization suite (zubair-trabzada/geo-seo-claude, MIT): 16 skills (geo router + 15 specialized audit, citability, AI crawler, llms.txt, brand mention, platform optimizer, schema, technical, content, report/PDF, and CRM prospect/proposal/compare skills), 5 parallel audit subagents, JSON-LD templates, and isolated Python analysis scripts.",
+  "description": "GEO-first, SEO-supported AI search optimization suite (zubair-trabzada/geo-seo-claude, MIT) + standalone geo-seo-master playbook: 17 skills (geo router, geo-seo-master dual-runtime Web+AI master playbook, + 15 specialized audit, citability, AI crawler, llms.txt, brand mention, platform optimizer, schema, technical, content, report/PDF, and CRM prospect/proposal/compare skills), 5 parallel audit subagents, JSON-LD templates, and isolated Python analysis scripts.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Run a full GEO + SEO audit on https://example.com using geo-audit and its 5 parallel subagents",

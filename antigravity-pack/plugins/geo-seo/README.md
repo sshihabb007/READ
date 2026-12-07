@@ -1,11 +1,11 @@
 # GEO-SEO — AI Search & Generative Engine Optimization Suite Plugin
 
-Packages [zubair-trabzada/geo-seo-claude](https://github.com/zubair-trabzada/geo-seo-claude) (pinned commit `989cae01e8eb`, MIT) as a standalone Google Antigravity plugin with 16 skills, 5 parallel audit subagents, JSON-LD & HTML/PDF report templates, white-label brand config, and an isolated Python helper virtual environment.
+Packages [zubair-trabzada/geo-seo-claude](https://github.com/zubair-trabzada/geo-seo-claude) (pinned commit `989cae01e8eb`, MIT) plus the standalone dual-runtime **`geo-seo-master`** 2026 Web + AI Search Engineering playbook as a standalone Google Antigravity plugin with 17 skills, 5 parallel audit subagents, JSON-LD & HTML/PDF report templates, white-label brand config, and an isolated Python helper virtual environment.
 
 ## What Is Included
 
-- **16 Skills (`skills/geo` + 15 `skills/geo-*`)**:
-  - `geo` (main orchestrator router), `geo-audit`, `geo-citability`, `geo-crawlers`, `geo-llmstxt`, `geo-brand-mentions`, `geo-platform-optimizer`, `geo-schema`, `geo-technical`, `geo-content`, `geo-report`, `geo-report-pdf`, `geo-prospect`, `geo-proposal`, `geo-compare`, `geo-update`.
+- **17 Skills (`skills/geo`, `skills/geo-seo-master` + 15 `skills/geo-*`)**:
+  - `geo` (main orchestrator router), `geo-seo-master` (standalone 6-pillar, 7-surface Web + AI master playbook — also directly uploadable as a Google Gemini Gem Knowledge file), `geo-audit`, `geo-citability`, `geo-crawlers`, `geo-llmstxt`, `geo-brand-mentions`, `geo-platform-optimizer`, `geo-schema`, `geo-technical`, `geo-content`, `geo-report`, `geo-report-pdf`, `geo-prospect`, `geo-proposal`, `geo-compare`, `geo-update`.
 - **5 Parallel Audit Subagents (`agents/geo-*.md`)**:
   - `geo-ai-visibility`, `geo-platform-analysis`, `geo-technical`, `geo-content`, `geo-schema`.
 - **Analysis Scripts, Schemas & Templates**:
