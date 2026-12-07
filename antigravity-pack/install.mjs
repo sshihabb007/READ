@@ -18,6 +18,12 @@ import {
 } from "./plugins/earshot/scripts/install-runtime.mjs";
 import { GEMINI_MCP_PACKAGE, GEMINI_MCP_VERSION } from "./plugins/gemini-mcp/scripts/setup-mcp.mjs";
 import {
+  GEO_SEO_VERSION,
+  ensureGeoSeoRuntime,
+  getManagedGeoSeoPaths,
+  resolveInstalledGeoSeoPython
+} from "./plugins/geo-seo/scripts/install-runtime.mjs";
+import {
   GRAVITAS_VERSION,
   ensureGravitasRuntime,
   getManagedGravitasPaths,
@@ -70,6 +76,7 @@ const PLUGIN_NAMES = [
   "craft-anything",
   "unslop",
   "awwwards",
+  "geo-seo",
   "playwright-qa",
   "chrome-devtools-plugin"
 ];
@@ -142,6 +149,9 @@ const plannedEarshotCli = existingEarshotCli ?? managedEarshotCli;
 const existingGravitasCli = resolveInstalledGravitasCli(mcpRuntimesDir);
 const { cliPath: managedGravitasCli, venvDir: managedGravitasVenv } = getManagedGravitasPaths(mcpRuntimesDir);
 const plannedGravitasCli = existingGravitasCli ?? managedGravitasCli;
+const existingGeoSeoPython = resolveInstalledGeoSeoPython(mcpRuntimesDir);
+const { venvPython: managedGeoSeoPython, venvDir: managedGeoSeoVenv } = getManagedGeoSeoPaths(mcpRuntimesDir);
+const plannedGeoSeoPython = existingGeoSeoPython ?? managedGeoSeoPython;
 
 const planned = [
   `Install @playwright/mcp, chrome-devtools-mcp, skills, @firecrawl/anydoc & ${GEMINI_MCP_PACKAGE}@${GEMINI_MCP_VERSION} in ${mcpRuntimesDir}`,
@@ -157,6 +167,9 @@ const planned = [
   existingGravitasCli
     ? `Use existing gravitas CLI: ${existingGravitasCli}`
     : `Download & SHA-256 verify gravitas v${GRAVITAS_VERSION} into isolated Python venv ${managedGravitasVenv}`,
+  existingGeoSeoPython
+    ? `Use existing geo-seo Python venv: ${existingGeoSeoPython}`
+    : `Provision geo-seo v${GEO_SEO_VERSION} Python dependencies into isolated venv ${managedGeoSeoVenv}`,
   ...PLUGIN_NAMES.map((name) => {
     const verb =
       name === "chrome-devtools-plugin" ||
@@ -174,6 +187,7 @@ const planned = [
   `Wire serena local stdio MCP: ${plannedSerenaCli} start-mcp-server --context=antigravity --open-web-dashboard false`,
   `Wire earshot local stdio MCP: ${plannedEarshotCli} mcp (EARSHOT_THREADS=3)`,
   `Provision gravitas CLI runtime: ${plannedGravitasCli} (Native hooks remain opt-in via setup-hooks.mjs)`,
+  `Provision geo-seo Python runtime: ${plannedGeoSeoPython}`,
   "Wire higgsfield-studio Streamable HTTP MCP: https://mcp.higgsfield.ai/mcp"
 ];
 
@@ -252,6 +266,7 @@ const { cliPath: craftAnythingCli } = await ensureCraftAnythingRuntime(mcpRuntim
 const { cliPath: serenaCli } = await ensureSerenaRuntime(mcpRuntimesDir);
 const { cliPath: earshotCli } = await ensureEarshotRuntime(mcpRuntimesDir);
 await ensureGravitasRuntime(mcpRuntimesDir);
+await ensureGeoSeoRuntime(mcpRuntimesDir);
 
 for (const pluginName of PLUGIN_NAMES) {
   const srcDir = path.join(packPluginsDir, pluginName);
