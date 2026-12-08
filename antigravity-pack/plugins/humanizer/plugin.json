@@ -1,0 +1,18 @@
+{
+  "name": "humanizer",
+  "displayName": "Humanizer (blader v4)",
+  "version": "4.0.0",
+  "description": "Rewrite AI-sounding prose so it reads like the writer without changing what it says (blader/humanizer v4.0.0): strips staged openers, not-X-but-Y contrasts, forced triads, one-line closers, inflated claims, and stock AI vocabulary.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run blader's humanizer on this text to remove AI staging and stock phrasing without altering meaning",
+    "Review this essay with humanizer and highlight forced triads, inflated claims, and chatbot leftovers",
+    "Rewrite this documentation section with humanizer so it reads like a human engineer wrote it"
+  ],
+  "author": {
+    "name": "Siqi Chen / blader (Packaged for REA Antigravity Pack — MIT)",
+    "url": "https://github.com/blader/humanizer"
+  },
+  "homepage": "https://github.com/blader/humanizer",
+  "repository": "https://github.com/blader/humanizer"
+}

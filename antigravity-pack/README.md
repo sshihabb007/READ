@@ -1,6 +1,6 @@
 # REA Enhanced — Antigravity Companion Pack
 
-This `enhanced007` branch pairs **REA (`rea-agents` v7.0.0)** with a curated, zero-collision ecosystem of **34 Google Antigravity Plugins**, **451 Skills** (**167 active by default** + **284 on-demand**), **85 Specialist Subagents** (**28 active by default** + **57 on-demand**), **10 MCP Servers**, and **5 pre-installed local CLI/venv runtimes** — covering reverse engineering, security auditing, LSP semantic code navigation & refactoring, persistent cross-session memory, evidence-backed reliability runtime & recursive agent harnessing, Gemini 3 multimodal research, GUI-to-CLI generation, clean-room architecture, full-stack TDD, award-grade UI craft, GEO-first AI search optimization, E2E browser QA, document parsing, procedural sound-effects & audio design, and programmatic/agentic video production.
+This `enhanced007` branch pairs **REA (`rea-agents` v7.0.0)** with a curated, zero-collision ecosystem of **38 Google Antigravity Plugins**, **456 Skills** (**172 active by default** + **284 on-demand**), **85 Specialist Subagents** (**28 active by default** + **57 on-demand**), **10 MCP Servers**, and **5 pre-installed local CLI/venv runtimes** — covering reverse engineering, security auditing, LSP semantic code navigation & refactoring, persistent cross-session memory, evidence-backed reliability runtime & recursive agent harnessing, Gemini 3 multimodal research, GUI-to-CLI generation, academic writing & prose humanization, clean-room architecture, full-stack TDD, award-grade UI craft, GEO-first AI search optimization, E2E browser QA, document parsing, procedural sound-effects & audio design, and programmatic/agentic video production.
 
 ---
 
@@ -9,8 +9,8 @@ This `enhanced007` branch pairs **REA (`rea-agents` v7.0.0)** with a curated, ze
 | Layer | Count | Active by Default | Details |
 | :--- | :---: | :---: | :--- |
 | **REA Core (`rea-agents` v7.0.0)** | 1 | Yes | `rea` MCP server (**282 MCP tools**, **225 CLI commands**, **6 prompts**, skill **v63**) + Antigravity/Gemini CLI/Claude Code/shared skill installer |
-| **Bundled Modular Plugins** | **34** | **31** (`3` on-demand) | Zero-collision packages in `antigravity-pack/plugins/` deployed to `~/.gemini/config/plugins/` |
-| **Agent Skills** | **451** | **167** (+284 on-demand) | Progressive-disclosure `SKILL.md` playbooks (loaded on demand when triggered) |
+| **Bundled Modular Plugins** | **38** | **35** (`3` on-demand) | Zero-collision packages in `antigravity-pack/plugins/` deployed to `~/.gemini/config/plugins/` |
+| **Agent Skills** | **456** | **172** (+284 on-demand) | Progressive-disclosure `SKILL.md` playbooks (loaded on demand when triggered) |
 | **Specialist Subagents** | **85** | **28** (+57 on-demand) | Dedicated role agents across security, architecture, code review, verification/impact auditing, GEO/SEO audits, DB, QA, a11y, C#, PHP, Bengali, and polyglot/AI/ops packs |
 | **MCP Servers** | **10** | **8** (+2 opt-in) | `rea`, `craft-anything` (320 Rust tools), `serena` (LSP semantic coding), `playwright`, `chrome-devtools`, `ffmpeg-skill` (42 Python tools), `earshot` (20 Python SFX/audio tools), `higgsfield-mcp` (HTTP), plus opt-in `claude-mem` (21 tools + 5 lifecycle hooks) & `gemini-mcp` (34 Gemini 3 multimodal/research tools) |
 | **Local CLI / Venv Runtimes** | **5** | Yes | Pre-installed in `~/.gemini/config/mcp-runtimes`: `skills` (`v1.9.1`), `@firecrawl/anydoc` (`v0.2.5`), `@rlabs-inc/gemini-mcp` (`v0.8.1`), `gravitas` (`v4.0.0` venv), and `geo-seo` (`v1.0.0` Python venv) |
@@ -23,7 +23,7 @@ This `enhanced007` branch pairs **REA (`rea-agents` v7.0.0)** with a curated, ze
 # 1. Preview planned global Antigravity plugin & MCP runtime actions (no files written)
 npm run setup:antigravity-pack -- --dry-run
 
-# 2. Install all 34 plugins & local/remote MCP/CLI runtimes into ~/.gemini/config/
+# 2. Install all 38 plugins & local/remote MCP/CLI runtimes into ~/.gemini/config/
 npm run setup:antigravity-pack
 
 # 3. Optional: Activate live Claude-Mem daemon, 5 Antigravity lifecycle hooks & MCP
@@ -93,6 +93,10 @@ Three large ECC expansion packs (`ecc-languages`, `ecc-agentic-ai`, `ecc-ops-bus
 | **`gemini-mcp`** | `0.8.1` | 1 | 0 | `gemini-mcp` (opt-in via `setup-mcp.mjs`) | Active | MIT | RLabs Gemini 3 multimodal & research MCP (`github.com/rlabs-inc/gemini-mcp`, 34 tools / 18 groups): Deep Research, 4K Nano Banana Pro image gen/edit, Veo video, 30-voice TTS, YouTube/PDF/URL analysis, Google Search, Python exec, context caching |
 | **`vercel-skills`** | `1.9.1` | 1 | 0 | `skills` CLI (in `mcp-runtimes`) | Active | MIT | Official open agent skills CLI & `find-skills` discovery workflow (`github.com/vercel-labs/skills`, `skills.sh`) with native Antigravity targeting (`-a antigravity`) |
 | **`anydoc`** | `0.2.5` | 1 | 0 | `@firecrawl/anydoc` CLI (in `mcp-runtimes`) | Active | MIT | Fast Rust document-to-Markdown converter (`github.com/firecrawl/anydoc`): `convert-documents-to-markdown` for Word, PowerPoint, Excel, OpenDocument, RTF, EPUB, CSV, and PDF |
+| **`academic-writing-skills`** | `2.1.0` | 2 | 0 | 19 Python audit scripts | Active | MIT | Evidence-safe academic manuscript drafting & peer-review suite (`github.com/WenyuChiou/academic-writing-skills`): `academic-writing-skills` + `paper-review`, 30 section/domain overlays, and citation/prose/consistency auditors |
+| **`humanize-writing`** | `2.0.0` | 1 | 0 | — | Active | MIT | Editorial AI-tell detector & natural prose rewriter (`github.com/jpeggdev/humanize-writing`): based on Wikipedia's "Signs of AI writing" guide with bundled `ai-tells.md` reference |
+| **`humanize-writing-skill`** | `1.0.0` | 1 | 0 | — | Active | MIT | 3-pass writing humanizer & voice calibrator (`github.com/lguz/humanize-writing-skill`, disambiguated skill name): catches vocabulary, structure, and tone tells using bundled AI patterns dictionary and voice profiles |
+| **`humanizer`** | `4.0.0` | 1 | 0 | — | Active | MIT | Self-contained AI-prose de-staging skill (`github.com/blader/humanizer`): removes staged openers, not-X-but-Y contrasts, forced triads, one-line closers, inflated claims, and stock AI vocabulary without altering meaning |
 | **`replica-suite`** | `1.0.0` | 11 | 0 | — | Active | MIT | Clean-room app-cloning lifecycle (`replica-recon` → `architect` → `design` → `build` → `backend` → `test` → `diff` → `entrepreneur` → `brand` → `launch` → `deploy`) + 6 stdlib Python tools |
 | **`unslop`** | `1.0.0` | 1 | 0 | Playwright snapshot helper | Active | **CC-BY-4.0** | Anti-AI-slop UI design-director redline skill (`github.com/heydamir/unslop`): 9 ordered craft passes, live-site snapshotting, and optional before/after story videos |
 | **`awwwards`** | `1.9.0` | 1 | 0 | — | Active | MIT | Jury-standard web design & real-browser audit (`github.com/SandroHub013/awwwards-skill`): Design 40 / Usability 30 / Creativity 20 / Content 10 rubric, 8-phase build method, 19 guides, GSAP/Lenis & WebGL templates |
@@ -138,6 +142,8 @@ Antigravity uses **progressive disclosure**: active skills are discovered automa
 | **`claude-code-setup`** (`claude-automation-recommender`) | Onboarding a repo or auditing what hooks, subagents, skills, plugins, and MCP servers would save the most time | Invoke on any repo root ("Recommend automations for this codebase") — runs read-only analysis and suggests targeted automations without mutating files. |
 | **`vercel-skills`** (`find-skills` + pre-installed `skills` CLI) | Discovering trusted community Agent Skills from [skills.sh](https://skills.sh) or scaffolding new skills | Ask "find a skill for X" to trigger `find-skills` (verifies install counts, official publishers, and stars before recommending). For Antigravity installs, pass `-a antigravity` (e.g. `npx skills add <owner/repo@skill> -a antigravity -g` installs to `~/.gemini/config/skills`, or omit `-g` for workspace `.agents/skills`). |
 | **`anydoc`** (`convert-documents-to-markdown` + pre-installed `@firecrawl/anydoc`) | Extracting clean GitHub-Flavored Markdown from `.doc/.docx/.docm`, `.ppt/.pptx/.ppsx`, `.xls/.xlsx/.xlsb/.xlsm`, `.odt/.ods/.odp`, `.rtf`, `.epub`, `.csv`, and `.pdf` files you cannot read directly | Run `npx -y @firecrawl/anydoc <file> -o out.md` (prefer `-o` on large documents and read only needed sections rather than streaming everything into context). If a scanned PDF exits with code `3`, rerun with `--ocr hosted` (Firecrawl Parse). Inside Node/Python/Rust codebases, import `@firecrawl/anydoc` / `firecrawl-anydoc` / `anydoc` directly. |
+| **`academic-writing-skills`** (`academic-writing-skills` + `paper-review`) | Planning, drafting, revising, proofreading, and peer-reviewing scholarly manuscripts, abstracts, supplements, and reviewer responses without overstating evidence | Use `academic-writing-skills` for scoped drafting/revision/citation checks (with bundled Python audit scripts) and `paper-review` for non-mutating scientific critiques and revision-round audits across domain overlays (SEM/psychometrics, AI/LLM, water/CNHS, hydrodynamics). |
+| **`humanize-writing`, `humanize-writing-skill`, `humanizer`** | Stripping AI writing tells, robotic rhythm, inflated claims, and filler from essays, docs, blogs, LinkedIn posts, and emails while preserving factual meaning | Pick the style that fits: `humanizer` (`blader` v4) for tight, meaning-preserving de-staging; `humanize-writing` (`jpeggdev` v2) for Wikipedia "Signs of AI writing" audits; or `humanize-writing-skill` (`lguz` v1) for 3-pass voice calibration with `voices.md`. Each is a standalone plugin so you can toggle individual ones in Plugins Manager. |
 
 ### 3. Architecture, Full-Stack Engineering & Clean-Room Cloning
 
@@ -255,6 +261,7 @@ npx -y claude-mem@17.1.1 doctor
 npx -y claude-mem@17.1.1 antigravity-cli status
 
 # Run companion plugin bundle tests
+node antigravity-pack/plugins/academic-writing-skills/tests/test_academic_writing_skills_bundle.mjs
 node antigravity-pack/plugins/anydoc/tests/test_anydoc_bundle.mjs
 node antigravity-pack/plugins/awwwards/tests/test_awwwards_bundle.mjs
 node antigravity-pack/plugins/claude-mem/tests/test_claude_mem_bundle.mjs
@@ -265,6 +272,9 @@ node antigravity-pack/plugins/gemini-mcp/tests/test_gemini_mcp_bundle.mjs
 node antigravity-pack/plugins/geo-seo/tests/test_geo_seo_bundle.mjs
 node antigravity-pack/plugins/gravitas/tests/test_gravitas_bundle.mjs
 node antigravity-pack/plugins/harness2/tests/test_harness2_bundle.mjs
+node antigravity-pack/plugins/humanize-writing/tests/test_humanize_writing_bundle.mjs
+node antigravity-pack/plugins/humanize-writing-skill/tests/test_humanize_writing_skill_bundle.mjs
+node antigravity-pack/plugins/humanizer/tests/test_humanizer_bundle.mjs
 node antigravity-pack/plugins/lemo-opuscar/tests/test_lemo_opuscar_bundle.mjs
 node antigravity-pack/plugins/serena/tests/test_serena_bundle.mjs
 node antigravity-pack/plugins/unslop/tests/test_unslop_bundle.mjs
@@ -282,4 +292,4 @@ Each standalone companion plugin preserves its upstream `LICENSE` (and `NOTICE` 
 - **MIT / Apache-2.0 (dual):** `craft-anything`
 - **MIT (code) & CC BY-NC 4.0 (docs, with Lemomo's irrevocable permission for films you create):** `lemo-opuscar`
 - **CC BY 4.0:** `unslop` (preserving `@heydamir` attribution and `CITATION.cff`)
-- **MIT:** All remaining plugins (`rea-security-forensics`, `architecture-studio`, `engineering-craft`, `ecc-*`, `gravitas`, `gemini-mcp`, `geo-seo`, `vercel-skills`, `anydoc`, `replica-suite`, `awwwards`, `playwright-qa`, `chrome-devtools-plugin`, `remotion-suite`, `ghost-editor`, `ffmpeg-skill`, `earshot`, `whisper-captions`, `yt-dlp-media`, `higgsfield-studio`, `claude-shorts`)
+- **MIT:** All remaining plugins (`rea-security-forensics`, `architecture-studio`, `engineering-craft`, `ecc-*`, `gravitas`, `gemini-mcp`, `geo-seo`, `vercel-skills`, `anydoc`, `academic-writing-skills`, `humanize-writing`, `humanize-writing-skill`, `humanizer`, `replica-suite`, `awwwards`, `playwright-qa`, `chrome-devtools-plugin`, `remotion-suite`, `ghost-editor`, `ffmpeg-skill`, `earshot`, `whisper-captions`, `yt-dlp-media`, `higgsfield-studio`, `claude-shorts`)

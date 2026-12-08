@@ -1,0 +1,18 @@
+{
+  "name": "humanize-writing-skill",
+  "displayName": "Humanize Writing Skill (3-Pass Voices)",
+  "version": "1.0.0",
+  "description": "3-pass AI-writing de-robotization and voice-calibration skill (lguz/humanize-writing-skill v1.0.0): eliminates vocabulary, structural, and tone tells with bundled AI patterns dictionary and target voice profiles for blogs, LinkedIn, and emails.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run the 3-pass humanize-writing-skill edit on this blog draft and match a conversational voice",
+    "Rewrite this LinkedIn post with humanize-writing-skill so it sounds authentic and unscripted",
+    "Check this email against the AI patterns dictionary and tighten the tone"
+  ],
+  "author": {
+    "name": "Luis Guzman (Packaged for REA Antigravity Pack — MIT)",
+    "url": "https://github.com/lguz/humanize-writing-skill"
+  },
+  "homepage": "https://github.com/lguz/humanize-writing-skill",
+  "repository": "https://github.com/lguz/humanize-writing-skill"
+}

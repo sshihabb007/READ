@@ -1,0 +1,18 @@
+{
+  "name": "academic-writing-skills",
+  "displayName": "Academic Writing & Peer Review",
+  "version": "2.1.0",
+  "description": "Evidence-safe academic manuscript drafting, revision, and peer-review suite (WenyuChiou/academic-writing-skills v2.1.0): 2 English skills (academic-writing-skills + paper-review), 30 section/domain overlays, and 19 Python citation, prose, figure, and consistency audit scripts.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Review this academic manuscript with paper-review and prioritize major methodological and clarity comments",
+    "Revise this results and discussion section with academic-writing-skills without overstating our evidence",
+    "Audit citations, banned AI phrasing, and cross-section consistency across this paper draft"
+  ],
+  "author": {
+    "name": "Wenyu Chiou (Packaged for REA Antigravity Pack — MIT)",
+    "url": "https://github.com/WenyuChiou/academic-writing-skills"
+  },
+  "homepage": "https://github.com/WenyuChiou/academic-writing-skills",
+  "repository": "https://github.com/WenyuChiou/academic-writing-skills"
+}
