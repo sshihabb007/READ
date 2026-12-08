@@ -1,6 +1,6 @@
 # REA Enhanced — Antigravity Companion Pack
 
-This `enhanced007` branch pairs **REA (`rea-agents` v7.0.0)** with a curated, zero-collision ecosystem of **38 Google Antigravity Plugins**, **456 Skills** (**172 active by default** + **284 on-demand**), **85 Specialist Subagents** (**28 active by default** + **57 on-demand**), **10 MCP Servers**, and **5 pre-installed local CLI/venv runtimes** — covering reverse engineering, security auditing, LSP semantic code navigation & refactoring, persistent cross-session memory, evidence-backed reliability runtime & recursive agent harnessing, Gemini 3 multimodal research, GUI-to-CLI generation, academic writing & prose humanization, clean-room architecture, full-stack TDD, award-grade UI craft, GEO-first AI search optimization, E2E browser QA, document parsing, procedural sound-effects & audio design, and programmatic/agentic video production.
+This `enhanced007` branch pairs **REA (`rea-agents` v7.0.0)** with a curated, zero-collision ecosystem of **39 Google Antigravity Plugins**, **457 Skills** (**173 active by default** + **284 on-demand**), **85 Specialist Subagents** (**28 active by default** + **57 on-demand**), **10 MCP Servers**, and **6 pre-installed local CLI/venv/Bun runtimes** — covering reverse engineering, security auditing, LSP semantic code navigation & refactoring, persistent cross-session memory, evidence-backed reliability runtime & recursive agent harnessing, Gemini 3 multimodal research, GUI-to-CLI generation, academic writing & prose humanization, clean-room architecture, full-stack TDD, award-grade UI craft, frame-by-frame web/WebGL animation cloning, GEO-first AI search optimization, E2E browser QA, document parsing, procedural sound-effects & audio design, and programmatic/agentic video production.
 
 ---
 
@@ -9,11 +9,11 @@ This `enhanced007` branch pairs **REA (`rea-agents` v7.0.0)** with a curated, ze
 | Layer | Count | Active by Default | Details |
 | :--- | :---: | :---: | :--- |
 | **REA Core (`rea-agents` v7.0.0)** | 1 | Yes | `rea` MCP server (**282 MCP tools**, **225 CLI commands**, **6 prompts**, skill **v63**) + Antigravity/Gemini CLI/Claude Code/shared skill installer |
-| **Bundled Modular Plugins** | **38** | **35** (`3` on-demand) | Zero-collision packages in `antigravity-pack/plugins/` deployed to `~/.gemini/config/plugins/` |
-| **Agent Skills** | **456** | **172** (+284 on-demand) | Progressive-disclosure `SKILL.md` playbooks (loaded on demand when triggered) |
+| **Bundled Modular Plugins** | **39** | **36** (`3` on-demand) | Zero-collision packages in `antigravity-pack/plugins/` deployed to `~/.gemini/config/plugins/` |
+| **Agent Skills** | **457** | **173** (+284 on-demand) | Progressive-disclosure `SKILL.md` playbooks (loaded on demand when triggered) |
 | **Specialist Subagents** | **85** | **28** (+57 on-demand) | Dedicated role agents across security, architecture, code review, verification/impact auditing, GEO/SEO audits, DB, QA, a11y, C#, PHP, Bengali, and polyglot/AI/ops packs |
 | **MCP Servers** | **10** | **8** (+2 opt-in) | `rea`, `craft-anything` (320 Rust tools), `serena` (LSP semantic coding), `playwright`, `chrome-devtools`, `ffmpeg-skill` (42 Python tools), `earshot` (20 Python SFX/audio tools), `higgsfield-mcp` (HTTP), plus opt-in `claude-mem` (21 tools + 5 lifecycle hooks) & `gemini-mcp` (34 Gemini 3 multimodal/research tools) |
-| **Local CLI / Venv Runtimes** | **5** | Yes | Pre-installed in `~/.gemini/config/mcp-runtimes`: `skills` (`v1.9.1`), `@firecrawl/anydoc` (`v0.2.5`), `@rlabs-inc/gemini-mcp` (`v0.8.1`), `gravitas` (`v4.0.0` venv), and `geo-seo` (`v1.0.0` Python venv) |
+| **Local CLI / Venv / Bun Runtimes** | **6** | Yes | Pre-installed in `~/.gemini/config/mcp-runtimes`: `skills` (`v1.9.1`), `@firecrawl/anydoc` (`v0.2.5`), `@rlabs-inc/gemini-mcp` (`v0.8.1`), `gravitas` (`v4.0.0` venv), `geo-seo` (`v1.0.0` Python venv), and `reanimate` (`v1.0.0` Bun/Playwright runtime) |
 
 ---
 
@@ -23,7 +23,7 @@ This `enhanced007` branch pairs **REA (`rea-agents` v7.0.0)** with a curated, ze
 # 1. Preview planned global Antigravity plugin & MCP runtime actions (no files written)
 npm run setup:antigravity-pack -- --dry-run
 
-# 2. Install all 38 plugins & local/remote MCP/CLI runtimes into ~/.gemini/config/
+# 2. Install all 39 plugins & local/remote MCP/CLI/Bun runtimes into ~/.gemini/config/
 npm run setup:antigravity-pack
 
 # 3. Optional: Activate live Claude-Mem daemon, 5 Antigravity lifecycle hooks & MCP
@@ -100,6 +100,7 @@ Three large ECC expansion packs (`ecc-languages`, `ecc-agentic-ai`, `ecc-ops-bus
 | **`replica-suite`** | `1.0.0` | 11 | 0 | — | Active | MIT | Clean-room app-cloning lifecycle (`replica-recon` → `architect` → `design` → `build` → `backend` → `test` → `diff` → `entrepreneur` → `brand` → `launch` → `deploy`) + 6 stdlib Python tools |
 | **`unslop`** | `1.0.0` | 1 | 0 | Playwright snapshot helper | Active | **CC-BY-4.0** | Anti-AI-slop UI design-director redline skill (`github.com/heydamir/unslop`): 9 ordered craft passes, live-site snapshotting, and optional before/after story videos |
 | **`awwwards`** | `1.9.0` | 1 | 0 | — | Active | MIT | Jury-standard web design & real-browser audit (`github.com/SandroHub013/awwwards-skill`): Design 40 / Usability 30 / Creativity 20 / Content 10 rubric, 8-phase build method, 19 guides, GSAP/Lenis & WebGL templates |
+| **`reanimate`** | `1.0.0` | 1 | 0 | `reanimate` Bun/Playwright runtime | Active | MIT | Frame-by-frame animation reverse-engineering & cloner (`github.com/NiazMorshed2007/reanimate`): deterministic `--clock virtual` capture, WebGL/WebGPU/Three.js `--gl` shader & scene-graph tracing, easing/spring curve fitting, and iterative visual diff sheets |
 | **`geo-seo`** | `1.0.0` | 17 | 5 | `geo-seo` Python venv | Active | MIT | GEO-first AI search & SEO optimization suite (`github.com/zubair-trabzada/geo-seo-claude` + `geo-seo-master`): 17 skills (`geo`, `geo-seo-master` 2026 Web+AI/Gemini Gem master playbook, audit, citability, AI crawlers, `llms.txt`, brand mentions, platforms, JSON-LD schema, technical, content, reports/PDF, CRM prospect/proposal/compare), 5 parallel audit subagents, and Python utilities |
 | **`playwright-qa`** | `1.0.0` | 1 | 0 | `playwright` (`@playwright/mcp`) | Active | MIT | Automated Chrome E2E testing, accessibility tree snapshots, and Playwright trace / HAR capture for REA |
 | **`chrome-devtools-plugin`** | `0.21.0` | 1 | 0 | `chrome-devtools` (`chrome-devtools-mcp`) | Active | MIT | Live Chrome DevTools Core Web Vitals (LCP/INP/CLS), CPU/memory flamecharts, and runtime network payload inspection |
@@ -161,6 +162,7 @@ Antigravity uses **progressive disclosure**: active skills are discovered automa
 | Tool / Plugin | Where to Use | How to Use Properly |
 | :--- | :--- | :--- |
 | **`awwwards`** (1 skill, 19 guides, 3 inspiration cards, starter & WebGL templates) | Building high-craft portfolio, studio, brand, or launch sites aiming for jury-grade quality (**Design 40% / Usability 30% / Creativity 20% / Content 10%**), or scoring an existing live site | **Never jump straight into code.** Complete Phases 0–2 first (1-sentence concept statement → art direction tokens → **one** signature hero moment with mobile + reduced-motion fallbacks), build with GSAP/Lenis or WebGL only when justified by the concept, then run the real-browser audit in `references/15-audit.md` and `references/14-anti-patterns.md` until predicted score ≥ 7.0. |
+| **`reanimate`** (1 skill, 5 guides, 8 Bun/TS tools + virtual clock & GPU tracers) | Reverse-engineering and cloning animations/interactions from a live URL, screen recording, MP4/GIF, or Lottie file (CSS, Framer Motion, GSAP, Canvas, WebGL/WebGPU, Three.js) with objective frame-by-frame verification | Pick fidelity level first (`motion-faithful`, `pixel-faithful`, or `mixed`), capture reference + clone identically via `capture.ts` (add `--clock virtual --gl --assets` for Canvas/WebGL/3D), fit curves with `easing.ts` / `gl.ts`, and iterate `compare.ts` + `sheet.ts` until timing and visual diff pass. Cross-platform runtime lives in `~/.gemini/config/mcp-runtimes/reanimate/v1.0.0/`. |
 | **`geo-seo`** (17 skills + 5 parallel audit subagents + isolated Python venv) | Optimizing websites for AI search engines (ChatGPT, Claude, Perplexity, Gemini, Google AI Overviews) alongside traditional SEO: full composite GEO audits, standalone `geo-seo-master` 6-pillar playbook, AI crawler `robots.txt` checks, `llms.txt`, citability scoring, brand mentions, JSON-LD schema, client reports/PDFs, and prospect/proposal CRM | Start with `geo` / `geo-audit` on a URL to orchestrate the 5 parallel subagents (`geo-ai-visibility`, `geo-platform-analysis`, `geo-technical`, `geo-content`, `geo-schema`), or invoke `geo-seo-master` for the end-to-end 7-surface 2026 playbook (also directly uploadable as a Google Gemini Gem Knowledge file). Run bundled Python tools (`fetch_page.py`, `citability_scorer.py`, `brand_scanner.py`, `llmstxt_generator.py`) with `~/.gemini/config/mcp-runtimes/geo-seo/v1.0.0/Scripts/python.exe` (or `bin/python`). |
 | **`unslop`** (1 skill + Playwright snapshot & before/after story video scripts) | Turning generic AI-generated dashboards, SaaS screens, or landing pages into sharp, product-authentic interfaces | Run on existing UI code or snapshot a live site via `scripts/snapshot.mjs`. Audits AI-slop tells (purple gradients, neon glows, emoji headings, bloated cards, weak copy), sets a 5-line product-derived direction, executes **9 ordered craft passes** (Spacing → Color → Icons → Copy → Type → Layout → Details → Visuals → Motion), and optionally renders a before/after story video (`scripts/story.mjs`). |
 | **`playwright-qa`** (`playwright` MCP + `playwright-e2e-har`) | Automated browser E2E flows, accessibility tree verification, console/network error assertions, and recording Playwright traces / HAR captures for REA | Use accessibility snapshots (`browser_snapshot`) over fragile CSS selectors; export traces/HARs to feed directly into REA's `inspect_playwright_trace` and `inspect_web_network_capture`. |
@@ -276,6 +278,7 @@ node antigravity-pack/plugins/humanize-writing/tests/test_humanize_writing_bundl
 node antigravity-pack/plugins/humanize-writing-skill/tests/test_humanize_writing_skill_bundle.mjs
 node antigravity-pack/plugins/humanizer/tests/test_humanizer_bundle.mjs
 node antigravity-pack/plugins/lemo-opuscar/tests/test_lemo_opuscar_bundle.mjs
+node antigravity-pack/plugins/reanimate/tests/test_reanimate_bundle.mjs
 node antigravity-pack/plugins/serena/tests/test_serena_bundle.mjs
 node antigravity-pack/plugins/unslop/tests/test_unslop_bundle.mjs
 node antigravity-pack/plugins/vercel-skills/tests/test_vercel_skills_bundle.mjs
@@ -292,4 +295,4 @@ Each standalone companion plugin preserves its upstream `LICENSE` (and `NOTICE` 
 - **MIT / Apache-2.0 (dual):** `craft-anything`
 - **MIT (code) & CC BY-NC 4.0 (docs, with Lemomo's irrevocable permission for films you create):** `lemo-opuscar`
 - **CC BY 4.0:** `unslop` (preserving `@heydamir` attribution and `CITATION.cff`)
-- **MIT:** All remaining plugins (`rea-security-forensics`, `architecture-studio`, `engineering-craft`, `ecc-*`, `gravitas`, `gemini-mcp`, `geo-seo`, `vercel-skills`, `anydoc`, `academic-writing-skills`, `humanize-writing`, `humanize-writing-skill`, `humanizer`, `replica-suite`, `awwwards`, `playwright-qa`, `chrome-devtools-plugin`, `remotion-suite`, `ghost-editor`, `ffmpeg-skill`, `earshot`, `whisper-captions`, `yt-dlp-media`, `higgsfield-studio`, `claude-shorts`)
+- **MIT:** All remaining plugins (`rea-security-forensics`, `architecture-studio`, `engineering-craft`, `ecc-*`, `gravitas`, `gemini-mcp`, `geo-seo`, `vercel-skills`, `anydoc`, `academic-writing-skills`, `humanize-writing`, `humanize-writing-skill`, `humanizer`, `replica-suite`, `awwwards`, `reanimate`, `playwright-qa`, `chrome-devtools-plugin`, `remotion-suite`, `ghost-editor`, `ffmpeg-skill`, `earshot`, `whisper-captions`, `yt-dlp-media`, `higgsfield-studio`, `claude-shorts`)

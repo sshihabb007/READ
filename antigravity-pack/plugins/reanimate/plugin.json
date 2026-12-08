@@ -1,0 +1,18 @@
+{
+  "name": "reanimate",
+  "displayName": "Reanimate (Animation Reverse-Engineering & Frame-by-Frame Cloner)",
+  "version": "1.0.0",
+  "description": "Reverse-engineer and recreate web, canvas, WebGL, WebGPU, Three.js, video, GIF, or Lottie animations frame by frame (NiazMorshed2007/reanimate, MIT): deterministic virtual-clock capture, GPU shader/uniform/scene-graph tracing, easing & spring curve fitting, and iterative visual diff verification.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Reanimate the hero entrance animation from https://example.com into our React component and verify it frame by frame",
+    "Trace the WebGL/Three.js canvas animation on https://example.com with --clock virtual --gl and rebuild it in our project",
+    "Extract frames from this screen recording / GIF, fit the exact easing curves, and build a motion-faithful clone"
+  ],
+  "author": {
+    "name": "Niaz Morshed (Packaged for REA Antigravity Pack — MIT)",
+    "url": "https://github.com/NiazMorshed2007/reanimate"
+  },
+  "homepage": "https://reanimate.niazmorshed.dev",
+  "repository": "https://github.com/NiazMorshed2007/reanimate"
+}

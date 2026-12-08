@@ -30,6 +30,14 @@ import {
   resolveInstalledGravitasCli
 } from "./plugins/gravitas/scripts/install-runtime.mjs";
 import {
+  REANIMATE_VERSION,
+  ensureReanimateRuntime,
+  findBunExecutable,
+  getManagedReanimatePaths,
+  linkReanimateNodeModules,
+  resolveInstalledReanimateRuntime
+} from "./plugins/reanimate/scripts/install-runtime.mjs";
+import {
   SERENA_VERSION,
   ensureSerenaRuntime,
   getManagedSerenaPaths,
@@ -80,6 +88,7 @@ const PLUGIN_NAMES = [
   "craft-anything",
   "unslop",
   "awwwards",
+  "reanimate",
   "geo-seo",
   "playwright-qa",
   "chrome-devtools-plugin"
@@ -156,6 +165,9 @@ const plannedGravitasCli = existingGravitasCli ?? managedGravitasCli;
 const existingGeoSeoPython = resolveInstalledGeoSeoPython(mcpRuntimesDir);
 const { venvPython: managedGeoSeoPython, venvDir: managedGeoSeoVenv } = getManagedGeoSeoPaths(mcpRuntimesDir);
 const plannedGeoSeoPython = existingGeoSeoPython ?? managedGeoSeoPython;
+const existingReanimateRuntime = resolveInstalledReanimateRuntime(mcpRuntimesDir);
+const { runtimeDir: managedReanimateDir } = getManagedReanimatePaths(mcpRuntimesDir);
+const bunExe = findBunExecutable();
 
 const planned = [
   `Install @playwright/mcp, chrome-devtools-mcp, skills, @firecrawl/anydoc & ${GEMINI_MCP_PACKAGE}@${GEMINI_MCP_VERSION} in ${mcpRuntimesDir}`,
@@ -174,6 +186,11 @@ const planned = [
   existingGeoSeoPython
     ? `Use existing geo-seo Python venv: ${existingGeoSeoPython}`
     : `Provision geo-seo v${GEO_SEO_VERSION} Python dependencies into isolated venv ${managedGeoSeoVenv}`,
+  existingReanimateRuntime
+    ? `Use existing reanimate Bun runtime: ${existingReanimateRuntime}`
+    : bunExe
+      ? `Provision reanimate v${REANIMATE_VERSION} Bun + Playwright runtime into ${managedReanimateDir}`
+      : `Skip reanimate Bun runtime provisioning (Bun >= 1.1 not found; install from https://bun.sh then run install-runtime.mjs)`,
   ...PLUGIN_NAMES.map((name) => {
     const verb =
       name === "chrome-devtools-plugin" ||
@@ -192,6 +209,7 @@ const planned = [
   `Wire earshot local stdio MCP: ${plannedEarshotCli} mcp (EARSHOT_THREADS=3)`,
   `Provision gravitas CLI runtime: ${plannedGravitasCli} (Native hooks remain opt-in via setup-hooks.mjs)`,
   `Provision geo-seo Python runtime: ${plannedGeoSeoPython}`,
+  `Provision/link reanimate Bun runtime: ${existingReanimateRuntime ?? (bunExe ? managedReanimateDir : "skipped (Bun not found)")}`,
   "Wire higgsfield-studio Streamable HTTP MCP: https://mcp.higgsfield.ai/mcp"
 ];
 
@@ -271,6 +289,15 @@ const { cliPath: serenaCli } = await ensureSerenaRuntime(mcpRuntimesDir);
 const { cliPath: earshotCli } = await ensureEarshotRuntime(mcpRuntimesDir);
 await ensureGravitasRuntime(mcpRuntimesDir);
 await ensureGeoSeoRuntime(mcpRuntimesDir);
+let reanimateNodeModulesDir = null;
+if (existingReanimateRuntime || bunExe) {
+  const { nodeModulesDir } = await ensureReanimateRuntime(mcpRuntimesDir);
+  reanimateNodeModulesDir = nodeModulesDir;
+} else {
+  console.warn(
+    "Skipping reanimate Bun runtime provisioning (Bun >= 1.1 not found on PATH; install from https://bun.sh then run: node antigravity-pack/plugins/reanimate/scripts/install-runtime.mjs)"
+  );
+}
 
 for (const pluginName of PLUGIN_NAMES) {
   const srcDir = path.join(packPluginsDir, pluginName);
@@ -290,7 +317,22 @@ for (const pluginName of PLUGIN_NAMES) {
     if (fs.existsSync(rulesPath)) preservedGravitasRules = fs.readFileSync(rulesPath, "utf8");
   }
 
+  if (pluginName === "reanimate") {
+    const existingLink = path.join(destDir, "skills", "reanimate", "scripts", "node_modules");
+    try {
+      if (fs.lstatSync(existingLink).isSymbolicLink()) {
+        fs.rmSync(existingLink, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 });
+      }
+    } catch {
+      // No existing link.
+    }
+  }
+
   syncPluginDirectory(srcDir, destDir);
+
+  if (pluginName === "reanimate" && reanimateNodeModulesDir) {
+    linkReanimateNodeModules(destDir, reanimateNodeModulesDir);
+  }
 
   if (preservedGeminiMcpConfig !== null) {
     fs.writeFileSync(path.join(destDir, "mcp_config.json"), preservedGeminiMcpConfig, "utf8");
