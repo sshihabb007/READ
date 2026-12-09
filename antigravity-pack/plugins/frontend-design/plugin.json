@@ -1,0 +1,18 @@
+{
+  "name": "frontend-design",
+  "displayName": "Frontend Design (Anthropic Official)",
+  "version": "1.1.1",
+  "description": "Official Anthropic frontend UI/UX design skill (anthropics/claude-plugins-official, Apache-2.0): creates distinctive, production-grade web interfaces with bold aesthetic direction, expressive typography, cohesive color systems, motion choreography, and spatial craft.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Design and build a distinctive landing page for my product using frontend-design",
+    "Create a polished, production-grade dashboard UI avoiding generic AI templates",
+    "Redesign this web component with intentional typography, palette, and motion craft"
+  ],
+  "author": {
+    "name": "Anthropic (Packaged for REA Antigravity Pack — Apache-2.0)",
+    "url": "https://github.com/anthropics/claude-plugins-official"
+  },
+  "homepage": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design",
+  "repository": "https://github.com/anthropics/claude-plugins-official"
+}

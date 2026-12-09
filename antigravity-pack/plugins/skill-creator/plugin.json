@@ -1,0 +1,18 @@
+{
+  "name": "skill-creator",
+  "displayName": "Skill Creator & Eval Benchmarker (Anthropic Official)",
+  "version": "1.0.0",
+  "description": "Official Anthropic skill authoring, evaluation, and optimization toolkit (anthropics/claude-plugins-official, Apache-2.0): draft SKILL.md files, run automated evals and benchmarks, review side-by-side HTML reports, optimize trigger descriptions, and package skills.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Create a new agent skill from scratch and write trigger & task evals with skill-creator",
+    "Benchmark and optimize an existing skill's description accuracy using skill-creator",
+    "Package and validate a skill directory with quick_validate.py and package_skill.py"
+  ],
+  "author": {
+    "name": "Anthropic (Packaged for REA Antigravity Pack — Apache-2.0)",
+    "url": "https://github.com/anthropics/claude-plugins-official"
+  },
+  "homepage": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/skill-creator",
+  "repository": "https://github.com/anthropics/claude-plugins-official"
+}

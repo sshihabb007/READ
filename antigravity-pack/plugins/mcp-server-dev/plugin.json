@@ -1,0 +1,18 @@
+{
+  "name": "mcp-server-dev",
+  "displayName": "MCP Server & MCP App Dev Suite (Anthropic Official)",
+  "version": "1.0.0",
+  "description": "Official Anthropic Model Context Protocol development suite (anthropics/claude-plugins-official, Apache-2.0): 3 skills (build-mcp-server, build-mcp-app, build-mcpb) and 17 reference guides for tool design, OAuth/auth, elicitation, Cloudflare Workers deployment, iframe sandboxes, and .mcpb packaging.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Design and scaffold a production MCP server with build-mcp-server",
+    "Add an interactive iframe UI widget to my MCP tool using build-mcp-app",
+    "Package my local stdio MCP server as a desktop .mcpb bundle with build-mcpb"
+  ],
+  "author": {
+    "name": "Anthropic (Packaged for REA Antigravity Pack — Apache-2.0)",
+    "url": "https://github.com/anthropics/claude-plugins-official"
+  },
+  "homepage": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/mcp-server-dev",
+  "repository": "https://github.com/anthropics/claude-plugins-official"
+}

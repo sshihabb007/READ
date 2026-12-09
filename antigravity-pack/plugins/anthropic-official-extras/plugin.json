@@ -1,0 +1,19 @@
+{
+  "name": "anthropic-official-extras",
+  "displayName": "Anthropic Official Extras (Plugin Dev, Project Artifact & Math Proof — On-Demand)",
+  "version": "1.0.0",
+  "disabled": true,
+  "description": "On-demand specialized official Anthropic plugins (anthropics/claude-plugins-official, Apache-2.0): 11 skills and 6 subagents covering plugin-dev (7 authoring skills + agent-creator, plugin-validator, skill-reviewer), project-artifact (interactive status pages), math-olympiad, and math-proof (siege/solo + 3 adversarial proof subagents).",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Use plugin-dev skills and plugin-validator to scaffold and audit a new agent plugin",
+    "Generate an interactive tabbed project status page using project-artifact",
+    "Attack a hard mathematics proof using math-olympiad or math-proof (siege / solo)"
+  ],
+  "author": {
+    "name": "Anthropic (Packaged for REA Antigravity Pack — Apache-2.0)",
+    "url": "https://github.com/anthropics/claude-plugins-official"
+  },
+  "homepage": "https://github.com/anthropics/claude-plugins-official",
+  "repository": "https://github.com/anthropics/claude-plugins-official"
+}

@@ -1,0 +1,18 @@
+{
+  "name": "claude-md-management",
+  "displayName": "CLAUDE.md & Project Memory Manager (Anthropic Official)",
+  "version": "1.0.0",
+  "description": "Official Anthropic CLAUDE.md audit and refinement skill (anthropics/claude-plugins-official, Apache-2.0): audits project instruction files against quality criteria, prunes stale bloat, and applies targeted, verifiable memory updates.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Audit our repository's CLAUDE.md and AGENTS.md files with claude-md-improver",
+    "Refine our project instructions to capture today's architecture learnings cleanly",
+    "Check for stale or redundant rules across our workspace instruction files"
+  ],
+  "author": {
+    "name": "Anthropic (Packaged for REA Antigravity Pack — Apache-2.0)",
+    "url": "https://github.com/anthropics/claude-plugins-official"
+  },
+  "homepage": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-md-management",
+  "repository": "https://github.com/anthropics/claude-plugins-official"
+}

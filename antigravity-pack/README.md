@@ -1,6 +1,6 @@
 # REA Enhanced — Antigravity Companion Pack
 
-This `enhanced007` branch pairs **REA (`rea-agents` v7.0.0)** with a curated, zero-collision ecosystem of **40 Google Antigravity Plugins**, **458 Skills** (**174 active by default** + **284 on-demand**), **85 Specialist Subagents** (**28 active by default** + **57 on-demand**), **11 MCP Servers**, and **6 pre-installed local CLI/venv/Bun runtimes** — covering reverse engineering, security auditing, LSP semantic code navigation & refactoring, persistent cross-session memory, evidence-backed reliability runtime & recursive agent harnessing, Gemini 3 multimodal research, GUI-to-CLI generation, academic writing & prose humanization, clean-room architecture, full-stack TDD, award-grade UI craft, frame-by-frame web/WebGL animation cloning, GEO-first AI search optimization, lightweight Rust headless browser automation, E2E browser QA, document parsing, procedural sound-effects & audio design, and programmatic/agentic video production.
+This `enhanced007` branch pairs **REA (`rea-agents` v7.0.0)** with a curated, zero-collision ecosystem of **46 Google Antigravity Plugins**, **476 Skills** (**181 active by default** + **295 on-demand**), **91 Specialist Subagents** (**28 active by default** + **63 on-demand**), **11 MCP Servers**, and **6 pre-installed local CLI/venv/Bun runtimes** — covering reverse engineering, security auditing, LSP semantic code navigation & refactoring, persistent cross-session memory, evidence-backed reliability runtime & recursive agent harnessing, official Anthropic skill/MCP/frontend/playground/math toolkits, Gemini 3 multimodal research, GUI-to-CLI generation, academic writing & prose humanization, clean-room architecture, full-stack TDD, award-grade UI craft, frame-by-frame web/WebGL animation cloning, GEO-first AI search optimization, lightweight Rust headless browser automation, E2E browser QA, document parsing, procedural sound-effects & audio design, and programmatic/agentic video production.
 
 ---
 
@@ -9,9 +9,9 @@ This `enhanced007` branch pairs **REA (`rea-agents` v7.0.0)** with a curated, ze
 | Layer | Count | Active by Default | Details |
 | :--- | :---: | :---: | :--- |
 | **REA Core (`rea-agents` v7.0.0)** | 1 | Yes | `rea` MCP server (**282 MCP tools**, **225 CLI commands**, **6 prompts**, skill **v63**) + Antigravity/Gemini CLI/Claude Code/shared skill installer |
-| **Bundled Modular Plugins** | **40** | **37** (`3` on-demand) | Zero-collision packages in `antigravity-pack/plugins/` deployed to `~/.gemini/config/plugins/` |
-| **Agent Skills** | **458** | **174** (+284 on-demand) | Progressive-disclosure `SKILL.md` playbooks (loaded on demand when triggered) |
-| **Specialist Subagents** | **85** | **28** (+57 on-demand) | Dedicated role agents across security, architecture, code review, verification/impact auditing, GEO/SEO audits, DB, QA, a11y, C#, PHP, Bengali, and polyglot/AI/ops packs |
+| **Bundled Modular Plugins** | **46** | **42** (`4` on-demand) | Zero-collision packages in `antigravity-pack/plugins/` deployed to `~/.gemini/config/plugins/` |
+| **Agent Skills** | **476** | **181** (+295 on-demand) | Progressive-disclosure `SKILL.md` playbooks (loaded on demand when triggered) |
+| **Specialist Subagents** | **91** | **28** (+63 on-demand) | Dedicated role agents across security, architecture, code review, verification/impact auditing, GEO/SEO audits, DB, QA, a11y, C#, PHP, Bengali, and polyglot/AI/ops/Anthropic extras packs |
 | **MCP Servers** | **11** | **9** (+2 opt-in) | `rea`, `craft-anything` (320 Rust tools), `serena` (LSP semantic coding), `obscura` (Rust+V8 headless browser), `playwright`, `chrome-devtools`, `ffmpeg-skill` (42 Python tools), `earshot` (20 Python SFX/audio tools), `higgsfield-mcp` (HTTP), plus opt-in `claude-mem` (21 tools + 5 lifecycle hooks) & `gemini-mcp` (34 Gemini 3 multimodal/research tools) |
 | **Local CLI / Venv / Bun Runtimes** | **6** | Yes | Pre-installed in `~/.gemini/config/mcp-runtimes`: `skills` (`v1.9.1`), `@firecrawl/anydoc` (`v0.2.5`), `@rlabs-inc/gemini-mcp` (`v0.8.1`), `gravitas` (`v4.0.0` venv), `geo-seo` (`v1.0.0` Python venv), and `reanimate` (`v1.0.0` Bun/Playwright runtime) |
 
@@ -23,7 +23,7 @@ This `enhanced007` branch pairs **REA (`rea-agents` v7.0.0)** with a curated, ze
 # 1. Preview planned global Antigravity plugin & MCP runtime actions (no files written)
 npm run setup:antigravity-pack -- --dry-run
 
-# 2. Install all 40 plugins & local/remote MCP/CLI/Bun runtimes into ~/.gemini/config/
+# 2. Install all 46 plugins & local/remote MCP/CLI/Bun runtimes into ~/.gemini/config/
 npm run setup:antigravity-pack
 
 # 3. Optional: Activate live Claude-Mem daemon, 5 Antigravity lifecycle hooks & MCP
@@ -58,14 +58,15 @@ Install these two plugins from the Antigravity Plugins Manager UI to complete th
 - **Context7** (`antigravity-plugins-partners/plugin/context7`) — Live, version-accurate SDK/framework documentation lookup
 
 ### Turning On-Demand Plugins On or Off
-Three large ECC expansion packs (`ecc-languages`, `ecc-agentic-ai`, `ecc-ops-business`) ship with `"disabled": true` in `plugin.json` to keep context lean until needed. Toggle any of them on from Antigravity's **Plugins Manager**, or declare overrides in `~/.gemini/config/config.json` (which persist across reinstalls):
+Four specialized expansion packs (`ecc-languages`, `ecc-agentic-ai`, `ecc-ops-business`, and `anthropic-official-extras`) ship with `"disabled": true` in `plugin.json` to keep context lean until needed. Toggle any of them on from Antigravity's **Plugins Manager**, or declare overrides in `~/.gemini/config/config.json` (which persist across reinstalls):
 
 ```json
 {
   "plugins": {
     "ecc-languages": { "enabled": true },
     "ecc-agentic-ai": { "enabled": false },
-    "ecc-ops-business": { "enabled": false }
+    "ecc-ops-business": { "enabled": false },
+    "anthropic-official-extras": { "enabled": false }
   }
 }
 ```
@@ -84,7 +85,13 @@ Three large ECC expansion packs (`ecc-languages`, `ecc-agentic-ai`, `ecc-ops-bus
 | **`ecc-languages`** | `2.2.3` | 80 | 26 | — | On-demand | MIT | Polyglot expansion from `affaan-m/ecc`: Go, Rust, C++, Java/Spring/Quarkus, Kotlin, Swift/Apple, Flutter/Dart, Vue/Nuxt/Angular, Rails, Perl, F#, Godot & UI motion |
 | **`ecc-agentic-ai`** | `2.2.3` | 118 | 24 | — | On-demand | MIT | Agentic & AI expansion from `affaan-m/ecc`: autonomous loops, multi-model councils, GAN/eval harnesses, PyTorch/MLE, scientific DBs, OSINT & deep research |
 | **`ecc-ops-business`** | `2.2.3` | 86 | 7 | — | On-demand | MIT | Ops & domain expansion from `affaan-m/ecc`: Cisco/VLAN/WireGuard, ClickHouse, DeFi/EVM security, HIPAA, supply chain, SEO, content, social & investor ops |
-| **`claude-code-setup`** | `1.0.0` | 1 | 0 | — | Active | Apache-2.0 | Official Anthropic `claude-automation-recommender` (`anthropics/claude-plugins-official`): read-only codebase analyzer recommending tailored hooks, subagents, skills, plugins, and MCP servers |
+| **`claude-code-setup`** | `1.0.1` | 1 | 0 | — | Active | Apache-2.0 | Official Anthropic `claude-automation-recommender` (`anthropics/claude-plugins-official`): read-only codebase analyzer recommending tailored hooks, subagents, skills, plugins, and MCP servers |
+| **`frontend-design`** | `1.1.1` | 1 | 0 | — | Active | Apache-2.0 | Official Anthropic `frontend-design` (`anthropics/claude-plugins-official`): distinctive, production-grade web UI craft avoiding generic AI templates |
+| **`skill-creator`** | `1.0.0` | 1 | 0 | Python eval/packaging helpers | Active | Apache-2.0 | Official Anthropic `skill-creator` (`anthropics/claude-plugins-official`): skill authoring, eval benchmarking, interactive HTML eval viewer, description optimization, and packaging |
+| **`playground`** | `1.0.0` | 1 | 0 | — | Active | Apache-2.0 | Official Anthropic `playground` (`anthropics/claude-plugins-official`): self-contained single-file interactive HTML explorers (`code-map`, `concept-map`, `data-explorer`, `design-playground`, `diff-review`, `document-critique`) |
+| **`mcp-server-dev`** | `1.0.0` | 3 | 0 | — | Active | Apache-2.0 | Official Anthropic MCP dev suite (`anthropics/claude-plugins-official`): `build-mcp-server`, `build-mcp-app`, and `build-mcpb` + 17 reference guides |
+| **`claude-md-management`** | `1.0.0` | 1 | 0 | — | Active | Apache-2.0 | Official Anthropic `claude-md-improver` (`anthropics/claude-plugins-official`): audits and refines repository `CLAUDE.md` / `AGENTS.md` instruction files |
+| **`anthropic-official-extras`** | `1.0.0` | 11 | 6 | — | On-demand | Apache-2.0 | On-demand Apache-2.0 official Anthropic extras (`anthropics/claude-plugins-official`): `plugin-dev` (7 authoring skills + 3 agents), `project-artifact`, `math-olympiad`, and `math-proof` (`siege`/`solo` + 3 proof agents) |
 | **`claude-mem`** | `17.1.1` | 13 | 0 | `claude-mem` (opt-in via `setup-runtime.mjs`) | Active | Apache-2.0 | Persistent cross-session memory (`github.com/thedotmack/claude-mem`): 13 curated skills + live Bun/SQLite/Chroma worker, 21 MCP tools, and 5 Antigravity lifecycle hooks |
 | **`harness2`** | `0.1.0` | 1 | 0 | `setup-harness2.mjs` (`uv` helper) | Active | Apache-2.0 | Google Research recursive agent harnessing (`github.com/google-research/harness2`, arXiv:2610.14224): 8-component contrastive Propose–Probe–Compose optimization + JobBench/LAB/WorkBuddy-Bench guides |
 | **`gravitas`** | `4.0.0` | 2 | 3 | `gravitas` CLI venv + opt-in hooks | Active | MIT | Evidence-backed agent reliability runtime (`github.com/udaysharmadev/Gravitas`): 6 invariants, task contracts, `gravitas` + `gravitas-highstakes` skills, `impact-auditor`/`investigator`/`verifier` subagents, and opt-in Native hooks (`setup-hooks.mjs`) |
@@ -188,7 +195,7 @@ Antigravity uses **progressive disclosure**: active skills are discovered automa
 
 ---
 
-## Specialist Subagent Roster (28 Active + 57 On-Demand)
+## Specialist Subagent Roster (28 Active + 63 On-Demand)
 
 Delegate targeted tasks to the matching subagent instead of doing broad monolithic passes in one context:
 
@@ -225,10 +232,11 @@ Delegate targeted tasks to the matching subagent instead of doing broad monolith
 | **`geo-content`** | `geo-seo` | Content quality, E-E-A-T authority signals, readability, freshness, and AI-quotable passage structure |
 | **`geo-schema`** | `geo-seo` | JSON-LD / Schema.org detection (`fetch_page.py`), validation, and AI-discoverability schema generation |
 
-### On-Demand Subagents (57 Total — Enable Plugin When Needed)
+### On-Demand Subagents (63 Total — Enable Plugin When Needed)
 - **`ecc-languages` (26 subagents):** Dedicated reviewers & build resolvers for Go, Rust, C++, Java/Spring/Quarkus, Kotlin, Swift/Apple, Flutter/Dart, Django, FastAPI, Rails, Vue/Nuxt/Angular, F#, Perl, and Godot.
 - **`ecc-agentic-ai` (24 subagents):** Agent evaluators, multi-model architects, chief-of-staff planners, conversation/comment analyzers, ML/PyTorch specialists, and research orchestrators.
 - **`ecc-ops-business` (7 subagents):** `network-architect`, `network-config-reviewer`, `network-troubleshooter`, `homelab-architect`, `healthcare-reviewer`, `seo-specialist`, and `marketing-agent`.
+- **`anthropic-official-extras` (6 subagents):** `agent-creator`, `plugin-validator`, `skill-reviewer`, `math-proof-judge`, `math-proof-worker`, and `math-proof-worker-deep`.
 
 ---
 
@@ -266,6 +274,7 @@ npx -y claude-mem@17.1.1 antigravity-cli status
 
 # Run companion plugin bundle tests
 node antigravity-pack/plugins/academic-writing-skills/tests/test_academic_writing_skills_bundle.mjs
+node antigravity-pack/plugins/anthropic-official-extras/tests/test_anthropic_official_suite.mjs
 node antigravity-pack/plugins/anydoc/tests/test_anydoc_bundle.mjs
 node antigravity-pack/plugins/awwwards/tests/test_awwwards_bundle.mjs
 node antigravity-pack/plugins/claude-mem/tests/test_claude_mem_bundle.mjs
@@ -294,7 +303,7 @@ node antigravity-pack/plugins/vercel-skills/tests/test_vercel_skills_bundle.mjs
 Each standalone companion plugin preserves its upstream `LICENSE` (and `NOTICE` / `CITATION.cff` where provided), separate from REA's MIT core:
 - **GNU AGPL v3.0:** `openmontage-studio`
 - **GNU GPL v3.0-or-later (SolidLSP MIT):** `serena`
-- **Apache-2.0:** `claude-code-setup`, `claude-mem`, `harness2`, `cli-anything`, `hyperframes`, `obscura`
+- **Apache-2.0:** `claude-code-setup`, `frontend-design`, `skill-creator`, `playground`, `mcp-server-dev`, `claude-md-management`, `anthropic-official-extras`, `claude-mem`, `harness2`, `cli-anything`, `hyperframes`, `obscura`
 - **MIT / Apache-2.0 (dual):** `craft-anything`
 - **MIT (code) & CC BY-NC 4.0 (docs, with Lemomo's irrevocable permission for films you create):** `lemo-opuscar`
 - **CC BY 4.0:** `unslop` (preserving `@heydamir` attribution and `CITATION.cff`)

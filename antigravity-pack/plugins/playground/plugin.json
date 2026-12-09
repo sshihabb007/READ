@@ -1,0 +1,18 @@
+{
+  "name": "playground",
+  "displayName": "Interactive HTML Playground Builder (Anthropic Official)",
+  "version": "1.0.0",
+  "description": "Official Anthropic interactive playground skill (anthropics/claude-plugins-official, Apache-2.0): generates self-contained single-file HTML explorers with live visual controls, code/concept maps, data explorers, diff reviews, and copyable prompt outputs.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Build an interactive HTML playground to tune layout, color, and typography choices live",
+    "Generate a self-contained code-map playground to explore this repository's architecture",
+    "Create a single-file interactive SQL/data explorer playground for this schema"
+  ],
+  "author": {
+    "name": "Anthropic (Packaged for REA Antigravity Pack — Apache-2.0)",
+    "url": "https://github.com/anthropics/claude-plugins-official"
+  },
+  "homepage": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/playground",
+  "repository": "https://github.com/anthropics/claude-plugins-official"
+}

@@ -1,7 +1,7 @@
 {
   "name": "claude-code-setup",
   "displayName": "Claude Code Setup",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Analyze codebases and recommend tailored Claude Code automations such as hooks, skills, MCP servers, plugins, and subagents.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
