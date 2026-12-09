@@ -1,0 +1,18 @@
+{
+  "name": "ui-ux-pro-max",
+  "displayName": "UI/UX Pro Max (Design Intelligence & Token Generator)",
+  "version": "2.15.0",
+  "description": "Searchable zero-dependency UI/UX design intelligence engine (nextlevelbuilder/ui-ux-pro-max-skill, MIT): 80 searchable UI styles, 194 product palettes and reasoning rules, 74 font pairings, 141 UX guidelines, 105 icons, 20 GSAP presets, 25 chart types, W3C DTCG/CSS token export, static HTML previews, and 23 stack playbooks.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Generate a complete design system, W3C tokens, and HTML preview for a SaaS analytics app with ui-ux-pro-max",
+    "Search ui-ux-pro-max UX and accessibility guidelines for accessible forms, dark mode contrast, and mobile navigation",
+    "Recommend typography, color palette, chart types, and Next.js + Tailwind implementation rules with ui-ux-pro-max"
+  ],
+  "author": {
+    "name": "Next Level Builder (Packaged for REA Antigravity Pack — MIT)",
+    "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+  },
+  "homepage": "https://uupm.cc",
+  "repository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+}

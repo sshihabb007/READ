@@ -101,6 +101,7 @@ const PLUGIN_NAMES = [
   "craft-anything",
   "unslop",
   "awwwards",
+  "ui-ux-pro-max",
   "reanimate",
   "geo-seo",
   "obscura",
