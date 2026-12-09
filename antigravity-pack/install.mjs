@@ -30,6 +30,13 @@ import {
   resolveInstalledGravitasCli
 } from "./plugins/gravitas/scripts/install-runtime.mjs";
 import {
+  OBSCURA_VERSION,
+  ensureObscuraRuntime,
+  getManagedObscuraPaths,
+  getPlatformAsset as getObscuraPlatformAsset,
+  resolveInstalledObscuraCli
+} from "./plugins/obscura/scripts/install-runtime.mjs";
+import {
   REANIMATE_VERSION,
   ensureReanimateRuntime,
   findBunExecutable,
@@ -90,6 +97,7 @@ const PLUGIN_NAMES = [
   "awwwards",
   "reanimate",
   "geo-seo",
+  "obscura",
   "playwright-qa",
   "chrome-devtools-plugin"
 ];
@@ -168,6 +176,10 @@ const plannedGeoSeoPython = existingGeoSeoPython ?? managedGeoSeoPython;
 const existingReanimateRuntime = resolveInstalledReanimateRuntime(mcpRuntimesDir);
 const { runtimeDir: managedReanimateDir } = getManagedReanimatePaths(mcpRuntimesDir);
 const bunExe = findBunExecutable();
+const existingObscuraCli = resolveInstalledObscuraCli(mcpRuntimesDir);
+const { cliPath: managedObscuraCli, versionDir: managedObscuraDir } = getManagedObscuraPaths(mcpRuntimesDir);
+const obscuraPlatformAsset = getObscuraPlatformAsset();
+const plannedObscuraCli = existingObscuraCli ?? (obscuraPlatformAsset ? managedObscuraCli : null);
 
 const planned = [
   `Install @playwright/mcp, chrome-devtools-mcp, skills, @firecrawl/anydoc & ${GEMINI_MCP_PACKAGE}@${GEMINI_MCP_VERSION} in ${mcpRuntimesDir}`,
@@ -191,10 +203,16 @@ const planned = [
     : bunExe
       ? `Provision reanimate v${REANIMATE_VERSION} Bun + Playwright runtime into ${managedReanimateDir}`
       : `Skip reanimate Bun runtime provisioning (Bun >= 1.1 not found; install from https://bun.sh then run install-runtime.mjs)`,
+  existingObscuraCli
+    ? `Use existing obscura CLI: ${existingObscuraCli}`
+    : obscuraPlatformAsset
+      ? `Download & SHA-256 verify obscura v${OBSCURA_VERSION} (${obscuraPlatformAsset.file}) into ${managedObscuraDir}`
+      : `Skip obscura binary download (no prebuilt v${OBSCURA_VERSION} release for ${process.platform}-${process.arch})`,
   ...PLUGIN_NAMES.map((name) => {
     const verb =
       name === "chrome-devtools-plugin" ||
       name === "playwright-qa" ||
+      name === "obscura" ||
       name === "ffmpeg-skill" ||
       name === "craft-anything" ||
       name === "serena" ||
@@ -207,6 +225,7 @@ const planned = [
   `Wire craft-anything local stdio MCP: ${plannedCraftAnythingCli} mcp`,
   `Wire serena local stdio MCP: ${plannedSerenaCli} start-mcp-server --context=antigravity --open-web-dashboard false`,
   `Wire earshot local stdio MCP: ${plannedEarshotCli} mcp (EARSHOT_THREADS=3)`,
+  `Wire obscura local stdio MCP: ${plannedObscuraCli ? `${plannedObscuraCli} mcp` : "skipped (no binary for this platform)"}`,
   `Provision gravitas CLI runtime: ${plannedGravitasCli} (Native hooks remain opt-in via setup-hooks.mjs)`,
   `Provision geo-seo Python runtime: ${plannedGeoSeoPython}`,
   `Provision/link reanimate Bun runtime: ${existingReanimateRuntime ?? (bunExe ? managedReanimateDir : "skipped (Bun not found)")}`,
@@ -298,6 +317,15 @@ if (existingReanimateRuntime || bunExe) {
     "Skipping reanimate Bun runtime provisioning (Bun >= 1.1 not found on PATH; install from https://bun.sh then run: node antigravity-pack/plugins/reanimate/scripts/install-runtime.mjs)"
   );
 }
+let obscuraCli = null;
+if (existingObscuraCli || obscuraPlatformAsset) {
+  const { cliPath } = await ensureObscuraRuntime(mcpRuntimesDir);
+  obscuraCli = cliPath;
+} else {
+  console.warn(
+    `Skipping obscura binary download (no prebuilt v${OBSCURA_VERSION} archive for ${process.platform}-${process.arch}; install obscura on PATH then rerun setup)`
+  );
+}
 
 for (const pluginName of PLUGIN_NAMES) {
   const srcDir = path.join(packPluginsDir, pluginName);
@@ -347,19 +375,24 @@ for (const pluginName of PLUGIN_NAMES) {
 
   const templatePath = path.join(destDir, "mcp_config.template.json");
   if (fs.existsSync(templatePath)) {
-    const ffmpegSkillMcpServer = path.join(destDir, "mcp", "server.py");
     const rawTemplate = fs.readFileSync(templatePath, "utf8");
-    const rendered = rawTemplate
-      .replaceAll("{{NODE_EXE}}", process.execPath.replaceAll("\\", "\\\\"))
-      .replaceAll("{{PYTHON_EXE}}", pythonExe.replaceAll("\\", "\\\\"))
-      .replaceAll("{{PLAYWRIGHT_CLI}}", playwrightCli.replaceAll("\\", "\\\\"))
-      .replaceAll("{{CHROME_DEVTOOLS_CLI}}", chromeDevtoolsCli.replaceAll("\\", "\\\\"))
-      .replaceAll("{{FFMPEG_SKILL_MCP_SERVER}}", ffmpegSkillMcpServer.replaceAll("\\", "\\\\"))
-      .replaceAll("{{CRAFT_ANYTHING_CLI}}", craftAnythingCli.replaceAll("\\", "\\\\"))
-      .replaceAll("{{SERENA_CLI}}", serenaCli.replaceAll("\\", "\\\\"))
-      .replaceAll("{{EARSHOT_CLI}}", earshotCli.replaceAll("\\", "\\\\"));
-    fs.writeFileSync(path.join(destDir, "mcp_config.json"), rendered, "utf8");
-    fs.rmSync(templatePath, { force: true });
+    if (rawTemplate.includes("{{OBSCURA_CLI}}") && !obscuraCli) {
+      fs.rmSync(templatePath, { force: true });
+    } else {
+      const ffmpegSkillMcpServer = path.join(destDir, "mcp", "server.py");
+      const rendered = rawTemplate
+        .replaceAll("{{NODE_EXE}}", process.execPath.replaceAll("\\", "\\\\"))
+        .replaceAll("{{PYTHON_EXE}}", pythonExe.replaceAll("\\", "\\\\"))
+        .replaceAll("{{PLAYWRIGHT_CLI}}", playwrightCli.replaceAll("\\", "\\\\"))
+        .replaceAll("{{CHROME_DEVTOOLS_CLI}}", chromeDevtoolsCli.replaceAll("\\", "\\\\"))
+        .replaceAll("{{FFMPEG_SKILL_MCP_SERVER}}", ffmpegSkillMcpServer.replaceAll("\\", "\\\\"))
+        .replaceAll("{{CRAFT_ANYTHING_CLI}}", craftAnythingCli.replaceAll("\\", "\\\\"))
+        .replaceAll("{{SERENA_CLI}}", serenaCli.replaceAll("\\", "\\\\"))
+        .replaceAll("{{EARSHOT_CLI}}", earshotCli.replaceAll("\\", "\\\\"))
+        .replaceAll("{{OBSCURA_CLI}}", (obscuraCli ?? "").replaceAll("\\", "\\\\"));
+      fs.writeFileSync(path.join(destDir, "mcp_config.json"), rendered, "utf8");
+      fs.rmSync(templatePath, { force: true });
+    }
   }
 }
 

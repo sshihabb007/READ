@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "obscura": {
+      "command": "{{OBSCURA_CLI}}",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
+}

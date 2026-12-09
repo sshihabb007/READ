@@ -1,0 +1,18 @@
+{
+  "name": "obscura",
+  "displayName": "Obscura (Rust Headless Browser Engine, CDP & MCP Server)",
+  "version": "0.2.8",
+  "description": "Lightweight pure-Rust + V8 headless browser engine (h4ckf0r0day/obscura, Apache-2.0): native CSS/SVG/Canvas rendering, screenshots, PDF export, parallel scraping, Puppeteer/Playwright CDP server, and a built-in stdio/HTTP MCP server without launching Chromium.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Fetch and inspect https://example.com using Obscura MCP (navigate, snapshot, and screenshot)",
+    "Start an Obscura CDP server for lightweight Puppeteer/Playwright automation without Chromium",
+    "Extract markdown, links, or structured DOM data across multiple URLs using Obscura CLI"
+  ],
+  "author": {
+    "name": "Obscura Contributors (Packaged for REA Antigravity Pack — Apache-2.0)",
+    "url": "https://github.com/h4ckf0r0day/obscura"
+  },
+  "homepage": "https://obscura.sh",
+  "repository": "https://github.com/h4ckf0r0day/obscura"
+}
