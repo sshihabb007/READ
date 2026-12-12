@@ -5,6 +5,18 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  CLAUDE_SEO_VERSION,
+  ensureClaudeSeoRuntime,
+  getManagedClaudeSeoPaths,
+  resolveInstalledClaudeSeoPython
+} from "./plugins/claude-seo/scripts/install-runtime.mjs";
+import {
+  CONDUCTOR_CLI_VERSION,
+  ensureConductorCliRuntime,
+  getManagedConductorPaths,
+  resolveInstalledConductorCli
+} from "./plugins/conductor-oss/scripts/install-runtime.mjs";
+import {
   CRAFT_ANYTHING_VERSION,
   ensureCraftAnythingRuntime,
   resolveInstalledCraftAnythingCli
@@ -30,6 +42,12 @@ import {
   resolveInstalledGravitasCli
 } from "./plugins/gravitas/scripts/install-runtime.mjs";
 import {
+  HEADROOM_VERSION,
+  ensureHeadroomRuntime,
+  getManagedHeadroomPaths,
+  resolveInstalledHeadroomCli
+} from "./plugins/headroom/scripts/install-runtime.mjs";
+import {
   OBSCURA_VERSION,
   ensureObscuraRuntime,
   getManagedObscuraPaths,
@@ -50,6 +68,12 @@ import {
   getManagedSerenaPaths,
   resolveInstalledSerenaCli
 } from "./plugins/serena/scripts/install-runtime.mjs";
+import {
+  SPEC_KIT_VERSION,
+  ensureSpecKitRuntime,
+  getManagedSpecKitPaths,
+  resolveInstalledSpecKitCli
+} from "./plugins/spec-kit/scripts/install-runtime.mjs";
 
 const args = new Set(process.argv.slice(2));
 const dryRun = args.has("--dry-run");
@@ -75,8 +99,12 @@ const PLUGIN_NAMES = [
   "claude-md-management",
   "anthropic-official-extras",
   "claude-mem",
+  "headroom",
   "harness2",
   "gravitas",
+  "spec-kit",
+  "gemini-conductor",
+  "conductor-oss",
   "cli-anything",
   "serena",
   "gemini-mcp",
@@ -101,9 +129,11 @@ const PLUGIN_NAMES = [
   "craft-anything",
   "unslop",
   "awwwards",
+  "mobbin",
   "ui-ux-pro-max",
   "reanimate",
   "geo-seo",
+  "claude-seo",
   "obscura",
   "playwright-qa",
   "chrome-devtools-plugin"
@@ -171,15 +201,27 @@ const plannedCraftAnythingCli =
 const existingSerenaCli = resolveInstalledSerenaCli(mcpRuntimesDir);
 const { cliPath: managedSerenaCli, venvDir: managedSerenaVenv } = getManagedSerenaPaths(mcpRuntimesDir);
 const plannedSerenaCli = existingSerenaCli ?? managedSerenaCli;
+const existingSpecKitCli = resolveInstalledSpecKitCli(mcpRuntimesDir);
+const { cliPath: managedSpecKitCli, venvDir: managedSpecKitVenv } = getManagedSpecKitPaths(mcpRuntimesDir);
+const plannedSpecKitCli = existingSpecKitCli ?? managedSpecKitCli;
 const existingEarshotCli = resolveInstalledEarshotCli(mcpRuntimesDir);
 const { cliPath: managedEarshotCli, venvDir: managedEarshotVenv } = getManagedEarshotPaths(mcpRuntimesDir);
 const plannedEarshotCli = existingEarshotCli ?? managedEarshotCli;
 const existingGravitasCli = resolveInstalledGravitasCli(mcpRuntimesDir);
 const { cliPath: managedGravitasCli, venvDir: managedGravitasVenv } = getManagedGravitasPaths(mcpRuntimesDir);
 const plannedGravitasCli = existingGravitasCli ?? managedGravitasCli;
+const existingHeadroomCli = resolveInstalledHeadroomCli(mcpRuntimesDir);
+const { cliPath: managedHeadroomCli, venvDir: managedHeadroomVenv } = getManagedHeadroomPaths(mcpRuntimesDir);
+const plannedHeadroomCli = existingHeadroomCli ?? managedHeadroomCli;
+const existingConductorCli = resolveInstalledConductorCli(mcpRuntimesDir);
+const { cliPath: managedConductorCli, versionDir: managedConductorDir } = getManagedConductorPaths(mcpRuntimesDir);
+const plannedConductorCli = existingConductorCli ?? managedConductorCli;
 const existingGeoSeoPython = resolveInstalledGeoSeoPython(mcpRuntimesDir);
 const { venvPython: managedGeoSeoPython, venvDir: managedGeoSeoVenv } = getManagedGeoSeoPaths(mcpRuntimesDir);
 const plannedGeoSeoPython = existingGeoSeoPython ?? managedGeoSeoPython;
+const existingClaudeSeoPython = resolveInstalledClaudeSeoPython();
+const { venvPython: managedClaudeSeoPython, venvDir: managedClaudeSeoVenv } = getManagedClaudeSeoPaths();
+const plannedClaudeSeoPython = existingClaudeSeoPython ?? managedClaudeSeoPython;
 const existingReanimateRuntime = resolveInstalledReanimateRuntime(mcpRuntimesDir);
 const { runtimeDir: managedReanimateDir } = getManagedReanimatePaths(mcpRuntimesDir);
 const bunExe = findBunExecutable();
@@ -196,15 +238,27 @@ const planned = [
   existingSerenaCli
     ? `Use existing serena CLI: ${existingSerenaCli}`
     : `Download & SHA-256 verify serena-agent v${SERENA_VERSION} into isolated Python venv ${managedSerenaVenv}`,
+  existingSpecKitCli
+    ? `Use existing spec-kit CLI: ${existingSpecKitCli}`
+    : `Download & SHA-256 verify specify-cli v${SPEC_KIT_VERSION} into isolated Python venv ${managedSpecKitVenv}`,
   existingEarshotCli
     ? `Use existing earshot CLI: ${existingEarshotCli}`
     : `Download & SHA-256 verify earshot v${EARSHOT_VERSION} ([mcp]) into isolated Python venv ${managedEarshotVenv}`,
   existingGravitasCli
     ? `Use existing gravitas CLI: ${existingGravitasCli}`
     : `Download & SHA-256 verify gravitas v${GRAVITAS_VERSION} into isolated Python venv ${managedGravitasVenv}`,
+  existingHeadroomCli
+    ? `Use existing headroom CLI: ${existingHeadroomCli}`
+    : `Download & SHA-256 verify headroom-ai v${HEADROOM_VERSION} ([mcp]) into isolated Python venv ${managedHeadroomVenv}`,
+  existingConductorCli
+    ? `Use existing conductor-oss CLI: ${existingConductorCli}`
+    : `Download & SHA-256 verify conductor-cli v${CONDUCTOR_CLI_VERSION} standalone binary into ${managedConductorDir}`,
   existingGeoSeoPython
     ? `Use existing geo-seo Python venv: ${existingGeoSeoPython}`
     : `Provision geo-seo v${GEO_SEO_VERSION} Python dependencies into isolated venv ${managedGeoSeoVenv}`,
+  existingClaudeSeoPython
+    ? `Use existing claude-seo Python venv: ${existingClaudeSeoPython}`
+    : `Provision claude-seo v${CLAUDE_SEO_VERSION} Python dependencies into isolated venv ${managedClaudeSeoVenv}`,
   existingReanimateRuntime
     ? `Use existing reanimate Bun runtime: ${existingReanimateRuntime}`
     : bunExe
@@ -223,20 +277,27 @@ const planned = [
       name === "ffmpeg-skill" ||
       name === "craft-anything" ||
       name === "serena" ||
-      name === "earshot"
+      name === "spec-kit" ||
+      name === "earshot" ||
+      name === "headroom"
         ? "Deploy/wire plugin"
         : "Deploy plugin";
     return `${verb}: ${name} -> ${path.join(targetPluginsDir, name)}`;
   }),
   `Wire ffmpeg-skill local stdio MCP using Python: ${pythonExe}`,
   `Wire craft-anything local stdio MCP: ${plannedCraftAnythingCli} mcp`,
-  `Wire serena local stdio MCP: ${plannedSerenaCli} start-mcp-server --context=antigravity --open-web-dashboard false`,
+  `Wire serena local stdio MCP (disabled by default — on-demand): ${plannedSerenaCli} start-mcp-server --context=antigravity --open-web-dashboard false`,
+  `Wire spec-kit local stdio MCP: ${plannedSpecKitCli} mcp`,
   `Wire earshot local stdio MCP: ${plannedEarshotCli} mcp (EARSHOT_THREADS=3)`,
+  `Wire headroom local stdio MCP: ${plannedHeadroomCli} mcp serve (HEADROOM_OFFLINE=1)`,
   `Wire obscura local stdio MCP: ${plannedObscuraCli ? `${plannedObscuraCli} mcp` : "skipped (no binary for this platform)"}`,
   `Provision gravitas CLI runtime: ${plannedGravitasCli} (Native hooks remain opt-in via setup-hooks.mjs)`,
+  `Provision conductor-oss CLI runtime: ${plannedConductorCli}`,
   `Provision geo-seo Python runtime: ${plannedGeoSeoPython}`,
+  `Provision claude-seo Python runtime: ${plannedClaudeSeoPython} (Playwright Chromium opt-in via --with-browser)`,
   `Provision/link reanimate Bun runtime: ${existingReanimateRuntime ?? (bunExe ? managedReanimateDir : "skipped (Bun not found)")}`,
-  "Wire higgsfield-studio Streamable HTTP MCP: https://mcp.higgsfield.ai/mcp"
+  "Wire higgsfield-studio Streamable HTTP MCP: https://mcp.higgsfield.ai/mcp",
+  "Wire mobbin Streamable HTTP MCP: https://api.mobbin.com/mcp (OAuth on first use)"
 ];
 
 console.log("REA Enhanced Antigravity Pack Installer");
@@ -310,11 +371,36 @@ function syncPluginDirectory(srcDir, destDir) {
   }
 }
 
+function rewriteMarkdownTokens(rootDirToWalk, replacements) {
+  if (!fs.existsSync(rootDirToWalk)) return;
+  for (const entry of fs.readdirSync(rootDirToWalk, { withFileTypes: true })) {
+    const full = path.join(rootDirToWalk, entry.name);
+    if (entry.isDirectory()) {
+      rewriteMarkdownTokens(full, replacements);
+    } else if (entry.isFile() && entry.name.endsWith(".md")) {
+      const original = fs.readFileSync(full, "utf8");
+      let updated = original;
+      for (const [from, to] of replacements) {
+        if (updated.includes(from)) {
+          updated = updated.replaceAll(from, to);
+        }
+      }
+      if (updated !== original) {
+        fs.writeFileSync(full, updated, "utf8");
+      }
+    }
+  }
+}
+
 const { cliPath: craftAnythingCli } = await ensureCraftAnythingRuntime(mcpRuntimesDir);
 const { cliPath: serenaCli } = await ensureSerenaRuntime(mcpRuntimesDir);
+const { cliPath: specKitCli } = await ensureSpecKitRuntime(mcpRuntimesDir);
 const { cliPath: earshotCli } = await ensureEarshotRuntime(mcpRuntimesDir);
+const { cliPath: headroomCli } = await ensureHeadroomRuntime(mcpRuntimesDir);
 await ensureGravitasRuntime(mcpRuntimesDir);
+await ensureConductorCliRuntime(mcpRuntimesDir);
 await ensureGeoSeoRuntime(mcpRuntimesDir);
+await ensureClaudeSeoRuntime();
 let reanimateNodeModulesDir = null;
 if (existingReanimateRuntime || bunExe) {
   const { nodeModulesDir } = await ensureReanimateRuntime(mcpRuntimesDir);
@@ -380,6 +466,19 @@ for (const pluginName of PLUGIN_NAMES) {
     fs.writeFileSync(path.join(destDir, "rules", "gravitas-invariants.md"), preservedGravitasRules, "utf8");
   }
 
+  if (pluginName === "claude-seo") {
+    const destForward = destDir.replaceAll("\\", "/");
+    const pyCmd = process.platform === "win32" ? "python" : "python3";
+    const replacements = [
+      ['"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo"', `${pyCmd} "${destForward}/scripts/runtime.py"`],
+      ["${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo", `${pyCmd} "${destForward}/scripts/runtime.py"`],
+      ["${CLAUDE_PLUGIN_ROOT}", destForward]
+    ];
+    rewriteMarkdownTokens(path.join(destDir, "skills"), replacements);
+    rewriteMarkdownTokens(path.join(destDir, "agents"), replacements);
+    rewriteMarkdownTokens(path.join(destDir, "extensions"), replacements);
+  }
+
   const templatePath = path.join(destDir, "mcp_config.template.json");
   if (fs.existsSync(templatePath)) {
     const rawTemplate = fs.readFileSync(templatePath, "utf8");
@@ -395,7 +494,9 @@ for (const pluginName of PLUGIN_NAMES) {
         .replaceAll("{{FFMPEG_SKILL_MCP_SERVER}}", ffmpegSkillMcpServer.replaceAll("\\", "\\\\"))
         .replaceAll("{{CRAFT_ANYTHING_CLI}}", craftAnythingCli.replaceAll("\\", "\\\\"))
         .replaceAll("{{SERENA_CLI}}", serenaCli.replaceAll("\\", "\\\\"))
+        .replaceAll("{{SPEC_KIT_CLI}}", specKitCli.replaceAll("\\", "\\\\"))
         .replaceAll("{{EARSHOT_CLI}}", earshotCli.replaceAll("\\", "\\\\"))
+        .replaceAll("{{HEADROOM_CLI}}", headroomCli.replaceAll("\\", "\\\\"))
         .replaceAll("{{OBSCURA_CLI}}", (obscuraCli ?? "").replaceAll("\\", "\\\\"));
       fs.writeFileSync(path.join(destDir, "mcp_config.json"), rendered, "utf8");
       fs.rmSync(templatePath, { force: true });
@@ -405,9 +506,10 @@ for (const pluginName of PLUGIN_NAMES) {
 
 console.log(`\nSuccessfully installed all ${PLUGIN_NAMES.length} REA Enhanced Antigravity plugins!`);
 console.log("Optional opt-in activations:");
-console.log("  - Claude-Mem live daemon & hooks:  node antigravity-pack/plugins/claude-mem/scripts/setup-runtime.mjs");
-console.log("  - Gemini MCP (needs GEMINI_API_KEY): node antigravity-pack/plugins/gemini-mcp/scripts/setup-mcp.mjs --enable --preset full");
-console.log("  - GRAVITAS Native enforcement hooks: node antigravity-pack/plugins/gravitas/scripts/setup-hooks.mjs --enable");
+console.log("  - Serena LSP MCP (disabled by default): agy plugin enable serena");
+console.log("  - Claude-Mem live daemon & hooks:       node antigravity-pack/plugins/claude-mem/scripts/setup-runtime.mjs");
+console.log("  - Gemini MCP (needs GEMINI_API_KEY):    node antigravity-pack/plugins/gemini-mcp/scripts/setup-mcp.mjs --enable --preset full");
+console.log("  - GRAVITAS Native enforcement hooks:    node antigravity-pack/plugins/gravitas/scripts/setup-hooks.mjs --enable");
 console.log("Recommended Marketplace plugins to enable alongside this pack:");
 console.log("  - Superpowers (antigravity-plugins-partners/plugin/superpowers)");
 console.log("  - Context7    (antigravity-plugins-partners/plugin/context7)");

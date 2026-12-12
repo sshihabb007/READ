@@ -1,0 +1,18 @@
+{
+  "name": "spec-kit",
+  "displayName": "GitHub Spec Kit (Spec-Driven Development CLI, Skills & MCP)",
+  "version": "1.5.0",
+  "description": "Official GitHub Spec Kit toolkit (github/spec-kit, specify-cli v1.5.0, MIT): Spec-Driven Development skills (constitution, specify, clarify, plan, tasks, analyze, checklist, implement, converge), native Antigravity (`agy`) scaffolding, extensions/presets/workflows, and stdio MCP server.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Initialize Spec Kit in this project with Antigravity integration and create a project constitution",
+    "Use speckit-specify and speckit-plan to turn this feature request into a spec, plan, and tasks",
+    "Run speckit-analyze and speckit-converge to check implementation completeness against the spec"
+  ],
+  "author": {
+    "name": "GitHub, Inc. & Spec Kit Contributors (Packaged for REA Antigravity Pack — MIT)",
+    "url": "https://github.com/github/spec-kit"
+  },
+  "homepage": "https://github.github.io/spec-kit/",
+  "repository": "https://github.com/github/spec-kit"
+}

@@ -1,8 +1,9 @@
 {
   "name": "serena",
-  "displayName": "Serena (Semantic LSP Code Navigation & Refactoring)",
+  "displayName": "Serena (Semantic LSP Code Navigation & Refactoring — On-Demand)",
   "version": "2.1.0",
-  "description": "LSP-powered semantic code retrieval, symbol-level editing, cross-file refactoring, and project memory MCP toolkit by Oraios AI (v2.1.0) using the official Antigravity context.",
+  "disabled": true,
+  "description": "On-demand LSP-powered semantic code retrieval, symbol-level editing, cross-file refactoring, and project memory MCP toolkit by Oraios AI (v2.1.0) using the official Antigravity context. Ships disabled by default so the LSP MCP server only starts when explicitly enabled.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Activate the current workspace with Serena and map its top-level symbols",

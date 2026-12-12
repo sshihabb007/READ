@@ -1,0 +1,41 @@
+{
+  "name": "claude-seo",
+  "displayName": "Claude SEO",
+  "version": "2.7.1",
+  "description": "Comprehensive SEO analysis suite from AgriciDaniel/claude-seo: 29 skills, 20 specialist SEO subagents, 72 hardened SSRF-safe Python audit scripts (technical SEO, E-E-A-T content, Schema.org, sitemaps, CWV/INP, local/Maps, backlinks, AI/GEO, agentic browsing, ecommerce, hreflang, SXO, clustering, drift monitoring, Google APIs), and 11 optional extensions.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run a full Claude SEO site audit with parallel specialist subagents",
+    "Audit Core Web Vitals, schema markup, and AI agentic readiness for this site",
+    "Generate a SERP-based topic cluster and SEO content brief"
+  ],
+  "author": {
+    "name": "AgriciDaniel",
+    "url": "https://github.com/AgriciDaniel"
+  },
+  "homepage": "https://claude-seo.md",
+  "repository": "https://github.com/AgriciDaniel/claude-seo",
+  "license": "MIT",
+  "keywords": [
+    "seo",
+    "technical-seo",
+    "content-quality",
+    "e-e-a-t",
+    "schema-markup",
+    "core-web-vitals",
+    "local-seo",
+    "geo",
+    "ai-search",
+    "sitemap",
+    "hreflang",
+    "google-search-console",
+    "pagespeed",
+    "crux",
+    "ga4",
+    "backlinks",
+    "semantic-clustering",
+    "sxo",
+    "drift-monitoring",
+    "ecommerce-seo"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "headroom",
+  "displayName": "Headroom (LLM Context Compression & Retrieval MCP)",
+  "version": "0.45.0",
+  "description": "Reversible, lossless-error LLM context compression MCP server and SDK skill (headroomlabs-ai/headroom, headroom-ai v0.45.0): compresses large tool outputs, logs, JSON, and chat history in-process with zero API key via headroom_compress, headroom_retrieve, and headroom_stats.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Compress this large log or JSON output with headroom_compress while keeping errors and stack traces",
+    "Add headroom-ai context compression to this Python or TypeScript LLM pipeline",
+    "Check session token savings with headroom_stats or retrieve an original payload via headroom_retrieve"
+  ],
+  "author": {
+    "name": "Headroom Contributors (Packaged for REA Antigravity Pack — Apache-2.0)",
+    "url": "https://github.com/headroomlabs-ai/headroom"
+  },
+  "homepage": "https://headroomlabs-ai.github.io/headroom/",
+  "repository": "https://github.com/headroomlabs-ai/headroom"
+}

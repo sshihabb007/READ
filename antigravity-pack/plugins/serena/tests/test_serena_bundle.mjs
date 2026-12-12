@@ -20,6 +20,7 @@ test("manifest, logo, upstream GPL/MIT license files, README, and SKILL.md front
   const manifest = JSON.parse(fs.readFileSync(path.join(PLUGIN_ROOT, "plugin.json"), "utf8"));
   assert.equal(manifest.name, "serena");
   assert.equal(manifest.version, SERENA_VERSION);
+  assert.equal(manifest.disabled, true, "serena ships disabled by default (on-demand startup)");
   assert.ok(fs.existsSync(path.join(PLUGIN_ROOT, manifest.logo)), "logo exists");
   assert.ok(
     Array.isArray(manifest.suggestedPrompts) && manifest.suggestedPrompts.length <= 3,

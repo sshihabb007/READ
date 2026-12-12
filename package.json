@@ -382,7 +382,8 @@
     "licenses:check": "node scripts/generate-third-party-inventory.mjs --check",
     "lint:typed": "node scripts/ci/static-check-report.mjs typed-lint",
     "knip:production": "node scripts/ci/production-reachability-report.mjs",
-    "setup:antigravity-pack": "node antigravity-pack/install.mjs"
+    "setup:antigravity-pack": "node antigravity-pack/install.mjs",
+    "check:antigravity-updates": "node antigravity-pack/check-updates.mjs"
   },
   "lint-staged": {
     "*.{cjs,cts,js,jsx,mjs,mts,ts,tsx}": [

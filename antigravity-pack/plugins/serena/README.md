@@ -8,6 +8,14 @@ Packages [Oraios Serena](https://github.com/oraios/serena) (`serena-agent` `v2.1
 - **Skill (`serena`)**: Progressive-disclosure guide in `skills/serena/SKILL.md` for project activation, token-efficient symbol overview/search, cross-file reference tracing, atomic symbol refactoring, project memories, and v2 REPL mode.
 - **Runtime Installer (`scripts/install-runtime.mjs`)**: Downloads the pinned `serena-agent==2.1.0` PyPI wheel, verifies its SHA-256 digest before installation, and installs it into the isolated runtime venv.
 
+## On-Demand Startup (Disabled by Default)
+
+Serena ships with `"disabled": true` in `plugin.json` so its Python + SolidLSP MCP server does **not** auto-start when Antigravity launches. Enable it only when you want symbol-level LSP refactoring:
+
+- **Antigravity UI:** Toggle **Serena** on in **Plugins Manager**, or
+- **Antigravity CLI:** `agy plugin enable serena` (and `agy plugin disable serena` when finished), or
+- **Global config (`~/.gemini/config/config.json`):** set `"plugins": { "serena": { "enabled": true } }`.
+
 ## First-Use Note in Antigravity
 
 Because Antigravity manages global MCP servers without per-workspace `cwd` substitution, ask the agent once per workspace session:

@@ -1,0 +1,29 @@
+{
+  "name": "gemini-conductor",
+  "displayName": "Conductor (Spec-Driven Dev)",
+  "version": "0.3.0",
+  "description": "Spec-Driven Development plugin from gemini-cli-extensions/conductor enabling Context -> Spec & Plan -> Implement workflows, persistent project tracks, Antigravity modal rules, Git-aware revert, and code review.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Set up Conductor in this project with product, tech stack, and workflow artifacts",
+    "Plan a new Conductor feature track with spec.md and plan.md",
+    "Implement the active Conductor track step by step"
+  ],
+  "author": {
+    "name": "Google / Gemini CLI Extensions",
+    "url": "https://github.com/gemini-cli-extensions/conductor"
+  },
+  "homepage": "https://github.com/gemini-cli-extensions/conductor",
+  "repository": "https://github.com/gemini-cli-extensions/conductor",
+  "license": "Apache-2.0",
+  "keywords": [
+    "conductor",
+    "spec-driven-development",
+    "sdd",
+    "planning",
+    "tracks",
+    "gemini-cli",
+    "antigravity",
+    "workflow"
+  ]
+}

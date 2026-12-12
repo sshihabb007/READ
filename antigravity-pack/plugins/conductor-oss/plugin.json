@@ -1,0 +1,32 @@
+{
+  "name": "conductor-oss",
+  "displayName": "Conductor OSS",
+  "version": "1.8.0",
+  "description": "Durable workflow and AI agent orchestration from conductor-oss/conductor, bundling the official Conductor OSS skill (17 references, workflow/agent examples, stdlib REST fallback) and SHA-256-verified standalone conductor CLI v0.1.9.",
+  "logo": "assets/Conductor_favicon.svg",
+  "suggestedPrompts": [
+    "Create a durable Conductor workflow with LLM_CHAT_COMPLETE and a fallback SWITCH",
+    "Scaffold a Python Conductor Agent with tools and human-in-the-loop approval",
+    "Review and optimize my Conductor workflow JSON against the 40-rule checklist"
+  ],
+  "author": {
+    "name": "Conductor OSS / Orkes",
+    "email": "developers@orkes.io",
+    "url": "https://conductor-oss.org/"
+  },
+  "homepage": "https://conductor-oss.org/",
+  "repository": "https://github.com/conductor-oss/conductor",
+  "license": "Apache-2.0",
+  "keywords": [
+    "conductor",
+    "conductor-oss",
+    "orkes",
+    "workflow",
+    "durable-execution",
+    "orchestration",
+    "microservices",
+    "ai-agents",
+    "a2a",
+    "mcp"
+  ]
+}

@@ -1,0 +1,1004 @@
+{
+  "schemaVersion": 1,
+  "policy": "read-only-check-user-approval-required",
+  "description": "Canonical upstream GitHub, npm, and PyPI source registry for all 53 bundled REA Enhanced Antigravity Companion Pack plugins. Used by antigravity-pack/check-updates.mjs to check for newer releases without modifying any files until the user explicitly approves updates.",
+  "lastReviewed": "2026-12-12",
+  "plugins": [
+    {
+      "plugin": "rea-security-forensics",
+      "version": "1.0.0",
+      "license": "MIT",
+      "packaging": "curated-multi-repo",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/trailofbits/skills",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": null,
+          "notes": "Curated 12 Trail of Bits security/forensics skills paired with REA-specific rea-end-to-end-pipeline and rea-security-auditor subagent."
+        }
+      ]
+    },
+    {
+      "plugin": "architecture-studio",
+      "version": "1.0.0",
+      "license": "MIT",
+      "packaging": "curated-multi-repo",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/konraddzbik/architecture-diagram-skill",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": null,
+          "notes": "Curated architecture diagram & EventStorming studio (konraddzbik + CryoThrust + dwsy + Addy Osmani)."
+        }
+      ]
+    },
+    {
+      "plugin": "engineering-craft",
+      "version": "1.0.0",
+      "license": "MIT",
+      "packaging": "curated-multi-repo",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/addyosmani/agent-skills",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": null,
+          "notes": "Curated SDLC & engineering craft skills (deduplicated against Superpowers)."
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/vercel-labs/agent-skills",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": null,
+          "notes": "React/Next.js performance and Web Interface Guidelines skills."
+        }
+      ]
+    },
+    {
+      "plugin": "ecc-core",
+      "version": "2.2.3",
+      "license": "MIT",
+      "packaging": "curated-subset",
+      "updateStrategy": "github-release-tag",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/affaan-m/ecc",
+          "branch": "main",
+          "pinnedTag": "v2.2.3",
+          "pinnedCommit": null,
+          "notes": "Curated active core (32 skills + 15 zero-overlap subagents) split from affaan-m/ecc."
+        }
+      ]
+    },
+    {
+      "plugin": "ecc-languages",
+      "version": "2.2.3",
+      "license": "MIT",
+      "packaging": "curated-subset",
+      "updateStrategy": "github-release-tag",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/affaan-m/ecc",
+          "branch": "main",
+          "pinnedTag": "v2.2.3",
+          "pinnedCommit": null,
+          "notes": "On-demand polyglot pack (80 skills + 26 subagents, disabled by default) split from affaan-m/ecc."
+        }
+      ]
+    },
+    {
+      "plugin": "ecc-agentic-ai",
+      "version": "2.2.3",
+      "license": "MIT",
+      "packaging": "curated-subset",
+      "updateStrategy": "github-release-tag",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/affaan-m/ecc",
+          "branch": "main",
+          "pinnedTag": "v2.2.3",
+          "pinnedCommit": null,
+          "notes": "On-demand agentic/AI pack (118 skills + 24 subagents, disabled by default) split from affaan-m/ecc."
+        }
+      ]
+    },
+    {
+      "plugin": "ecc-ops-business",
+      "version": "2.2.3",
+      "license": "MIT",
+      "packaging": "curated-subset",
+      "updateStrategy": "github-release-tag",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/affaan-m/ecc",
+          "branch": "main",
+          "pinnedTag": "v2.2.3",
+          "pinnedCommit": null,
+          "notes": "On-demand ops/domain pack (86 skills + 7 subagents, disabled by default) split from affaan-m/ecc."
+        }
+      ]
+    },
+    {
+      "plugin": "claude-code-setup",
+      "version": "1.0.1",
+      "license": "Apache-2.0",
+      "packaging": "subdir-plugin",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/anthropics/claude-plugins-official",
+          "subpath": "plugins/claude-code-setup",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": null,
+          "notes": "Official Anthropic claude-automation-recommender skill and 5 references."
+        }
+      ]
+    },
+    {
+      "plugin": "frontend-design",
+      "version": "1.1.1",
+      "license": "Apache-2.0",
+      "packaging": "subdir-plugin",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/anthropics/claude-plugins-official",
+          "subpath": "plugins/frontend-design",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": null,
+          "notes": "Official Anthropic frontend-design UI/UX skill."
+        }
+      ]
+    },
+    {
+      "plugin": "skill-creator",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "packaging": "subdir-plugin",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/anthropics/claude-plugins-official",
+          "subpath": "plugins/skill-creator",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": null,
+          "notes": "Official Anthropic skill authoring, evaluation, and optimization toolkit."
+        }
+      ]
+    },
+    {
+      "plugin": "playground",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "packaging": "subdir-plugin",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/anthropics/claude-plugins-official",
+          "subpath": "plugins/playground",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": null,
+          "notes": "Official Anthropic interactive single-file HTML playground builder skill."
+        }
+      ]
+    },
+    {
+      "plugin": "mcp-server-dev",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "packaging": "subdir-plugin",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/anthropics/claude-plugins-official",
+          "subpath": "plugins/mcp-server-dev",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": null,
+          "notes": "Official Anthropic MCP server, MCP App, and .mcpb development suite."
+        }
+      ]
+    },
+    {
+      "plugin": "claude-md-management",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "packaging": "subdir-plugin",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/anthropics/claude-plugins-official",
+          "subpath": "plugins/claude-md-management",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": null,
+          "notes": "Official Anthropic CLAUDE.md and project memory audit skill."
+        }
+      ]
+    },
+    {
+      "plugin": "anthropic-official-extras",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "packaging": "subdir-plugin",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/anthropics/claude-plugins-official",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": null,
+          "notes": "On-demand official Anthropic extras (disabled by default): plugin-dev, project-artifact, math-olympiad, math-proof."
+        }
+      ]
+    },
+    {
+      "plugin": "claude-mem",
+      "version": "17.1.1",
+      "license": "Apache-2.0",
+      "packaging": "direct-repo",
+      "updateStrategy": "npm-registry",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/thedotmack/claude-mem",
+          "branch": "main",
+          "pinnedTag": "v17.1.1",
+          "pinnedCommit": null
+        },
+        {
+          "kind": "npm",
+          "package": "claude-mem",
+          "url": "https://www.npmjs.com/package/claude-mem",
+          "pinnedVersion": "17.1.1",
+          "notes": "Runtime version pinned in scripts/setup-runtime.mjs."
+        }
+      ]
+    },
+    {
+      "plugin": "headroom",
+      "version": "0.45.0",
+      "license": "Apache-2.0",
+      "packaging": "direct-repo",
+      "updateStrategy": "pypi-registry",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/headroomlabs-ai/headroom",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": null,
+          "notes": "Official Headroom repository (SKILL.md, MCP docs, CLI & proxy; GitHub tags use an older series than PyPI headroom-ai)."
+        },
+        {
+          "kind": "pypi",
+          "package": "headroom-ai",
+          "url": "https://pypi.org/project/headroom-ai/",
+          "pinnedVersion": "0.45.0",
+          "notes": "Platform cp310-abi3 wheel URLs and SHA-256 digests pinned in scripts/install-runtime.mjs."
+        }
+      ]
+    },
+    {
+      "plugin": "harness2",
+      "version": "0.1.0",
+      "license": "Apache-2.0",
+      "packaging": "direct-repo",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/google-research/harness2",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": null,
+          "notes": "Google Research Harness^2 skill, references, and uv workspace helper."
+        }
+      ]
+    },
+    {
+      "plugin": "gravitas",
+      "version": "4.0.0",
+      "license": "MIT",
+      "packaging": "direct-repo",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/udaysharmadev/Gravitas",
+          "branch": "main",
+          "pinnedTag": "v4.0.0",
+          "pinnedCommit": "91300d175fcd153dd0c085450a6c4edfb41293c2",
+          "notes": "Archive SHA-256 & commit pinned in scripts/install-runtime.mjs."
+        }
+      ]
+    },
+    {
+      "plugin": "spec-kit",
+      "version": "1.5.0",
+      "license": "MIT",
+      "packaging": "direct-repo",
+      "updateStrategy": "pypi-registry",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/github/spec-kit",
+          "branch": "main",
+          "pinnedTag": "v1.5.0",
+          "pinnedCommit": null,
+          "notes": "Official GitHub Spec Kit SDD toolkit: 10 Antigravity skills (spec-kit hub + 9 agy-generated speckit-* skills), spec-driven.md reference, and stdio MCP server (`specify mcp`)."
+        },
+        {
+          "kind": "pypi",
+          "package": "specify-cli",
+          "url": "https://pypi.org/project/specify-cli/",
+          "pinnedVersion": "1.5.0",
+          "notes": "Pure-Python wheel URL and SHA-256 pinned in scripts/install-runtime.mjs."
+        }
+      ]
+    },
+    {
+      "plugin": "gemini-conductor",
+      "version": "0.3.0",
+      "license": "Apache-2.0",
+      "packaging": "direct-repo",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/gemini-cli-extensions/conductor",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+          "notes": "Official Gemini CLI / Antigravity Spec-Driven Development plugin (6 conductor-* skills + rules/conductor_antigravity.md)."
+        }
+      ]
+    },
+    {
+      "plugin": "conductor-oss",
+      "version": "1.8.0",
+      "license": "Apache-2.0",
+      "packaging": "direct-repo",
+      "updateStrategy": "npm-registry",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/conductor-oss/conductor",
+          "branch": "main",
+          "pinnedTag": "v3.34.10",
+          "pinnedCommit": null,
+          "notes": "Core Conductor OSS durable workflow & AI agent orchestration engine."
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/conductor-oss/conductor-skills",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": null,
+          "notes": "Official Conductor OSS agent skill, 17 references, workflow/agent examples, and conductor_api.py."
+        },
+        {
+          "kind": "npm",
+          "package": "@conductor-oss/conductor-skills",
+          "url": "https://www.npmjs.com/package/@conductor-oss/conductor-skills",
+          "pinnedVersion": "1.8.0"
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/conductor-oss/conductor-cli",
+          "branch": "main",
+          "pinnedTag": "v0.1.9",
+          "pinnedCommit": null,
+          "notes": "Standalone native Go CLI release SHA-256 digests pinned in scripts/install-runtime.mjs."
+        }
+      ]
+    },
+    {
+      "plugin": "cli-anything",
+      "version": "0.4.0",
+      "license": "Apache-2.0",
+      "packaging": "direct-repo",
+      "updateStrategy": "github-release-tag",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/HKUDS/CLI-Anything",
+          "branch": "main",
+          "pinnedTag": "v0.4.0",
+          "pinnedCommit": null,
+          "notes": "Vendored HARNESS.md, commands, guides, Python scripts, and cli-hub-meta-skill."
+        }
+      ]
+    },
+    {
+      "plugin": "serena",
+      "version": "2.1.0",
+      "license": "GPL-3.0-or-later / MIT (SolidLSP)",
+      "packaging": "direct-repo",
+      "updateStrategy": "pypi-registry",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/oraios/serena",
+          "branch": "main",
+          "pinnedTag": "v2.1.0",
+          "pinnedCommit": null
+        },
+        {
+          "kind": "pypi",
+          "package": "serena-agent",
+          "url": "https://pypi.org/project/serena-agent/",
+          "pinnedVersion": "2.1.0",
+          "notes": "Wheel URL and SHA-256 pinned in scripts/install-runtime.mjs. Ships disabled by default (on-demand LSP MCP startup)."
+        }
+      ]
+    },
+    {
+      "plugin": "gemini-mcp",
+      "version": "0.8.1",
+      "license": "MIT",
+      "packaging": "npm-package",
+      "updateStrategy": "npm-registry",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/rlabs-inc/gemini-mcp",
+          "branch": "main",
+          "pinnedTag": "v0.8.1",
+          "pinnedCommit": null
+        },
+        {
+          "kind": "npm",
+          "package": "@rlabs-inc/gemini-mcp",
+          "url": "https://www.npmjs.com/package/@rlabs-inc/gemini-mcp",
+          "pinnedVersion": "0.8.1",
+          "notes": "Pinned in antigravity-pack/install.mjs and scripts/setup-mcp.mjs."
+        }
+      ]
+    },
+    {
+      "plugin": "vercel-skills",
+      "version": "1.9.1",
+      "license": "MIT",
+      "packaging": "npm-package",
+      "updateStrategy": "npm-registry",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/vercel-labs/skills",
+          "branch": "main",
+          "pinnedTag": "v1.9.1",
+          "pinnedCommit": null
+        },
+        {
+          "kind": "npm",
+          "package": "skills",
+          "url": "https://www.npmjs.com/package/skills",
+          "pinnedVersion": "1.9.1"
+        }
+      ]
+    },
+    {
+      "plugin": "anydoc",
+      "version": "0.2.5",
+      "license": "MIT",
+      "packaging": "npm-package",
+      "updateStrategy": "npm-registry",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/firecrawl/anydoc",
+          "branch": "main",
+          "pinnedTag": "v0.2.5",
+          "pinnedCommit": null
+        },
+        {
+          "kind": "npm",
+          "package": "@firecrawl/anydoc",
+          "url": "https://www.npmjs.com/package/@firecrawl/anydoc",
+          "pinnedVersion": "0.2.5"
+        }
+      ]
+    },
+    {
+      "plugin": "academic-writing-skills",
+      "version": "2.1.0",
+      "license": "MIT",
+      "packaging": "direct-repo",
+      "updateStrategy": "github-release-tag",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/WenyuChiou/academic-writing-skills",
+          "branch": "main",
+          "pinnedTag": "v2.1.0",
+          "pinnedCommit": "dda8923",
+          "notes": "English skills (academic-writing-skills + paper-review), 30 overlays, and 19 Python audit scripts."
+        }
+      ]
+    },
+    {
+      "plugin": "humanize-writing",
+      "version": "2.0.0",
+      "license": "MIT",
+      "packaging": "direct-repo",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/jpeggdev/humanize-writing",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": "da03340",
+          "notes": "Wikipedia Signs of AI Writing humanizer skill + references/ai-tells.md."
+        }
+      ]
+    },
+    {
+      "plugin": "humanize-writing-skill",
+      "version": "1.0.0",
+      "license": "MIT",
+      "packaging": "direct-repo",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/lguz/humanize-writing-skill",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": "4b7c37f",
+          "notes": "Skill frontmatter name disambiguated to humanize-writing-skill to avoid colliding with jpeggdev/humanize-writing."
+        }
+      ]
+    },
+    {
+      "plugin": "humanizer",
+      "version": "4.0.0",
+      "license": "MIT",
+      "packaging": "direct-repo",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/blader/humanizer",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": "a32f244",
+          "notes": "blader/humanizer v4.0.0 SKILL.md + agents/openai.yaml."
+        }
+      ]
+    },
+    {
+      "plugin": "replica-suite",
+      "version": "1.0.0",
+      "license": "MIT",
+      "packaging": "direct-repo",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/Jakeschincariol/replica-skill",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": null
+        }
+      ]
+    },
+    {
+      "plugin": "remotion-suite",
+      "version": "4.0.545",
+      "license": "MIT",
+      "packaging": "npm-package",
+      "updateStrategy": "npm-registry",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/remotion-dev/remotion",
+          "branch": "main",
+          "pinnedTag": "v4.0.545",
+          "pinnedCommit": null
+        },
+        {
+          "kind": "npm",
+          "package": "@remotion/skills",
+          "url": "https://www.npmjs.com/package/@remotion/skills",
+          "pinnedVersion": "4.0.545"
+        }
+      ]
+    },
+    {
+      "plugin": "hyperframes",
+      "version": "0.9.104",
+      "license": "Apache-2.0",
+      "packaging": "direct-repo",
+      "updateStrategy": "github-release-tag",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/heygen-com/hyperframes",
+          "branch": "main",
+          "pinnedTag": "v0.9.104",
+          "pinnedCommit": null
+        },
+        {
+          "kind": "npm",
+          "package": "hyperframes",
+          "url": "https://www.npmjs.com/package/hyperframes",
+          "pinnedVersion": "0.9.104"
+        }
+      ]
+    },
+    {
+      "plugin": "ghost-editor",
+      "version": "0.3.0",
+      "license": "MIT",
+      "packaging": "direct-repo",
+      "updateStrategy": "github-release-tag",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/kurbaitaev/ghost-editor",
+          "branch": "main",
+          "pinnedTag": "v0.3.0",
+          "pinnedCommit": null
+        }
+      ]
+    },
+    {
+      "plugin": "ffmpeg-skill",
+      "version": "4.3.6",
+      "license": "MIT",
+      "packaging": "direct-repo",
+      "updateStrategy": "github-release-tag",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/kajisho5/ffmpeg-skill",
+          "branch": "main",
+          "pinnedTag": "v4.3.6",
+          "pinnedCommit": null
+        }
+      ]
+    },
+    {
+      "plugin": "earshot",
+      "version": "1.0.0",
+      "license": "MIT",
+      "packaging": "direct-repo",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/Leonxlnx/earshot",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+          "notes": "Archive SHA-256 & commit pinned in scripts/install-runtime.mjs."
+        }
+      ]
+    },
+    {
+      "plugin": "whisper-captions",
+      "version": "1.0.0",
+      "license": "MIT",
+      "packaging": "local-original",
+      "updateStrategy": "local",
+      "sources": [
+        {
+          "kind": "local",
+          "url": "https://github.com/sshihabb007/READ",
+          "subpath": "antigravity-pack/plugins/whisper-captions",
+          "notes": "Maintained directly in REA Enhanced Companion Pack."
+        }
+      ]
+    },
+    {
+      "plugin": "yt-dlp-media",
+      "version": "1.0.0",
+      "license": "MIT",
+      "packaging": "local-original",
+      "updateStrategy": "local",
+      "sources": [
+        {
+          "kind": "local",
+          "url": "https://github.com/sshihabb007/READ",
+          "subpath": "antigravity-pack/plugins/yt-dlp-media",
+          "notes": "Maintained directly in REA Enhanced Companion Pack."
+        }
+      ]
+    },
+    {
+      "plugin": "higgsfield-studio",
+      "version": "0.14.0",
+      "license": "MIT",
+      "packaging": "direct-repo",
+      "updateStrategy": "github-release-tag",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/higgsfield-ai/skills",
+          "branch": "main",
+          "pinnedTag": "v0.14.0",
+          "pinnedCommit": null,
+          "notes": "9 official Higgsfield skills paired with editorial-motion-graphics and Higgsfield Streamable HTTP MCP."
+        }
+      ]
+    },
+    {
+      "plugin": "claude-shorts",
+      "version": "1.0.0",
+      "license": "MIT",
+      "packaging": "direct-repo",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/AgriciDaniel/claude-shorts",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": null
+        }
+      ]
+    },
+    {
+      "plugin": "openmontage-studio",
+      "version": "1.0.0",
+      "license": "AGPL-3.0",
+      "packaging": "direct-repo",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/OpenMontageInc/OpenMontage",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": null
+        }
+      ]
+    },
+    {
+      "plugin": "lemo-opuscar",
+      "version": "2.0.0",
+      "license": "MIT / CC-BY-NC-4.0",
+      "packaging": "direct-repo",
+      "updateStrategy": "github-release-tag",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/lemomo-ai/lemo-opuscar",
+          "branch": "main",
+          "pinnedTag": "v2.0.0",
+          "pinnedCommit": null
+        }
+      ]
+    },
+    {
+      "plugin": "craft-anything",
+      "version": "0.6.1",
+      "license": "MIT / Apache-2.0",
+      "packaging": "direct-repo",
+      "updateStrategy": "github-release-tag",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/storytold/craft-anything",
+          "branch": "main",
+          "pinnedTag": "v0.6.1",
+          "pinnedCommit": null,
+          "notes": "Release zip/tarball SHA-256 digests pinned in scripts/install-runtime.mjs."
+        }
+      ]
+    },
+    {
+      "plugin": "unslop",
+      "version": "1.0.0",
+      "license": "CC-BY-4.0",
+      "packaging": "direct-repo",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/heydamir/unslop",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": null
+        }
+      ]
+    },
+    {
+      "plugin": "awwwards",
+      "version": "1.9.0",
+      "license": "MIT",
+      "packaging": "direct-repo",
+      "updateStrategy": "github-release-tag",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/SandroHub013/awwwards-skill",
+          "branch": "main",
+          "pinnedTag": "v1.9.0",
+          "pinnedCommit": null
+        }
+      ]
+    },
+    {
+      "plugin": "mobbin",
+      "version": "1.5.0",
+      "license": "MIT",
+      "packaging": "direct-repo",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/mobbin/skills",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": "29833bd81a9d40dc35b95f5a591b4561787f040a",
+          "notes": "Official Mobbin Antigravity plugin (4 skills + Streamable HTTP MCP at https://api.mobbin.com/mcp)."
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/mobbin/mobbin-mcp-server",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": "61d8fe5ace672b856740add77f8a9f8cd778bacb",
+          "notes": "Official Mobbin MCP server connector repository."
+        }
+      ]
+    },
+    {
+      "plugin": "ui-ux-pro-max",
+      "version": "2.15.0",
+      "license": "MIT",
+      "packaging": "direct-repo",
+      "updateStrategy": "github-release-tag",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+          "branch": "main",
+          "pinnedTag": "v2.15.0",
+          "pinnedCommit": null,
+          "notes": "Zero-dependency UI/UX design intelligence engine with searchable styles, palettes, font pairings, and W3C token export."
+        }
+      ]
+    },
+    {
+      "plugin": "reanimate",
+      "version": "1.0.0",
+      "license": "MIT",
+      "packaging": "direct-repo",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/NiazMorshed2007/reanimate",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": null,
+          "notes": "Frame-by-frame web, Canvas, WebGL/WebGPU, Three.js, GIF, and Lottie animation reverse-engineering skill + Bun/Playwright runtime."
+        }
+      ]
+    },
+    {
+      "plugin": "geo-seo",
+      "version": "1.0.0",
+      "license": "MIT",
+      "packaging": "direct-repo",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/zubair-trabzada/geo-seo-claude",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": "989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c",
+          "notes": "Paired with standalone geo-seo-master 2026 playbook; commit pinned in scripts/install-runtime.mjs."
+        }
+      ]
+    },
+    {
+      "plugin": "claude-seo",
+      "version": "2.7.1",
+      "license": "MIT",
+      "packaging": "direct-repo",
+      "updateStrategy": "github-release-tag",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/AgriciDaniel/claude-seo",
+          "branch": "main",
+          "pinnedTag": "v2.7.1",
+          "pinnedCommit": null,
+          "notes": "29 SEO skills (hub disambiguated to claude-seo), 20 specialist SEO subagents, 72 SSRF-safe Python audit scripts, and 11 optional extensions."
+        }
+      ]
+    },
+    {
+      "plugin": "obscura",
+      "version": "0.2.8",
+      "license": "Apache-2.0",
+      "packaging": "direct-repo",
+      "updateStrategy": "github-release-tag",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/h4ckf0r0day/obscura",
+          "branch": "main",
+          "pinnedTag": "v0.2.8",
+          "pinnedCommit": null,
+          "notes": "Lightweight pure-Rust + V8 headless browser engine, CDP server, and stdio/HTTP MCP server; platform archive SHA-256s pinned in scripts/install-runtime.mjs."
+        }
+      ]
+    },
+    {
+      "plugin": "playwright-qa",
+      "version": "1.0.0",
+      "license": "MIT",
+      "packaging": "npm-package",
+      "updateStrategy": "npm-registry",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/microsoft/playwright-mcp",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": null
+        },
+        {
+          "kind": "npm",
+          "package": "@playwright/mcp",
+          "url": "https://www.npmjs.com/package/@playwright/mcp",
+          "pinnedVersion": null,
+          "notes": "Installed floating latest into ~/.gemini/config/mcp-runtimes by install.mjs."
+        }
+      ]
+    },
+    {
+      "plugin": "chrome-devtools-plugin",
+      "version": "0.21.0",
+      "license": "MIT",
+      "packaging": "npm-package",
+      "updateStrategy": "npm-registry",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+          "branch": "main",
+          "pinnedTag": "v0.21.0",
+          "pinnedCommit": null
+        },
+        {
+          "kind": "npm",
+          "package": "chrome-devtools-mcp",
+          "url": "https://www.npmjs.com/package/chrome-devtools-mcp",
+          "pinnedVersion": "0.21.0"
+        }
+      ]
+    }
+  ]
+}

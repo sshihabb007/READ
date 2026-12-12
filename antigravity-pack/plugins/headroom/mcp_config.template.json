@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "headroom": {
+      "command": "{{HEADROOM_CLI}}",
+      "args": [
+        "mcp",
+        "serve"
+      ],
+      "env": {
+        "HEADROOM_OFFLINE": "1"
+      }
+    }
+  }
+}
