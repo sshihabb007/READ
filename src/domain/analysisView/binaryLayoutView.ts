@@ -1,4 +1,6 @@
+import { selectViewPageWithSingleRowFallback } from "./byteBoundedViewRows.js";
 import { appendToMapList } from "../appendToMapList.js";
+import { completeSummaryView } from "./analysisViewBase.js";
 import {
   analysisViewInputError,
   invalidAnalysisView,
@@ -23,7 +25,6 @@ import {
   artifactReportContext,
   boundedViewMessages,
   completeWithinViewCoverage as completeCoverage,
-  pageViewCoverage as pageCoverage,
 } from "./analysisViewCoverage.js";
 
 type LayoutName = BinaryLayout["sections"][number]["name"];
@@ -152,6 +153,14 @@ const layoutSummary = (layout: BinaryLayout) => ({
   limitation_count: layout.limitations.length,
 });
 
+const OTHER_VIEW_REQUIREMENTS: ReadonlyMap<AdmittedView["kind"], string> =
+  new Map([
+    ["native", "Native views require analyze_function Evidence."],
+    ["inventory", "Inventory views require artifact Evidence."],
+    ["wasm", "WASM views require inspect_wasm_artifact Evidence."],
+    ["evm", "EVM views require inspect_evm_interface Evidence."],
+  ]);
+
 /** Project one layout view without re-running the decoder. */
 export const projectBinaryLayoutView = (
   parent: AnalysisViewParent,
@@ -159,34 +168,16 @@ export const projectBinaryLayoutView = (
   view: AdmittedView,
 ) => {
   const shared = parentFields(parent, layout);
-  if (view.kind === "native")
-    return invalidAnalysisView(
-      "Native views require analyze_function Evidence.",
-    );
-  if (view.kind === "inventory")
-    return invalidAnalysisView("Inventory views require artifact Evidence.");
-  if (view.kind === "wasm")
-    return invalidAnalysisView(
-      "WASM views require inspect_wasm_artifact Evidence.",
-    );
-  if (view.kind === "evm")
-    return invalidAnalysisView(
-      "EVM views require inspect_evm_interface Evidence.",
-    );
+  const requirement = OTHER_VIEW_REQUIREMENTS.get(view.kind);
+  if (requirement !== undefined) return invalidAnalysisView(requirement);
   if (view.kind === "summary") {
     assertOwnedView<SummaryAnalysisView>(view, "summary");
-    return ok({
-      kind: "summary" as const,
-      view,
-      summary: layoutSummary(layout),
-      coverage: completeCoverage(
-        layout.sections.length +
-          layout.segments.length +
-          layout.symbols.length +
-          layout.relocations.length,
-      ),
-      ...shared,
-    });
+    const examined =
+      layout.sections.length +
+      layout.segments.length +
+      layout.symbols.length +
+      layout.relocations.length;
+    return completeSummaryView(shared, view, layoutSummary(layout), examined);
   }
   if (view.kind === "facet") {
     assertOwnedView<FacetAnalysisView>(view, "facet");
@@ -223,14 +214,16 @@ export const projectBinaryLayoutView = (
       ...shared,
     });
   }
-  const items = rows.slice(view.offset, view.offset + view.limit);
-  return ok({
-    kind: "page" as const,
+  const base = { kind: "page" as const, view, ...shared };
+  type Row = (typeof rows)[number];
+  const page = selectViewPageWithSingleRowFallback<Row, Row>(
+    rows,
     view,
-    items,
-    coverage: pageCoverage(view.offset, items.length, rows.length),
-    ...shared,
-  });
+    { matches: undefined, project: (row) => row },
+    base,
+    `binary layout ${view.collection}`,
+  );
+  return ok({ ...base, ...page });
 };
 
 const selectLayoutItem = (

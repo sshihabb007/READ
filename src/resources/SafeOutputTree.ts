@@ -23,6 +23,7 @@ import { basename, dirname, isAbsolute, join } from "node:path";
 import type { Readable } from "node:stream";
 import { OwnedFileHandle } from "../filesystem/OwnedFileHandle.js";
 import { streamChunkToBuffer } from "./StreamBytes.js";
+import { systemCodeFromError } from "../kernel/reportedSystemCode.js";
 
 import {
   ArtifactPathRegistry,
@@ -31,6 +32,7 @@ import {
   normalizeArtifactPath,
 } from "./ArtifactPaths.js";
 import { absoluteCallerPath } from "../filesystem/callerPath.js";
+import { writeFileHandleChunk } from "../filesystem/writeFileHandleChunk.js";
 import { ArtifactReaderFailure } from "./ArtifactReader.js";
 import { SafeOutputTreeDestinationRefusal } from "./SafeOutputTreeAdmission.js";
 import { SafeOutputTreeCreationFailure } from "./SafeOutputTreeCreationFailure.js";
@@ -212,8 +214,7 @@ export class SafeOutputTree {
   static async checkDestination(outputRoot: string): Promise<void> {
     const { canonicalOutput } = await this.resolveDestination(outputRoot);
     const existing = await lstat(canonicalOutput).catch((cause: unknown) => {
-      if (cause instanceof Error && "code" in cause && cause.code === "ENOENT")
-        return undefined;
+      if (systemCodeFromError(cause) === "ENOENT") return undefined;
       if (
         cause instanceof Error &&
         "code" in cause &&
@@ -374,7 +375,15 @@ export class SafeOutputTree {
           );
         bytes += chunk.length;
         hash.update(chunk);
-        await writeAll(ownedHandle.handle, chunk);
+        await writeFileHandleChunk(
+          ownedHandle.handle,
+          chunk,
+          () =>
+            new ArtifactReaderFailure(
+              "unavailable",
+              "Output stopped accepting bytes",
+            ),
+        );
       }
       if (bytes !== expected.bytes)
         throw new ArtifactReaderFailure(
@@ -857,26 +866,6 @@ const isRejected = (
 type DirectoryLineageEntry = {
   readonly path: string;
   readonly identity: DirectoryIdentity;
-};
-
-const writeAll = async (
-  handle: Awaited<ReturnType<typeof open>>,
-  chunk: Buffer,
-): Promise<void> => {
-  let offset = 0;
-  while (offset < chunk.length) {
-    const { bytesWritten } = await handle.write(
-      chunk,
-      offset,
-      chunk.length - offset,
-    );
-    if (bytesWritten === 0)
-      throw new ArtifactReaderFailure(
-        "unavailable",
-        "Output stopped accepting bytes",
-      );
-    offset += bytesWritten;
-  }
 };
 
 const normalizeDestinationPath = (
