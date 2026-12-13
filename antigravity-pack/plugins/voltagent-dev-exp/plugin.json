@@ -1,0 +1,19 @@
+{
+  "name": "voltagent-dev-exp",
+  "displayName": "VoltAgent Developer Experience Subagents (On-Demand)",
+  "version": "1.0.4",
+  "disabled": true,
+  "description": "On-demand tooling and developer experience subagents from VoltAgent/awesome-claude-code-subagents (MIT): 17 specialists covering CLI design, MCP development, build systems, dependency management, git workflows, legacy modernization, refactoring, documentation, and DX optimization.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Delegate to cli-developer or mcp-developer to build ergonomic developer tooling",
+    "Use legacy-modernizer or refactoring-specialist to safely untangle technical debt",
+    "Invoke build-engineer or documentation-engineer to streamline CI and technical docs"
+  ],
+  "author": {
+    "name": "VoltAgent Community (Packaged for REA Antigravity Pack — MIT)",
+    "url": "https://github.com/VoltAgent"
+  },
+  "homepage": "https://github.com/VoltAgent/awesome-claude-code-subagents/tree/main/categories/06-developer-experience",
+  "repository": "https://github.com/VoltAgent/awesome-claude-code-subagents"
+}

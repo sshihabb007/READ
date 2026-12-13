@@ -1,0 +1,19 @@
+{
+  "name": "voltagent-biz",
+  "displayName": "VoltAgent Business & Product Subagents (On-Demand)",
+  "version": "1.0.8",
+  "disabled": true,
+  "description": "On-demand product, UX, legal, and operations subagents from VoltAgent/awesome-claude-code-subagents (MIT): 21 specialists covering product management, project management, business analysis, UX research, technical writing, scrum, legal/licensing review, and customer operations.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Delegate to product-manager or business-analyst to sharpen PRDs and success metrics",
+    "Use ux-researcher or technical-writer to improve onboarding flows and user guides",
+    "Invoke legal-advisor or scrum-master for licensing checklists and delivery planning"
+  ],
+  "author": {
+    "name": "VoltAgent Community (Packaged for REA Antigravity Pack — MIT)",
+    "url": "https://github.com/VoltAgent"
+  },
+  "homepage": "https://github.com/VoltAgent/awesome-claude-code-subagents/tree/main/categories/08-business-product",
+  "repository": "https://github.com/VoltAgent/awesome-claude-code-subagents"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "voltagent-core-dev",
+  "displayName": "VoltAgent Core Development Subagents (On-Demand)",
+  "version": "1.0.4",
+  "disabled": true,
+  "description": "On-demand core engineering subagents from VoltAgent/awesome-claude-code-subagents (MIT): 13 specialists for backend, frontend, fullstack, mobile, API design, GraphQL, WebSockets, microservices, Electron, and UI systems.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Delegate to backend-developer or api-designer to architect a resilient service boundary",
+    "Use frontend-developer or fullstack-developer to implement an end-to-end feature slice",
+    "Invoke microservices-architect or graphql-architect to review distributed API contracts"
+  ],
+  "author": {
+    "name": "VoltAgent Community (Packaged for REA Antigravity Pack — MIT)",
+    "url": "https://github.com/VoltAgent"
+  },
+  "homepage": "https://github.com/VoltAgent/awesome-claude-code-subagents/tree/main/categories/01-core-development",
+  "repository": "https://github.com/VoltAgent/awesome-claude-code-subagents"
+}

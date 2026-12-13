@@ -1,0 +1,19 @@
+{
+  "name": "voltagent-lang",
+  "displayName": "VoltAgent Language Specialists Subagents (On-Demand)",
+  "version": "1.0.4",
+  "disabled": true,
+  "description": "On-demand polyglot language & framework subagents from VoltAgent/awesome-claude-code-subagents (MIT): 30 deep specialists across TypeScript, Python, Go, Rust, Java, C#, C++, Swift, Kotlin, Flutter, React, Next.js, Vue, Angular, Django, Laravel, Rails, Spring, SQL, and PowerShell.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Delegate to typescript-pro, python-pro, golang-pro, or rust-engineer for idiomatic implementation",
+    "Use nextjs-developer, react-specialist, vue-expert, or angular-architect for frontend architecture",
+    "Invoke sql-pro, powershell-5.1-expert, or swift-expert for platform-specific code"
+  ],
+  "author": {
+    "name": "VoltAgent Community (Packaged for REA Antigravity Pack — MIT)",
+    "url": "https://github.com/VoltAgent"
+  },
+  "homepage": "https://github.com/VoltAgent/awesome-claude-code-subagents/tree/main/categories/02-language-specialists",
+  "repository": "https://github.com/VoltAgent/awesome-claude-code-subagents"
+}

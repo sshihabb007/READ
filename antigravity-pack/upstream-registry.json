@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "policy": "read-only-check-user-approval-required",
-  "description": "Canonical upstream GitHub, npm, and PyPI source registry for all 54 bundled REA Enhanced Antigravity Companion Pack plugins. Used by antigravity-pack/check-updates.mjs to check for newer releases without modifying any files until the user explicitly approves updates.",
+  "description": "Canonical upstream GitHub, npm, and PyPI source registry for all 64 bundled REA Enhanced Antigravity Companion Pack plugins. Used by antigravity-pack/check-updates.mjs to check for newer releases without modifying any files until the user explicitly approves updates.",
   "lastReviewed": "2026-12-13",
   "plugins": [
     {
@@ -1012,6 +1012,186 @@
           "url": "https://github.com/sshihabb007/READ",
           "subpath": "antigravity-pack/plugins/windows-safe-cleanup",
           "notes": "Maintained directly in REA Enhanced Companion Pack. Audit-first Windows 10/11 storage auditor and allowlist-only optional-cache cleaner with PowerShell 5.1+ Zero-Touch Guard."
+        }
+      ]
+    },
+    {
+      "plugin": "voltagent-core-dev",
+      "version": "1.0.4",
+      "license": "MIT",
+      "packaging": "subdir-plugin",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/VoltAgent/awesome-claude-code-subagents",
+          "subpath": "categories/01-core-development",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": "d58092ecba03def44ffe690bd7deeecef6f01a07",
+          "notes": "On-demand core development subagent pack (13 subagents, disabled by default)."
+        }
+      ]
+    },
+    {
+      "plugin": "voltagent-lang",
+      "version": "1.0.4",
+      "license": "MIT",
+      "packaging": "subdir-plugin",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/VoltAgent/awesome-claude-code-subagents",
+          "subpath": "categories/02-language-specialists",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": "d58092ecba03def44ffe690bd7deeecef6f01a07",
+          "notes": "On-demand polyglot language specialist subagent pack (30 subagents, disabled by default)."
+        }
+      ]
+    },
+    {
+      "plugin": "voltagent-infra",
+      "version": "1.0.2",
+      "license": "MIT",
+      "packaging": "subdir-plugin",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/VoltAgent/awesome-claude-code-subagents",
+          "subpath": "categories/03-infrastructure",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": "d58092ecba03def44ffe690bd7deeecef6f01a07",
+          "notes": "On-demand infrastructure, DevOps, and cloud subagent pack (17 subagents, disabled by default)."
+        }
+      ]
+    },
+    {
+      "plugin": "voltagent-qa-sec",
+      "version": "1.1.5",
+      "license": "MIT",
+      "packaging": "subdir-plugin",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/VoltAgent/awesome-claude-code-subagents",
+          "subpath": "categories/04-quality-security",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": "d58092ecba03def44ffe690bd7deeecef6f01a07",
+          "notes": "On-demand quality & security subagent pack (20 subagents, disabled by default; code-reviewer disambiguated to voltagent-code-reviewer)."
+        }
+      ]
+    },
+    {
+      "plugin": "voltagent-data-ai",
+      "version": "1.0.2",
+      "license": "MIT",
+      "packaging": "subdir-plugin",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/VoltAgent/awesome-claude-code-subagents",
+          "subpath": "categories/05-data-ai",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": "d58092ecba03def44ffe690bd7deeecef6f01a07",
+          "notes": "On-demand data engineering, ML, and AI subagent pack (13 subagents, disabled by default)."
+        }
+      ]
+    },
+    {
+      "plugin": "voltagent-dev-exp",
+      "version": "1.0.4",
+      "license": "MIT",
+      "packaging": "subdir-plugin",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/VoltAgent/awesome-claude-code-subagents",
+          "subpath": "categories/06-developer-experience",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": "d58092ecba03def44ffe690bd7deeecef6f01a07",
+          "notes": "On-demand developer experience & tooling subagent pack (17 subagents, disabled by default)."
+        }
+      ]
+    },
+    {
+      "plugin": "voltagent-domains",
+      "version": "1.0.6",
+      "license": "MIT",
+      "packaging": "subdir-plugin",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/VoltAgent/awesome-claude-code-subagents",
+          "subpath": "categories/07-specialized-domains",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": "d58092ecba03def44ffe690bd7deeecef6f01a07",
+          "notes": "On-demand specialized domains subagent pack (18 subagents, disabled by default; seo-specialist disambiguated to voltagent-seo-specialist)."
+        }
+      ]
+    },
+    {
+      "plugin": "voltagent-biz",
+      "version": "1.0.8",
+      "license": "MIT",
+      "packaging": "subdir-plugin",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/VoltAgent/awesome-claude-code-subagents",
+          "subpath": "categories/08-business-product",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": "d58092ecba03def44ffe690bd7deeecef6f01a07",
+          "notes": "On-demand business, product, legal & UX subagent pack (21 subagents, disabled by default)."
+        }
+      ]
+    },
+    {
+      "plugin": "voltagent-meta",
+      "version": "1.0.5",
+      "license": "MIT",
+      "packaging": "subdir-plugin",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/VoltAgent/awesome-claude-code-subagents",
+          "subpath": "categories/09-meta-orchestration",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": "d58092ecba03def44ffe690bd7deeecef6f01a07",
+          "notes": "On-demand multi-agent meta-orchestration subagent pack (12 subagents, disabled by default)."
+        }
+      ]
+    },
+    {
+      "plugin": "voltagent-research",
+      "version": "1.0.5",
+      "license": "MIT",
+      "packaging": "subdir-plugin",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/VoltAgent/awesome-claude-code-subagents",
+          "subpath": "categories/10-research-analysis",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": "d58092ecba03def44ffe690bd7deeecef6f01a07",
+          "notes": "On-demand research & competitive analysis subagent pack (11 subagents, disabled by default)."
         }
       ]
     }

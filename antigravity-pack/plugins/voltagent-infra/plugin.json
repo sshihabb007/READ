@@ -1,0 +1,19 @@
+{
+  "name": "voltagent-infra",
+  "displayName": "VoltAgent Infrastructure & Cloud Subagents (On-Demand)",
+  "version": "1.0.2",
+  "disabled": true,
+  "description": "On-demand infrastructure, DevOps, and cloud subagents from VoltAgent/awesome-claude-code-subagents (MIT): 17 specialists covering Kubernetes, Terraform, Docker, AWS, Azure, GCP, SRE, incident response, platform engineering, networking, and database operations.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Delegate to kubernetes-specialist or terraform-engineer to harden cluster and IaC configs",
+    "Use cloud-architect or sre-engineer to design resilient multi-region reliability controls",
+    "Invoke incident-responder or devops-troubleshooter to diagnose production outages"
+  ],
+  "author": {
+    "name": "VoltAgent Community (Packaged for REA Antigravity Pack — MIT)",
+    "url": "https://github.com/VoltAgent"
+  },
+  "homepage": "https://github.com/VoltAgent/awesome-claude-code-subagents/tree/main/categories/03-infrastructure",
+  "repository": "https://github.com/VoltAgent/awesome-claude-code-subagents"
+}

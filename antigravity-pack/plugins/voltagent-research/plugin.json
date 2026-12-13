@@ -1,0 +1,19 @@
+{
+  "name": "voltagent-research",
+  "displayName": "VoltAgent Research & Analysis Subagents (On-Demand)",
+  "version": "1.0.5",
+  "disabled": true,
+  "description": "On-demand research, intelligence, and analysis subagents from VoltAgent/awesome-claude-code-subagents (MIT): 11 specialists covering market research, competitive analysis, trend forecasting, search synthesis, data research, and scientific literature review.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Delegate to competitive-analyst or market-researcher for structured landscape briefs",
+    "Use research-analyst or search-specialist for multi-source synthesis and fact-checking",
+    "Invoke trend-analyst or scientific-literature-researcher for deep domain reviews"
+  ],
+  "author": {
+    "name": "VoltAgent Community (Packaged for REA Antigravity Pack — MIT)",
+    "url": "https://github.com/VoltAgent"
+  },
+  "homepage": "https://github.com/VoltAgent/awesome-claude-code-subagents/tree/main/categories/10-research-analysis",
+  "repository": "https://github.com/VoltAgent/awesome-claude-code-subagents"
+}

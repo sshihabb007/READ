@@ -1,0 +1,19 @@
+{
+  "name": "voltagent-meta",
+  "displayName": "VoltAgent Meta-Orchestration Subagents (On-Demand)",
+  "version": "1.0.5",
+  "disabled": true,
+  "description": "On-demand multi-agent coordination and workflow orchestration subagents from VoltAgent/awesome-claude-code-subagents (MIT): 12 specialists covering multi-agent coordination, task distribution, context management, workflow orchestration, error recovery, knowledge synthesis, and codebase governance.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Delegate to multi-agent-coordinator or workflow-orchestrator to structure parallel workstreams",
+    "Use knowledge-synthesizer or context-manager to distill findings across subagents",
+    "Invoke error-coordinator or performance-monitor to diagnose orchestration bottlenecks"
+  ],
+  "author": {
+    "name": "VoltAgent Community (Packaged for REA Antigravity Pack — MIT)",
+    "url": "https://github.com/VoltAgent"
+  },
+  "homepage": "https://github.com/VoltAgent/awesome-claude-code-subagents/tree/main/categories/09-meta-orchestration",
+  "repository": "https://github.com/VoltAgent/awesome-claude-code-subagents"
+}

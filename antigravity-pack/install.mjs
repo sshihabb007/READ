@@ -137,7 +137,17 @@ const PLUGIN_NAMES = [
   "obscura",
   "playwright-qa",
   "chrome-devtools-plugin",
-  "windows-safe-cleanup"
+  "windows-safe-cleanup",
+  "voltagent-core-dev",
+  "voltagent-lang",
+  "voltagent-infra",
+  "voltagent-qa-sec",
+  "voltagent-data-ai",
+  "voltagent-dev-exp",
+  "voltagent-domains",
+  "voltagent-biz",
+  "voltagent-meta",
+  "voltagent-research"
 ];
 
 function resolvePythonExecutable() {

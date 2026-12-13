@@ -1,6 +1,6 @@
 # REA Enhanced — Antigravity Companion Pack
 
-This `enhanced007` branch pairs **REA (`rea-agents` v7.0.0)** with a curated, zero-collision ecosystem of **54 Google Antigravity Plugins**, **529 Skills** (**233 active by default** + **296 on-demand**), **111 Specialist Subagents** (**48 active by default** + **63 on-demand**), **14 MCP Servers**, and **9 pre-installed local CLI/venv/Bun runtimes** — covering reverse engineering, security auditing, on-demand LSP semantic code navigation & refactoring, persistent cross-session memory, reversible LLM context compression, GitHub Spec Kit & Conductor spec-driven development, durable workflow & AI agent orchestration, evidence-backed reliability runtime & recursive agent harnessing, official Anthropic skill/MCP/frontend/playground/math toolkits, Gemini 3 multimodal research, GUI-to-CLI generation, academic writing & prose humanization, safe Windows 10/11 storage cleanup, clean-room architecture, full-stack TDD, award-grade UI craft, Mobbin production app references & searchable design-system intelligence, frame-by-frame web/WebGL animation cloning, comprehensive SEO & GEO-first AI search optimization, lightweight Rust headless browser automation, E2E browser QA, document parsing, procedural sound-effects & audio design, and programmatic/agentic video production.
+This `enhanced007` branch pairs **REA (`rea-agents` v7.0.0)** with a curated, zero-collision ecosystem of **64 Google Antigravity Plugins**, **529 Skills** (**233 active by default** + **296 on-demand**), **283 Specialist Subagents** (**48 active by default** + **235 on-demand**), **14 MCP Servers**, and **9 pre-installed local CLI/venv/Bun runtimes** — covering reverse engineering, security auditing, on-demand LSP semantic code navigation & refactoring, persistent cross-session memory, reversible LLM context compression, GitHub Spec Kit & Conductor spec-driven development, durable workflow & AI agent orchestration, evidence-backed reliability runtime & recursive agent harnessing, official Anthropic skill/MCP/frontend/playground/math toolkits, Gemini 3 multimodal research, GUI-to-CLI generation, academic writing & prose humanization, safe Windows 10/11 storage cleanup, VoltAgent's 172 on-demand specialist subagents across 10 engineering/infra/AI/product/research categories, clean-room architecture, full-stack TDD, award-grade UI craft, Mobbin production app references & searchable design-system intelligence, frame-by-frame web/WebGL animation cloning, comprehensive SEO & GEO-first AI search optimization, lightweight Rust headless browser automation, E2E browser QA, document parsing, procedural sound-effects & audio design, and programmatic/agentic video production.
 
 ---
 
@@ -9,9 +9,9 @@ This `enhanced007` branch pairs **REA (`rea-agents` v7.0.0)** with a curated, ze
 | Layer | Count | Active by Default | Details |
 | :--- | :---: | :---: | :--- |
 | **REA Core (`rea-agents` v7.0.0)** | 1 | Yes | `rea` MCP server (**284 MCP tools**, **227 CLI commands**, **6 prompts**, skill **v63**) + Antigravity/Gemini CLI/Claude Code/shared skill installer |
-| **Bundled Modular Plugins** | **54** | **49** (`5` on-demand) | Zero-collision packages in `antigravity-pack/plugins/` deployed to `~/.gemini/config/plugins/` |
+| **Bundled Modular Plugins** | **64** | **49** (`15` on-demand) | Zero-collision packages in `antigravity-pack/plugins/` deployed to `~/.gemini/config/plugins/` |
 | **Agent Skills** | **529** | **233** (+296 on-demand) | Progressive-disclosure `SKILL.md` playbooks (loaded on demand when triggered) |
-| **Specialist Subagents** | **111** | **48** (+63 on-demand) | Dedicated role agents across security, architecture, code review, verification/impact auditing, comprehensive SEO & GEO audits, DB, QA, a11y, C#, PHP, Bengali, and polyglot/AI/ops/Anthropic extras packs |
+| **Specialist Subagents** | **283** | **48** (+235 on-demand) | Dedicated role agents across security, architecture, code review, verification/impact auditing, comprehensive SEO & GEO audits, DB, QA, a11y, C#, PHP, Bengali, polyglot/AI/ops/Anthropic extras, and 10 on-demand VoltAgent specialist packs (172 subagents) |
 | **MCP Servers** | **14** | **11** (+3 on-demand / opt-in) | `rea`, `craft-anything` (320 Rust tools), `spec-kit` (7 Python SDD tools), `headroom` (3 Python context-compression/retrieval tools), `mobbin` (HTTP OAuth — 600k+ UI screens), `obscura` (Rust+V8 headless browser), `playwright`, `chrome-devtools`, `ffmpeg-skill` (42 Python tools), `earshot` (20 Python SFX/audio tools), `higgsfield-mcp` (HTTP), plus on-demand `serena` (LSP semantic coding — disabled by default to prevent auto-startup) and opt-in `claude-mem` (21 tools + 5 lifecycle hooks) & `gemini-mcp` (34 Gemini 3 multimodal/research tools) |
 | **Local CLI / Venv / Bun Runtimes** | **9** | Yes | Pre-installed in `~/.gemini/config/mcp-runtimes` / per-user app data: `skills` (`v1.9.1`), `@firecrawl/anydoc` (`v0.2.5`), `@rlabs-inc/gemini-mcp` (`v0.8.1`), `spec-kit` (`specify-cli v1.5.0` Python venv), `gravitas` (`v4.0.0` venv), `conductor-oss` (`v0.1.9` native Go CLI), `geo-seo` (`v1.0.0` Python venv), `claude-seo` (`v2.7.1` managed Python venv), and `reanimate` (`v1.0.0` Bun/Playwright runtime) |
 
@@ -23,7 +23,7 @@ This `enhanced007` branch pairs **REA (`rea-agents` v7.0.0)** with a curated, ze
 # 1. Preview planned global Antigravity plugin & MCP runtime actions (no files written)
 npm run setup:antigravity-pack -- --dry-run
 
-# 2. Install all 54 plugins & local/remote MCP/CLI/Bun runtimes into ~/.gemini/config/
+# 2. Install all 64 plugins & local/remote MCP/CLI/Bun runtimes into ~/.gemini/config/
 npm run setup:antigravity-pack
 
 # 3. Optional: Activate live Claude-Mem daemon, 5 Antigravity lifecycle hooks & MCP
@@ -58,7 +58,7 @@ Install these two plugins from the Antigravity Plugins Manager UI to complete th
 - **Context7** (`antigravity-plugins-partners/plugin/context7`) — Live, version-accurate SDK/framework documentation lookup
 
 ### Turning On-Demand Plugins On or Off
-Five specialized plugins (`ecc-languages`, `ecc-agentic-ai`, `ecc-ops-business`, `anthropic-official-extras`, and `serena`) ship with `"disabled": true` in `plugin.json` — keeping context lean and preventing Serena's background LSP server from auto-starting until you explicitly need it. Toggle any of them on from Antigravity's **Plugins Manager**, via `agy plugin enable serena`, or by declaring overrides in `~/.gemini/config/config.json` (which persist across reinstalls):
+Fifteen specialized plugins (`ecc-languages`, `ecc-agentic-ai`, `ecc-ops-business`, `anthropic-official-extras`, `serena`, and all 10 `voltagent-*` subagent packs) ship with `"disabled": true` in `plugin.json` — keeping context lean and preventing Serena's background LSP server from auto-starting until you explicitly need it. Toggle any of them on from Antigravity's **Plugins Manager**, via `agy plugin enable <name>` (e.g., `agy plugin enable voltagent-infra` or `agy plugin enable serena`), or by declaring overrides in `~/.gemini/config/config.json` (which persist across reinstalls):
 
 ```json
 {
@@ -132,6 +132,16 @@ Five specialized plugins (`ecc-languages`, `ecc-agentic-ai`, `ecc-ops-business`,
 | **`claude-shorts`** | `1.0.0` | 1 | 0 | — | Active | MIT | Interactive 10-step longform-to-shortform pipeline (`github.com/AgriciDaniel/claude-shorts`): faster-whisper transcription, 5-dimension viral scoring, audio-aware boundary snapping, Remotion captions, and export |
 | **`openmontage-studio`** | `1.0.0` | 2 | 0 | — | Active | **AGPL-3.0** | Agentic video production studio (`github.com/OpenMontageInc/OpenMontage`): `openmontage` (12 YAML pipelines, 150+ Layer-2 skills, 100+ tools, Backlot storyboard) + `openmontage-reference-analyst` |
 | **`lemo-opuscar`** | `2.0.0` | 1 | 0 | — | Active | **MIT / CC-BY-NC-4.0** | 99 code-rendered film styles (`github.com/lemomo-ai/lemo-opuscar`): sparse-clones `~/lemo-opuscar` to direct, draw (canvas/WebGL), score, narrate, and mix short films entirely in code or author custom styles (`~/lemo-my-styles/`) |
+| **`voltagent-core-dev`** | `1.0.4` | 0 | 13 | — | On-demand | MIT | VoltAgent Core Dev subagents (`github.com/VoltAgent/awesome-claude-code-subagents`): backend, frontend, fullstack, mobile, API design, GraphQL, WebSockets, microservices, Electron & UI |
+| **`voltagent-lang`** | `1.0.4` | 0 | 30 | — | On-demand | MIT | VoltAgent Language Specialists (`VoltAgent/awesome-claude-code-subagents`): TypeScript, Python, Go, Rust, Java, C#, C++, Swift, Kotlin, Flutter, React, Next.js, Vue, Angular, Django, Laravel, Rails, Spring, SQL & PowerShell |
+| **`voltagent-infra`** | `1.0.2` | 0 | 17 | — | On-demand | MIT | VoltAgent Infrastructure & Cloud (`VoltAgent/awesome-claude-code-subagents`): Kubernetes, Terraform, Docker, AWS, Azure, GCP, SRE, incident response, networking & DB ops |
+| **`voltagent-qa-sec`** | `1.1.5` | 0 | 20 | — | On-demand | MIT | VoltAgent Quality & Security (`VoltAgent/awesome-claude-code-subagents`): `voltagent-code-reviewer` (disambiguated), security auditor, pentester, QA, test automator, chaos, perf, a11y & compliance |
+| **`voltagent-data-ai`** | `1.0.2` | 0 | 13 | — | On-demand | MIT | VoltAgent Data & AI (`VoltAgent/awesome-claude-code-subagents`): AI engineer, LLM architect, ML/MLOps, NLP, prompt engineering, data pipelines, data science & PostgreSQL |
+| **`voltagent-dev-exp`** | `1.0.4` | 0 | 17 | — | On-demand | MIT | VoltAgent Developer Experience (`VoltAgent/awesome-claude-code-subagents`): CLI/MCP dev, build/deps, git workflow, legacy modernizer, refactoring, docs & DX optimization |
+| **`voltagent-domains`** | `1.0.6` | 0 | 18 | — | On-demand | MIT | VoltAgent Specialized Domains (`VoltAgent/awesome-claude-code-subagents`): blockchain, fintech, payments, embedded, IoT, game dev, quant, risk, API docs & `voltagent-seo-specialist` (disambiguated) |
+| **`voltagent-biz`** | `1.0.8` | 0 | 21 | — | On-demand | MIT | VoltAgent Business & Product (`VoltAgent/awesome-claude-code-subagents`): product/project management, business analysis, UX research, scrum, technical writing, legal & customer ops |
+| **`voltagent-meta`** | `1.0.5` | 0 | 12 | — | On-demand | MIT | VoltAgent Meta-Orchestration (`VoltAgent/awesome-claude-code-subagents`): multi-agent coordinator, workflow orchestrator, context manager, error coordinator, knowledge synthesizer & governance |
+| **`voltagent-research`** | `1.0.5` | 0 | 11 | — | On-demand | MIT | VoltAgent Research & Analysis (`VoltAgent/awesome-claude-code-subagents`): research analyst, market/competitive research, trend forecasting, search synthesis & scientific literature |
 
 ---
 
@@ -212,7 +222,7 @@ Antigravity uses **progressive disclosure**: active skills are discovered automa
 
 ---
 
-## Specialist Subagent Roster (48 Active + 63 On-Demand)
+## Specialist Subagent Roster (48 Active + 235 On-Demand)
 
 Delegate targeted tasks to the matching subagent instead of doing broad monolithic passes in one context:
 
@@ -250,11 +260,12 @@ Delegate targeted tasks to the matching subagent instead of doing broad monolith
 | **`geo-schema`** | `geo-seo` | JSON-LD / Schema.org detection (`fetch_page.py`), validation, and AI-discoverability schema generation |
 | **`seo-*` (20 specialists)** | `claude-seo` | Parallel SEO audit roster: `seo-technical`, `seo-content`, `seo-schema`, `seo-sitemap`, `seo-performance`, `seo-visual`, `seo-geo`, `seo-agentic`, `seo-backlinks`, `seo-cluster`, `seo-sxo`, `seo-drift`, `seo-local`, `seo-maps`, `seo-ecommerce`, `seo-google`, `seo-flow`, `seo-dataforseo`, `seo-posthog`, `seo-image-gen` |
 
-### On-Demand Subagents (63 Total — Enable Plugin When Needed)
+### On-Demand Subagents (235 Total — Enable Plugin When Needed)
 - **`ecc-languages` (26 subagents):** Dedicated reviewers & build resolvers for Go, Rust, C++, Java/Spring/Quarkus, Kotlin, Swift/Apple, Flutter/Dart, Django, FastAPI, Rails, Vue/Nuxt/Angular, F#, Perl, and Godot.
 - **`ecc-agentic-ai` (24 subagents):** Agent evaluators, multi-model architects, chief-of-staff planners, conversation/comment analyzers, ML/PyTorch specialists, and research orchestrators.
 - **`ecc-ops-business` (7 subagents):** `network-architect`, `network-config-reviewer`, `network-troubleshooter`, `homelab-architect`, `healthcare-reviewer`, `seo-specialist`, and `marketing-agent`.
 - **`anthropic-official-extras` (6 subagents):** `agent-creator`, `plugin-validator`, `skill-reviewer`, `math-proof-judge`, `math-proof-worker`, and `math-proof-worker-deep`.
+- **`voltagent-*` (10 modular packs, 172 subagents):** Enable only the category pack you need (`voltagent-core-dev` [13], `voltagent-lang` [30], `voltagent-infra` [17], `voltagent-qa-sec` [20, incl. disambiguated `voltagent-code-reviewer`], `voltagent-data-ai` [13], `voltagent-dev-exp` [17], `voltagent-domains` [18, incl. disambiguated `voltagent-seo-specialist`], `voltagent-biz` [21], `voltagent-meta` [12], `voltagent-research` [11]).
 
 ---
 
@@ -284,10 +295,10 @@ Delegate targeted tasks to the matching subagent instead of doing broad monolith
 
 ### Checking for Upstream Plugin Updates (Read-Only, User-Approved)
 
-All 54 bundled plugins track their canonical upstream GitHub repositories, npm/PyPI packages, pinned tags/commits, and licenses in [`antigravity-pack/upstream-registry.json`](./upstream-registry.json). Run the read-only update checker periodically to see which upstream repositories have newer releases — **nothing is modified or downloaded automatically**; review the compare links and explicitly approve which plugins you want updated:
+All 64 bundled plugins track their canonical upstream GitHub repositories, npm/PyPI packages, pinned tags/commits, and licenses in [`antigravity-pack/upstream-registry.json`](./upstream-registry.json). Run the read-only update checker periodically to see which upstream repositories have newer releases — **nothing is modified or downloaded automatically**; review the compare links and explicitly approve which plugins you want updated:
 
 ```bash
-# Check all 54 bundled plugins against upstream GitHub / npm / PyPI (read-only)
+# Check all 64 bundled plugins against upstream GitHub / npm / PyPI (read-only)
 npm run check:antigravity-updates
 
 # Show only plugins with newer upstream releases or errors
@@ -308,7 +319,7 @@ node scripts/rea.mjs doctor --client antigravity --client gemini_cli --skill
 npx -y claude-mem@17.1.1 doctor
 npx -y claude-mem@17.1.1 antigravity-cli status
 
-# Run companion plugin & upstream registry tests (30 test suites)
+# Run companion plugin & upstream registry tests (31 test suites)
 node antigravity-pack/tests/test_upstream_registry.mjs
 node antigravity-pack/plugins/academic-writing-skills/tests/test_academic_writing_skills_bundle.mjs
 node antigravity-pack/plugins/anthropic-official-extras/tests/test_anthropic_official_suite.mjs
@@ -338,6 +349,7 @@ node antigravity-pack/plugins/spec-kit/tests/test_spec_kit_bundle.mjs
 node antigravity-pack/plugins/ui-ux-pro-max/tests/test_ui_ux_pro_max_bundle.mjs
 node antigravity-pack/plugins/unslop/tests/test_unslop_bundle.mjs
 node antigravity-pack/plugins/vercel-skills/tests/test_vercel_skills_bundle.mjs
+node antigravity-pack/plugins/voltagent-core-dev/tests/test_voltagent_subagents_suite.mjs
 node antigravity-pack/plugins/windows-safe-cleanup/tests/test_windows_safe_cleanup_bundle.mjs
 ```
 
@@ -352,4 +364,4 @@ Each standalone companion plugin preserves its upstream `LICENSE` (and `NOTICE` 
 - **MIT / Apache-2.0 (dual):** `craft-anything`
 - **MIT (code) & CC BY-NC 4.0 (docs, with Lemomo's irrevocable permission for films you create):** `lemo-opuscar`
 - **CC BY 4.0:** `unslop` (preserving `@heydamir` attribution and `CITATION.cff`)
-- **MIT:** All remaining plugins (`rea-security-forensics`, `architecture-studio`, `engineering-craft`, `ecc-*`, `gravitas`, `spec-kit`, `gemini-mcp`, `geo-seo`, `claude-seo`, `vercel-skills`, `anydoc`, `academic-writing-skills`, `humanize-writing`, `humanize-writing-skill`, `humanizer`, `windows-safe-cleanup`, `replica-suite`, `awwwards`, `mobbin`, `ui-ux-pro-max`, `reanimate`, `playwright-qa`, `chrome-devtools-plugin`, `remotion-suite`, `ghost-editor`, `ffmpeg-skill`, `earshot`, `whisper-captions`, `yt-dlp-media`, `higgsfield-studio`, `claude-shorts`)
+- **MIT:** All remaining plugins (`rea-security-forensics`, `architecture-studio`, `engineering-craft`, `ecc-*`, `gravitas`, `spec-kit`, `gemini-mcp`, `geo-seo`, `claude-seo`, `vercel-skills`, `anydoc`, `academic-writing-skills`, `humanize-writing`, `humanize-writing-skill`, `humanizer`, `windows-safe-cleanup`, `voltagent-*`, `replica-suite`, `awwwards`, `mobbin`, `ui-ux-pro-max`, `reanimate`, `playwright-qa`, `chrome-devtools-plugin`, `remotion-suite`, `ghost-editor`, `ffmpeg-skill`, `earshot`, `whisper-captions`, `yt-dlp-media`, `higgsfield-studio`, `claude-shorts`)

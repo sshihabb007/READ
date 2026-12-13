@@ -1,0 +1,19 @@
+{
+  "name": "voltagent-qa-sec",
+  "displayName": "VoltAgent Quality & Security Subagents (On-Demand)",
+  "version": "1.1.5",
+  "disabled": true,
+  "description": "On-demand QA, security, and testing subagents from VoltAgent/awesome-claude-code-subagents (MIT): 20 specialists including voltagent-code-reviewer (disambiguated), security-auditor, penetration-tester, qa-expert, test-automator, chaos-engineer, performance-engineer, accessibility-tester, and compliance-auditor.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Delegate to security-auditor or penetration-tester for application security verification",
+    "Use qa-expert, test-automator, or chaos-engineer to expand automated failure testing",
+    "Invoke voltagent-code-reviewer or performance-engineer for pre-merge quality audits"
+  ],
+  "author": {
+    "name": "VoltAgent Community (Packaged for REA Antigravity Pack — MIT)",
+    "url": "https://github.com/VoltAgent"
+  },
+  "homepage": "https://github.com/VoltAgent/awesome-claude-code-subagents/tree/main/categories/04-quality-security",
+  "repository": "https://github.com/VoltAgent/awesome-claude-code-subagents"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "voltagent-data-ai",
+  "displayName": "VoltAgent Data & AI Subagents (On-Demand)",
+  "version": "1.0.2",
+  "disabled": true,
+  "description": "On-demand data engineering, ML, and AI subagents from VoltAgent/awesome-claude-code-subagents (MIT): 13 specialists covering AI engineering, LLM architecture, MLOps, ML engineering, NLP, prompt engineering, data pipelines, data science, and PostgreSQL.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Delegate to llm-architect or ai-engineer to design production LLM and retrieval systems",
+    "Use data-engineer or mlops-engineer to structure reproducible data and model pipelines",
+    "Invoke prompt-engineer or data-scientist to design evaluations and quantitative analyses"
+  ],
+  "author": {
+    "name": "VoltAgent Community (Packaged for REA Antigravity Pack — MIT)",
+    "url": "https://github.com/VoltAgent"
+  },
+  "homepage": "https://github.com/VoltAgent/awesome-claude-code-subagents/tree/main/categories/05-data-ai",
+  "repository": "https://github.com/VoltAgent/awesome-claude-code-subagents"
+}

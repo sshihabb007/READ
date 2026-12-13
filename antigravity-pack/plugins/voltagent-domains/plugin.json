@@ -1,0 +1,19 @@
+{
+  "name": "voltagent-domains",
+  "displayName": "VoltAgent Specialized Domains Subagents (On-Demand)",
+  "version": "1.0.6",
+  "disabled": true,
+  "description": "On-demand domain-specific engineering subagents from VoltAgent/awesome-claude-code-subagents (MIT): 18 specialists covering blockchain, fintech, payment integration, embedded systems, IoT, game dev, quant analysis, risk management, API docs, and voltagent-seo-specialist (disambiguated).",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Delegate to fintech-engineer or payment-integration for payment ledger and gateway safety",
+    "Use embedded-systems or iot-engineer for constrained firmware and telemetry work",
+    "Invoke blockchain-developer or game-developer for specialized domain architecture"
+  ],
+  "author": {
+    "name": "VoltAgent Community (Packaged for REA Antigravity Pack — MIT)",
+    "url": "https://github.com/VoltAgent"
+  },
+  "homepage": "https://github.com/VoltAgent/awesome-claude-code-subagents/tree/main/categories/07-specialized-domains",
+  "repository": "https://github.com/VoltAgent/awesome-claude-code-subagents"
+}
