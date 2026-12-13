@@ -136,7 +136,8 @@ const PLUGIN_NAMES = [
   "claude-seo",
   "obscura",
   "playwright-qa",
-  "chrome-devtools-plugin"
+  "chrome-devtools-plugin",
+  "windows-safe-cleanup"
 ];
 
 function resolvePythonExecutable() {

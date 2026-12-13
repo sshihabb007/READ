@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "policy": "read-only-check-user-approval-required",
-  "description": "Canonical upstream GitHub, npm, and PyPI source registry for all 53 bundled REA Enhanced Antigravity Companion Pack plugins. Used by antigravity-pack/check-updates.mjs to check for newer releases without modifying any files until the user explicitly approves updates.",
-  "lastReviewed": "2026-12-12",
+  "description": "Canonical upstream GitHub, npm, and PyPI source registry for all 54 bundled REA Enhanced Antigravity Companion Pack plugins. Used by antigravity-pack/check-updates.mjs to check for newer releases without modifying any files until the user explicitly approves updates.",
+  "lastReviewed": "2026-12-13",
   "plugins": [
     {
       "plugin": "rea-security-forensics",
@@ -997,6 +997,21 @@
           "package": "chrome-devtools-mcp",
           "url": "https://www.npmjs.com/package/chrome-devtools-mcp",
           "pinnedVersion": "0.21.0"
+        }
+      ]
+    },
+    {
+      "plugin": "windows-safe-cleanup",
+      "version": "1.0.0",
+      "license": "MIT",
+      "packaging": "local-original",
+      "updateStrategy": "local",
+      "sources": [
+        {
+          "kind": "local",
+          "url": "https://github.com/sshihabb007/READ",
+          "subpath": "antigravity-pack/plugins/windows-safe-cleanup",
+          "notes": "Maintained directly in REA Enhanced Companion Pack. Audit-first Windows 10/11 storage auditor and allowlist-only optional-cache cleaner with PowerShell 5.1+ Zero-Touch Guard."
         }
       ]
     }

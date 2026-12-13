@@ -1,0 +1,18 @@
+{
+  "name": "windows-safe-cleanup",
+  "displayName": "Windows Safe Cleanup (Audit-First Storage Cleaner)",
+  "version": "1.0.0",
+  "description": "Portable, zero-dependency Windows 10/11 storage auditor and allowlist-only cache cleaner (MIT): multi-drive read-only forensic audit, DryRun-default PowerShell 5.1+ scripts, zero-touch C:\\Windows & Registry guard, NTFS ReparsePoint/junction safety, hardlink-aware uv/pnpm pruning, 2h Temp age + _MEI*/PFRO guards, and before/after protected-path integrity verification.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Audit my Windows drives read-only with windows-safe-cleanup and show exact reclaimable cache sizes per group",
+    "Run a safe DryRun preview of browser, temp, app, GPU, and dev caches with windows-safe-cleanup without touching C:\\Windows",
+    "Clean my approved Windows cache groups with windows-safe-cleanup and verify all logins, configs, and projects remain intact"
+  ],
+  "author": {
+    "name": "REA Enhanced Antigravity Pack Contributors (MIT)",
+    "url": "https://github.com/sshihabb007/READ"
+  },
+  "homepage": "https://github.com/sshihabb007/READ/tree/enhanced007/antigravity-pack/plugins/windows-safe-cleanup",
+  "repository": "https://github.com/sshihabb007/READ"
+}

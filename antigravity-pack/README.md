@@ -1,6 +1,6 @@
 # REA Enhanced — Antigravity Companion Pack
 
-This `enhanced007` branch pairs **REA (`rea-agents` v7.0.0)** with a curated, zero-collision ecosystem of **53 Google Antigravity Plugins**, **528 Skills** (**232 active by default** + **296 on-demand**), **111 Specialist Subagents** (**48 active by default** + **63 on-demand**), **14 MCP Servers**, and **9 pre-installed local CLI/venv/Bun runtimes** — covering reverse engineering, security auditing, on-demand LSP semantic code navigation & refactoring, persistent cross-session memory, reversible LLM context compression, GitHub Spec Kit & Conductor spec-driven development, durable workflow & AI agent orchestration, evidence-backed reliability runtime & recursive agent harnessing, official Anthropic skill/MCP/frontend/playground/math toolkits, Gemini 3 multimodal research, GUI-to-CLI generation, academic writing & prose humanization, clean-room architecture, full-stack TDD, award-grade UI craft, Mobbin production app references & searchable design-system intelligence, frame-by-frame web/WebGL animation cloning, comprehensive SEO & GEO-first AI search optimization, lightweight Rust headless browser automation, E2E browser QA, document parsing, procedural sound-effects & audio design, and programmatic/agentic video production.
+This `enhanced007` branch pairs **REA (`rea-agents` v7.0.0)** with a curated, zero-collision ecosystem of **54 Google Antigravity Plugins**, **529 Skills** (**233 active by default** + **296 on-demand**), **111 Specialist Subagents** (**48 active by default** + **63 on-demand**), **14 MCP Servers**, and **9 pre-installed local CLI/venv/Bun runtimes** — covering reverse engineering, security auditing, on-demand LSP semantic code navigation & refactoring, persistent cross-session memory, reversible LLM context compression, GitHub Spec Kit & Conductor spec-driven development, durable workflow & AI agent orchestration, evidence-backed reliability runtime & recursive agent harnessing, official Anthropic skill/MCP/frontend/playground/math toolkits, Gemini 3 multimodal research, GUI-to-CLI generation, academic writing & prose humanization, safe Windows 10/11 storage cleanup, clean-room architecture, full-stack TDD, award-grade UI craft, Mobbin production app references & searchable design-system intelligence, frame-by-frame web/WebGL animation cloning, comprehensive SEO & GEO-first AI search optimization, lightweight Rust headless browser automation, E2E browser QA, document parsing, procedural sound-effects & audio design, and programmatic/agentic video production.
 
 ---
 
@@ -9,8 +9,8 @@ This `enhanced007` branch pairs **REA (`rea-agents` v7.0.0)** with a curated, ze
 | Layer | Count | Active by Default | Details |
 | :--- | :---: | :---: | :--- |
 | **REA Core (`rea-agents` v7.0.0)** | 1 | Yes | `rea` MCP server (**284 MCP tools**, **227 CLI commands**, **6 prompts**, skill **v63**) + Antigravity/Gemini CLI/Claude Code/shared skill installer |
-| **Bundled Modular Plugins** | **53** | **48** (`5` on-demand) | Zero-collision packages in `antigravity-pack/plugins/` deployed to `~/.gemini/config/plugins/` |
-| **Agent Skills** | **528** | **232** (+296 on-demand) | Progressive-disclosure `SKILL.md` playbooks (loaded on demand when triggered) |
+| **Bundled Modular Plugins** | **54** | **49** (`5` on-demand) | Zero-collision packages in `antigravity-pack/plugins/` deployed to `~/.gemini/config/plugins/` |
+| **Agent Skills** | **529** | **233** (+296 on-demand) | Progressive-disclosure `SKILL.md` playbooks (loaded on demand when triggered) |
 | **Specialist Subagents** | **111** | **48** (+63 on-demand) | Dedicated role agents across security, architecture, code review, verification/impact auditing, comprehensive SEO & GEO audits, DB, QA, a11y, C#, PHP, Bengali, and polyglot/AI/ops/Anthropic extras packs |
 | **MCP Servers** | **14** | **11** (+3 on-demand / opt-in) | `rea`, `craft-anything` (320 Rust tools), `spec-kit` (7 Python SDD tools), `headroom` (3 Python context-compression/retrieval tools), `mobbin` (HTTP OAuth — 600k+ UI screens), `obscura` (Rust+V8 headless browser), `playwright`, `chrome-devtools`, `ffmpeg-skill` (42 Python tools), `earshot` (20 Python SFX/audio tools), `higgsfield-mcp` (HTTP), plus on-demand `serena` (LSP semantic coding — disabled by default to prevent auto-startup) and opt-in `claude-mem` (21 tools + 5 lifecycle hooks) & `gemini-mcp` (34 Gemini 3 multimodal/research tools) |
 | **Local CLI / Venv / Bun Runtimes** | **9** | Yes | Pre-installed in `~/.gemini/config/mcp-runtimes` / per-user app data: `skills` (`v1.9.1`), `@firecrawl/anydoc` (`v0.2.5`), `@rlabs-inc/gemini-mcp` (`v0.8.1`), `spec-kit` (`specify-cli v1.5.0` Python venv), `gravitas` (`v4.0.0` venv), `conductor-oss` (`v0.1.9` native Go CLI), `geo-seo` (`v1.0.0` Python venv), `claude-seo` (`v2.7.1` managed Python venv), and `reanimate` (`v1.0.0` Bun/Playwright runtime) |
@@ -23,7 +23,7 @@ This `enhanced007` branch pairs **REA (`rea-agents` v7.0.0)** with a curated, ze
 # 1. Preview planned global Antigravity plugin & MCP runtime actions (no files written)
 npm run setup:antigravity-pack -- --dry-run
 
-# 2. Install all 53 plugins & local/remote MCP/CLI/Bun runtimes into ~/.gemini/config/
+# 2. Install all 54 plugins & local/remote MCP/CLI/Bun runtimes into ~/.gemini/config/
 npm run setup:antigravity-pack
 
 # 3. Optional: Activate live Claude-Mem daemon, 5 Antigravity lifecycle hooks & MCP
@@ -109,6 +109,7 @@ Five specialized plugins (`ecc-languages`, `ecc-agentic-ai`, `ecc-ops-business`,
 | **`humanize-writing`** | `2.0.0` | 1 | 0 | — | Active | MIT | Editorial AI-tell detector & natural prose rewriter (`github.com/jpeggdev/humanize-writing`): based on Wikipedia's "Signs of AI writing" guide with bundled `ai-tells.md` reference |
 | **`humanize-writing-skill`** | `1.0.0` | 1 | 0 | — | Active | MIT | 3-pass writing humanizer & voice calibrator (`github.com/lguz/humanize-writing-skill`, disambiguated skill name): catches vocabulary, structure, and tone tells using bundled AI patterns dictionary and voice profiles |
 | **`humanizer`** | `4.0.0` | 1 | 0 | — | Active | MIT | Self-contained AI-prose de-staging skill (`github.com/blader/humanizer`): removes staged openers, not-X-but-Y contrasts, forced triads, one-line closers, inflated claims, and stock AI vocabulary without altering meaning |
+| **`windows-safe-cleanup`** | `1.0.0` | 1 | 0 | Zero-dep PowerShell 5.1+ audit/cleanup scripts | Active | MIT | Audit-first Windows 10/11 storage auditor & allowlist-only optional-cache cleaner: multi-drive read-only forensic audit, `DryRun`-default cleanup across `G1`–`G6` + optional `G7`–`G9`, Zero-Touch `C:\Windows`/Registry guard, NTFS ReparsePoint/junction safety, hardlink-aware `uv`/`pnpm` pruning, `_MEI*`/PFRO/2h Temp guards, and before/after integrity checks |
 | **`replica-suite`** | `1.0.0` | 11 | 0 | — | Active | MIT | Clean-room app-cloning lifecycle (`replica-recon` → `architect` → `design` → `build` → `backend` → `test` → `diff` → `entrepreneur` → `brand` → `launch` → `deploy`) + 6 stdlib Python tools |
 | **`unslop`** | `1.0.0` | 1 | 0 | Playwright snapshot helper | Active | **CC-BY-4.0** | Anti-AI-slop UI design-director redline skill (`github.com/heydamir/unslop`): 9 ordered craft passes, live-site snapshotting, and optional before/after story videos |
 | **`awwwards`** | `1.9.0` | 1 | 0 | — | Active | MIT | Jury-standard web design & real-browser audit (`github.com/SandroHub013/awwwards-skill`): Design 40 / Usability 30 / Creativity 20 / Content 10 rubric, 8-phase build method, 19 guides, GSAP/Lenis & WebGL templates |
@@ -165,6 +166,7 @@ Antigravity uses **progressive disclosure**: active skills are discovered automa
 | **`anydoc`** (`convert-documents-to-markdown` + pre-installed `@firecrawl/anydoc`) | Extracting clean GitHub-Flavored Markdown from `.doc/.docx/.docm`, `.ppt/.pptx/.ppsx`, `.xls/.xlsx/.xlsb/.xlsm`, `.odt/.ods/.odp`, `.rtf`, `.epub`, `.csv`, and `.pdf` files you cannot read directly | Run `npx -y @firecrawl/anydoc <file> -o out.md` (prefer `-o` on large documents and read only needed sections rather than streaming everything into context). If a scanned PDF exits with code `3`, rerun with `--ocr hosted` (Firecrawl Parse). Inside Node/Python/Rust codebases, import `@firecrawl/anydoc` / `firecrawl-anydoc` / `anydoc` directly. |
 | **`academic-writing-skills`** (`academic-writing-skills` + `paper-review`) | Planning, drafting, revising, proofreading, and peer-reviewing scholarly manuscripts, abstracts, supplements, and reviewer responses without overstating evidence | Use `academic-writing-skills` for scoped drafting/revision/citation checks (with bundled Python audit scripts) and `paper-review` for non-mutating scientific critiques and revision-round audits across domain overlays (SEM/psychometrics, AI/LLM, water/CNHS, hydrodynamics). |
 | **`humanize-writing`, `humanize-writing-skill`, `humanizer`** | Stripping AI writing tells, robotic rhythm, inflated claims, and filler from essays, docs, blogs, LinkedIn posts, and emails while preserving factual meaning | Pick the style that fits: `humanizer` (`blader` v4) for tight, meaning-preserving de-staging; `humanize-writing` (`jpeggdev` v2) for Wikipedia "Signs of AI writing" audits; or `humanize-writing-skill` (`lguz` v1) for 3-pass voice calibration with `voices.md`. Each is a standalone plugin so you can toggle individual ones in Plugins Manager. |
+| **`windows-safe-cleanup`** (`windows-safe-cleanup` skill + PowerShell 5.1+ `audit-windows-storage.ps1` & `invoke-safe-cleanup.ps1`) | Freeing disk space on Windows 10/11 machines safely across `C:` and secondary drives without risking Windows system files, pending Windows Updates, installed software binaries, browser logins, or user data | Always run `audit-windows-storage.ps1` (read-only JSON + drive health + `RebootPending` check) first, present exact measured reclaimable sizes per group (`G1`–`G6` standard caches + optional `G7`–`G9`), preview via `invoke-safe-cleanup.ps1 -Mode DryRun`, and pass `-Mode Execute` **only** for groups the user explicitly approves. Never touches `C:\Windows`, `WinSxS`, `SoftwareDistribution`, Registry, or browser profile databases. |
 
 ### 3. Architecture, Full-Stack Engineering & Clean-Room Cloning
 
@@ -282,10 +284,10 @@ Delegate targeted tasks to the matching subagent instead of doing broad monolith
 
 ### Checking for Upstream Plugin Updates (Read-Only, User-Approved)
 
-All 53 bundled plugins track their canonical upstream GitHub repositories, npm/PyPI packages, pinned tags/commits, and licenses in [`antigravity-pack/upstream-registry.json`](./upstream-registry.json). Run the read-only update checker periodically to see which upstream repositories have newer releases — **nothing is modified or downloaded automatically**; review the compare links and explicitly approve which plugins you want updated:
+All 54 bundled plugins track their canonical upstream GitHub repositories, npm/PyPI packages, pinned tags/commits, and licenses in [`antigravity-pack/upstream-registry.json`](./upstream-registry.json). Run the read-only update checker periodically to see which upstream repositories have newer releases — **nothing is modified or downloaded automatically**; review the compare links and explicitly approve which plugins you want updated:
 
 ```bash
-# Check all 53 bundled plugins against upstream GitHub / npm / PyPI (read-only)
+# Check all 54 bundled plugins against upstream GitHub / npm / PyPI (read-only)
 npm run check:antigravity-updates
 
 # Show only plugins with newer upstream releases or errors
@@ -306,7 +308,7 @@ node scripts/rea.mjs doctor --client antigravity --client gemini_cli --skill
 npx -y claude-mem@17.1.1 doctor
 npx -y claude-mem@17.1.1 antigravity-cli status
 
-# Run companion plugin & upstream registry tests (29 test suites)
+# Run companion plugin & upstream registry tests (30 test suites)
 node antigravity-pack/tests/test_upstream_registry.mjs
 node antigravity-pack/plugins/academic-writing-skills/tests/test_academic_writing_skills_bundle.mjs
 node antigravity-pack/plugins/anthropic-official-extras/tests/test_anthropic_official_suite.mjs
@@ -336,6 +338,7 @@ node antigravity-pack/plugins/spec-kit/tests/test_spec_kit_bundle.mjs
 node antigravity-pack/plugins/ui-ux-pro-max/tests/test_ui_ux_pro_max_bundle.mjs
 node antigravity-pack/plugins/unslop/tests/test_unslop_bundle.mjs
 node antigravity-pack/plugins/vercel-skills/tests/test_vercel_skills_bundle.mjs
+node antigravity-pack/plugins/windows-safe-cleanup/tests/test_windows_safe_cleanup_bundle.mjs
 ```
 
 ---
@@ -349,4 +352,4 @@ Each standalone companion plugin preserves its upstream `LICENSE` (and `NOTICE` 
 - **MIT / Apache-2.0 (dual):** `craft-anything`
 - **MIT (code) & CC BY-NC 4.0 (docs, with Lemomo's irrevocable permission for films you create):** `lemo-opuscar`
 - **CC BY 4.0:** `unslop` (preserving `@heydamir` attribution and `CITATION.cff`)
-- **MIT:** All remaining plugins (`rea-security-forensics`, `architecture-studio`, `engineering-craft`, `ecc-*`, `gravitas`, `spec-kit`, `gemini-mcp`, `geo-seo`, `claude-seo`, `vercel-skills`, `anydoc`, `academic-writing-skills`, `humanize-writing`, `humanize-writing-skill`, `humanizer`, `replica-suite`, `awwwards`, `mobbin`, `ui-ux-pro-max`, `reanimate`, `playwright-qa`, `chrome-devtools-plugin`, `remotion-suite`, `ghost-editor`, `ffmpeg-skill`, `earshot`, `whisper-captions`, `yt-dlp-media`, `higgsfield-studio`, `claude-shorts`)
+- **MIT:** All remaining plugins (`rea-security-forensics`, `architecture-studio`, `engineering-craft`, `ecc-*`, `gravitas`, `spec-kit`, `gemini-mcp`, `geo-seo`, `claude-seo`, `vercel-skills`, `anydoc`, `academic-writing-skills`, `humanize-writing`, `humanize-writing-skill`, `humanizer`, `windows-safe-cleanup`, `replica-suite`, `awwwards`, `mobbin`, `ui-ux-pro-max`, `reanimate`, `playwright-qa`, `chrome-devtools-plugin`, `remotion-suite`, `ghost-editor`, `ffmpeg-skill`, `earshot`, `whisper-captions`, `yt-dlp-media`, `higgsfield-studio`, `claude-shorts`)
