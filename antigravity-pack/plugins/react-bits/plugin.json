@@ -1,0 +1,18 @@
+{
+  "name": "react-bits",
+  "displayName": "React Bits (223 Animated React Components & shadcn MCP)",
+  "version": "1.0.0",
+  "description": "Official Antigravity integration for DavidHDev/react-bits (223 animated React/Next.js components across Text Animations, Animations, Components, Micro, and Backgrounds plus 201 Sound Lab presets): pre-wired local shadcn stdio MCP server (7 tools), offline-searchable metadata catalog CLI, automatic project flavor detection (JS/TS + CSS/Tailwind), and safe @react-bits components.json registry setup.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Search React Bits for a subtle WebGL or shader hero background and install the matching flavor for this project",
+    "Configure @react-bits in components.json and add SplitText and FadeContent matching our TypeScript and Tailwind setup",
+    "Browse React Bits Micro interactions and Sound Lab presets for a polished React button and toast flow"
+  ],
+  "author": {
+    "name": "David Haz & React Bits Contributors (Integration Packaged for REA Antigravity Pack — MIT / Upstream MIT + Commons Clause v1.0)",
+    "url": "https://github.com/DavidHDev/react-bits"
+  },
+  "homepage": "https://reactbits.dev",
+  "repository": "https://github.com/DavidHDev/react-bits"
+}

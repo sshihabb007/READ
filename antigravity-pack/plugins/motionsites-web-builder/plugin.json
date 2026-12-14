@@ -1,0 +1,18 @@
+{
+  "name": "motionsites-web-builder",
+  "displayName": "MotionSites Web Builder (Cinematic Landing Pages & 55+ Recipes)",
+  "version": "2.0.0",
+  "description": "Build cinematic, award-level landing pages, hero sections, and builder prompts (Motionsites-AI/claude-skill v2.0.0): 55+ tested technique recipes (3D/WebGL, liquid glass, scroll stories, kinetic typography, seamless video loops), taste rules with exact numbers, look-and-fix Playwright/Chrome QA script, plus SHA-256-verified local hydration of 16 free reference designs and 76 hero background videos with visual contact sheets.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Build a cinematic landing page hero for a luxury hardware product using motionsites-web-builder and verify it with screenshots",
+    "Upgrade my existing landing page hero with motionsites-web-builder craft rules and a before-and-after look-and-fix pass",
+    "Write a precision Lovable or v0 hero prompt with exact tokens, typography, and motion timing using motionsites-web-builder"
+  ],
+  "author": {
+    "name": "MotionSites (Packaged for REA Antigravity Pack — MIT Instructions/Scripts; Local Upstream Examples/Media © MotionSites)",
+    "url": "https://motionsites.ai"
+  },
+  "homepage": "https://motionsites.ai",
+  "repository": "https://github.com/Motionsites-AI/claude-skill"
+}

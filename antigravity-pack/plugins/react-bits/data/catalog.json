@@ -1,0 +1,5740 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "https://github.com/DavidHDev/react-bits",
+    "homepage": "https://reactbits.dev",
+    "registryTemplate": "https://reactbits.dev/r/{name}.json",
+    "pinnedCommit": "c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3",
+    "license": "MIT + Commons Clause v1.0 (metadata index only; install component source directly from https://reactbits.dev/r/)"
+  },
+  "counts": {
+    "components": 223,
+    "categories": {
+      "Animations": 39,
+      "Backgrounds": 68,
+      "TextAnimations": 33,
+      "Components": 48,
+      "Micro": 35
+    },
+    "sounds": 201,
+    "registryItems": 1294
+  },
+  "components": [
+    {
+      "id": "Animations/AnimatedContent",
+      "name": "AnimatedContent",
+      "category": "Animations",
+      "description": "Wrapper that reveals its content on scroll with slides, blur, 3D tilts, soft wipes and staggered children.",
+      "docsUrl": "https://reactbits.dev/animations/animated-content",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "gsap@^3.13.0"
+      ]
+    },
+    {
+      "id": "Animations/BlobCursor",
+      "name": "BlobCursor",
+      "category": "Animations",
+      "description": "Liquid metal blob cursor that stretches, sloshes and bursts into droplets, in chrome, jelly, pearl or ink.",
+      "docsUrl": "https://reactbits.dev/animations/blob-cursor",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "three@^0.180.0"
+      ]
+    },
+    {
+      "id": "Animations/ClickSpark",
+      "name": "ClickSpark",
+      "category": "Animations",
+      "description": "Bursts of sparks at every click, as dashes, comets, dots or stars, that can spill around buttons.",
+      "docsUrl": "https://reactbits.dev/animations/click-spark",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Animations/Crosshair",
+      "name": "Crosshair",
+      "category": "Animations",
+      "description": "Crosshair cursor with live coordinates that locks onto links and buttons and measures them.",
+      "docsUrl": "https://reactbits.dev/animations/crosshair",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Animations/CrystalizedBall",
+      "name": "CrystalizedBall",
+      "category": "Animations",
+      "description": "A glass ball with a crackling electric rim and glowing dust that swirls with the cursor.",
+      "docsUrl": "https://reactbits.dev/animations/crystalized-ball",
+      "tags": [
+        "webgl",
+        "ogl",
+        "orb",
+        "electric",
+        "particles",
+        "glow",
+        "interactive"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "ogl@^1.0.11"
+      ]
+    },
+    {
+      "id": "Animations/Cubes",
+      "name": "Cubes",
+      "category": "Animations",
+      "description": "A grid of outlined 3D cubes that turn to face the cursor, spin when swept and ripple on click.",
+      "docsUrl": "https://reactbits.dev/animations/cubes",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Animations/CursorGrid",
+      "name": "CursorGrid",
+      "category": "Animations",
+      "description": "A crisp grid whose cells light up and fade behind the cursor, with grid styles, tiles and click pulses.",
+      "docsUrl": "https://reactbits.dev/animations/cursor-grid",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Animations/DitherVeil",
+      "name": "DitherVeil",
+      "category": "Animations",
+      "description": "A 1-bit dithered photo the cursor burns through to full colour, knitting back cell by cell.",
+      "docsUrl": "https://reactbits.dev/animations/dither-veil",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "ogl@^1.0.11"
+      ]
+    },
+    {
+      "id": "Animations/ElasticMesh",
+      "name": "ElasticMesh",
+      "category": "Animations",
+      "description": "Turns text or any logo into a puffy inflated shape you can press, poke and stretch like jelly.",
+      "docsUrl": "https://reactbits.dev/animations/elastic-mesh",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Animations/ElectricBorder",
+      "name": "ElectricBorder",
+      "category": "Animations",
+      "description": "Wraps any element in crackling strands of current that surge near the cursor and leap off in sparks.",
+      "docsUrl": "https://reactbits.dev/animations/electric-border",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Animations/ElectricLogo",
+      "name": "ElectricLogo",
+      "category": "Animations",
+      "description": "Turns any logo into a living lightning outline, with arcs that leap off its edges.",
+      "docsUrl": "https://reactbits.dev/animations/electric-logo",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "ogl@^1.0.11"
+      ]
+    },
+    {
+      "id": "Animations/FadeContent",
+      "name": "FadeContent",
+      "category": "Animations",
+      "description": "Wrapper that fades content in on scroll, plain or out of focus, from washed-out gray, or through grain, mist and pixel blocks.",
+      "docsUrl": "https://reactbits.dev/animations/fade-content",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "gsap@^3.13.0"
+      ]
+    },
+    {
+      "id": "Animations/GhostCursor",
+      "name": "GhostCursor",
+      "category": "Animations",
+      "description": "A ghost of glowing smoke that floats after the cursor and curls away as it rises.",
+      "docsUrl": "https://reactbits.dev/animations/ghost-cursor",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Animations/GlareHover",
+      "name": "GlareHover",
+      "category": "Animations",
+      "description": "A glossy light streak that sweeps across any element in the direction the cursor moves.",
+      "docsUrl": "https://reactbits.dev/animations/glare-hover",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Animations/GlowCursor",
+      "name": "GlowCursor",
+      "category": "Animations",
+      "description": "Light that pours from the cursor, drifts softly through the air and cools as it fades.",
+      "docsUrl": "https://reactbits.dev/animations/glow-cursor",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Animations/GradualBlur",
+      "name": "GradualBlur",
+      "category": "Animations",
+      "description": "Progressive edge blur for headers, footers, captions and carousels, with an optional fade to color that hides at the ends of a scroll.",
+      "docsUrl": "https://reactbits.dev/animations/gradual-blur",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Animations/HalftoneReveal",
+      "name": "HalftoneReveal",
+      "category": "Animations",
+      "description": "A halftone print of an image whose dots swell into the real photo under the cursor.",
+      "docsUrl": "https://reactbits.dev/animations/halftone-reveal",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Animations/ImageTrail",
+      "name": "ImageTrail",
+      "category": "Animations",
+      "description": "Cursor-based image trail with several built-in variants.",
+      "docsUrl": "https://reactbits.dev/animations/image-trail",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "gsap@^3.13.0"
+      ]
+    },
+    {
+      "id": "Animations/LaserFlow",
+      "name": "LaserFlow",
+      "category": "Animations",
+      "description": "A beam of light that splashes onto your content and pours over its corners.",
+      "docsUrl": "https://reactbits.dev/animations/laser-flow",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Animations/LogoLoop",
+      "name": "LogoLoop",
+      "category": "Animations",
+      "description": "Continuously looping marquee of brand or tech logos with seamless repeat and hover pause.",
+      "docsUrl": "https://reactbits.dev/animations/logo-loop",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Animations/Magnet",
+      "name": "Magnet",
+      "category": "Animations",
+      "description": "Elements magnetically ease toward the cursor then settle back with spring physics.",
+      "docsUrl": "https://reactbits.dev/animations/magnet",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Animations/MetaBalls",
+      "name": "MetaBalls",
+      "category": "Animations",
+      "description": "Liquid metaballs that merge, stretch and pinch apart, with a cursor blob that pushes through them.",
+      "docsUrl": "https://reactbits.dev/animations/meta-balls",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Animations/MetallicPaint",
+      "name": "MetallicPaint",
+      "category": "Animations",
+      "description": "Liquid chrome that flows over your logo or text, adapted from Paper's Liquid Metal shader.",
+      "docsUrl": "https://reactbits.dev/animations/metallic-paint",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Animations/NeonLogo",
+      "name": "NeonLogo",
+      "category": "Animations",
+      "description": "Turns any logo or word into a neon heat map that melts open under the cursor.",
+      "docsUrl": "https://reactbits.dev/animations/neon-logo",
+      "tags": [
+        "webgl",
+        "logo",
+        "neon",
+        "heat",
+        "glow",
+        "text",
+        "interactive"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Animations/Noise",
+      "name": "Noise",
+      "category": "Animations",
+      "description": "Film grain overlay for photos and pages, from fine 35mm grain to dust, paper and TV static.",
+      "docsUrl": "https://reactbits.dev/animations/noise",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Animations/OrbitImages",
+      "name": "OrbitImages",
+      "category": "Animations",
+      "description": "SVG Path customizable orbiting images effect",
+      "docsUrl": "https://reactbits.dev/animations/orbit-images",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Animations/PixelSwap",
+      "name": "PixelSwap",
+      "category": "Animations",
+      "description": "New content builds in pixel by pixel in a springy wave that starts wherever the cursor enters.",
+      "docsUrl": "https://reactbits.dev/animations/pixel-swap",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Animations/PixelTrail",
+      "name": "PixelTrail",
+      "category": "Animations",
+      "description": "Glossy pixels melt into a fluid goo trail behind the cursor, with color shifts and drips.",
+      "docsUrl": "https://reactbits.dev/animations/pixel-trail",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Animations/PixelTransition",
+      "name": "PixelTransition",
+      "category": "Animations",
+      "description": "Retro pixel dissolve that covers a card in solid pixels, swaps the content underneath and clears again.",
+      "docsUrl": "https://reactbits.dev/animations/pixel-transition",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Animations/Ribbons",
+      "name": "Ribbons",
+      "category": "Animations",
+      "description": "Springy ribbons that trail the cursor, in lens, comet or even shapes with an optional wave.",
+      "docsUrl": "https://reactbits.dev/animations/ribbons",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Animations/RippleDistortion",
+      "name": "RippleDistortion",
+      "category": "Animations",
+      "description": "Pointer-driven water displacement that warps content and leaves a decaying wake.",
+      "docsUrl": "https://reactbits.dev/animations/ripple-distortion",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "ogl@^1.0.11"
+      ]
+    },
+    {
+      "id": "Animations/ScrollExpand",
+      "name": "ScrollExpand",
+      "category": "Animations",
+      "description": "A rounded media frame that grows to full bleed as it scrolls through the viewport.",
+      "docsUrl": "https://reactbits.dev/animations/scroll-expand",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Animations/ShapeBlur",
+      "name": "ShapeBlur",
+      "category": "Animations",
+      "description": "A crisp logo or shape that drifts out of focus under the pointer like a camera lens.",
+      "docsUrl": "https://reactbits.dev/animations/shape-blur",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Animations/SplashCursor",
+      "name": "SplashCursor",
+      "category": "Animations",
+      "description": "A fluid simulation that trails the cursor in swirling ink and bursts into a splash on click.",
+      "docsUrl": "https://reactbits.dev/animations/splash-cursor",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Animations/StarBorder",
+      "name": "StarBorder",
+      "category": "Animations",
+      "description": "A twinkling star that travels the exact outline of any button, pill or card, trailing light and stardust.",
+      "docsUrl": "https://reactbits.dev/animations/star-border",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Animations/StickerPeel",
+      "name": "StickerPeel",
+      "category": "Animations",
+      "description": "A die-cut sticker you can peel at any edge, drag, throw and swing, in gloss, matte or holographic finishes.",
+      "docsUrl": "https://reactbits.dev/animations/sticker-peel",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Animations/Strands",
+      "name": "Strands",
+      "category": "Animations",
+      "description": "Spectral strands that twist inside a frosted glass orb and swell into a smooth bulge where they come together, like the new Siri.",
+      "docsUrl": "https://reactbits.dev/animations/strands",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Animations/SwarmCursor",
+      "name": "SwarmCursor",
+      "category": "Animations",
+      "description": "A liquid swarm of particles that flows after the cursor, curls into eddies and pours around hovered buttons.",
+      "docsUrl": "https://reactbits.dev/animations/swarm-cursor",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Animations/TargetCursor",
+      "name": "TargetCursor",
+      "category": "Animations",
+      "description": "A reticle cursor whose corner brackets snap around targets, matching their shape.",
+      "docsUrl": "https://reactbits.dev/animations/target-cursor",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "react-dom@^19.0.0"
+      ]
+    },
+    {
+      "id": "Backgrounds/AcidSquares",
+      "name": "AcidSquares",
+      "category": "Backgrounds",
+      "description": "A rolling field of glossy squares that ripples under two drifting colored lights.",
+      "docsUrl": "https://reactbits.dev/backgrounds/acid-squares",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/AeroShards",
+      "name": "AeroShards",
+      "category": "Backgrounds",
+      "description": "Silk ribbons of thick glass shards streaming on layered depths among survey markers, catching light along their edges.",
+      "docsUrl": "https://reactbits.dev/backgrounds/aero-shards",
+      "tags": [
+        "webgpu",
+        "vgpu",
+        "particles",
+        "procedural",
+        "post-processing",
+        "interactive"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "vgpu@^0.3.1"
+      ]
+    },
+    {
+      "id": "Backgrounds/Antigravity",
+      "name": "Antigravity",
+      "category": "Backgrounds",
+      "description": "A field of particles that lifts into a glowing ring around the cursor and bursts outward on click.",
+      "docsUrl": "https://reactbits.dev/backgrounds/antigravity",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/Aurora",
+      "name": "Aurora",
+      "category": "Backgrounds",
+      "description": "A soft, calm aurora that flows across the top of the page and drifts toward the cursor.",
+      "docsUrl": "https://reactbits.dev/backgrounds/aurora",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/Balatro",
+      "name": "Balatro",
+      "category": "Backgrounds",
+      "description": "The swirling Balatro paint shader, with crisp pixels, a cursor that stirs the paint and click whirlpools.",
+      "docsUrl": "https://reactbits.dev/backgrounds/balatro",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/Ballpit",
+      "name": "Ballpit",
+      "category": "Backgrounds",
+      "description": "A soft-lit pit of physics balls you can shove with the cursor, grab, throw and blast apart.",
+      "docsUrl": "https://reactbits.dev/backgrounds/ballpit",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/Beams",
+      "name": "Beams",
+      "category": "Backgrounds",
+      "description": "Glossy ribbons that ripple in the dark and catch the light, which follows your cursor.",
+      "docsUrl": "https://reactbits.dev/backgrounds/beams",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/ColorBends",
+      "name": "ColorBends",
+      "category": "Backgrounds",
+      "description": "Vibrant color bends with smooth flowing animation.",
+      "docsUrl": "https://reactbits.dev/backgrounds/color-bends",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "three@^0.180.0"
+      ]
+    },
+    {
+      "id": "Backgrounds/CRTWarp",
+      "name": "CRTWarp",
+      "category": "Backgrounds",
+      "description": "A blocky plasma glowing on a curved CRT, with real scanlines, a phosphor mask, afterglow and a power-on intro.",
+      "docsUrl": "https://reactbits.dev/backgrounds/crt-warp",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/DarkVeil",
+      "name": "DarkVeil",
+      "category": "Backgrounds",
+      "description": "A silky veil of light that drifts in the dark and bends around the cursor.",
+      "docsUrl": "https://reactbits.dev/backgrounds/dark-veil",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/Dither",
+      "name": "Dither",
+      "category": "Backgrounds",
+      "description": "Retro dithered waves with Bayer, halftone, line and noise patterns, palettes and cursor trails.",
+      "docsUrl": "https://reactbits.dev/backgrounds/dither",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/DotField",
+      "name": "DotField",
+      "category": "Backgrounds",
+      "description": "A gradient dot field seen through a lens that follows the cursor, magnifying, pinching or swirling the dots.",
+      "docsUrl": "https://reactbits.dev/backgrounds/dot-field",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/DotGrid",
+      "name": "DotGrid",
+      "category": "Backgrounds",
+      "description": "A springy dot grid that the cursor flicks and drags through like jelly, with click shockwaves.",
+      "docsUrl": "https://reactbits.dev/backgrounds/dot-grid",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/EvilEye",
+      "name": "EvilEye",
+      "category": "Backgrounds",
+      "description": "Procedural evil eye shader with animated iris, slit pupil, and fiery outer glow.",
+      "docsUrl": "https://reactbits.dev/backgrounds/evil-eye",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "ogl@^1.0.11"
+      ]
+    },
+    {
+      "id": "Backgrounds/FaultyTerminal",
+      "name": "FaultyTerminal",
+      "category": "Backgrounds",
+      "description": "A flickering CRT terminal of glowing glyphs, with phosphor trails under the cursor and glitches on click.",
+      "docsUrl": "https://reactbits.dev/backgrounds/faulty-terminal",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/Ferrofluid",
+      "name": "Ferrofluid",
+      "category": "Backgrounds",
+      "description": "A glossy sea of magnetic fluid where swells of spikes roll in and the cursor raises a crown.",
+      "docsUrl": "https://reactbits.dev/backgrounds/ferrofluid",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/FloatingLines",
+      "name": "FloatingLines",
+      "category": "Backgrounds",
+      "description": "Ribbons of fine glowing lines that drift in waves, part around the cursor and curl when clicked.",
+      "docsUrl": "https://reactbits.dev/backgrounds/floating-lines",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/FluxLines",
+      "name": "FluxLines",
+      "category": "Backgrounds",
+      "description": "Glowing flux lines tracing a churning magnetic fluid. The cursor magnet reveals and curls them.",
+      "docsUrl": "https://reactbits.dev/backgrounds/flux-lines",
+      "tags": [
+        "webgl",
+        "lines",
+        "flow",
+        "glow",
+        "magnetic",
+        "interactive"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/Galaxy",
+      "name": "Galaxy",
+      "category": "Backgrounds",
+      "description": "Endless flight through a twinkling starfield with warp jumps, cursor repulsion and star palettes.",
+      "docsUrl": "https://reactbits.dev/backgrounds/galaxy",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/GhostFibers",
+      "name": "GhostFibers",
+      "category": "Backgrounds",
+      "description": "Layered ribbons of fine glowing fibers that twist, fold and drift through soft depth of field.",
+      "docsUrl": "https://reactbits.dev/backgrounds/ghost-fibers",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/GradientASCII",
+      "name": "GradientASCII",
+      "category": "Backgrounds",
+      "description": "Soft gradient glows drawn in ASCII characters that scramble under the cursor.",
+      "docsUrl": "https://reactbits.dev/backgrounds/gradient-ascii",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/GradientBlinds",
+      "name": "GradientBlinds",
+      "category": "Backgrounds",
+      "description": "Satin gradient blinds lit by a spotlight that follows the cursor, swaying and turning toward the light.",
+      "docsUrl": "https://reactbits.dev/backgrounds/gradient-blinds",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/GradientWaves",
+      "name": "GradientWaves",
+      "category": "Backgrounds",
+      "description": "Lit satin waves rolling in from a hazy horizon, with a light that follows the cursor and swells on click.",
+      "docsUrl": "https://reactbits.dev/backgrounds/gradient-waves",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/Grainient",
+      "name": "Grainient",
+      "category": "Backgrounds",
+      "description": "Flowing grainy gradients you can stir with the cursor.",
+      "docsUrl": "https://reactbits.dev/backgrounds/grainient",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/GridDistortion",
+      "name": "GridDistortion",
+      "category": "Backgrounds",
+      "description": "Image background that breaks into a grid of blocks under the cursor and settles back into place.",
+      "docsUrl": "https://reactbits.dev/backgrounds/grid-distortion",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/GridMotion",
+      "name": "GridMotion",
+      "category": "Backgrounds",
+      "description": "A tilted wall of drifting tiles that slides with the pointer and lights up where it rests.",
+      "docsUrl": "https://reactbits.dev/backgrounds/grid-motion",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/GridScan",
+      "name": "GridScan",
+      "category": "Backgrounds",
+      "description": "A 3D grid room swept by a scanning light that follows your view.",
+      "docsUrl": "https://reactbits.dev/backgrounds/grid-scan",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/Heatwave",
+      "name": "Heatwave",
+      "category": "Backgrounds",
+      "description": "Arcs of heat that rise from a single point, warm up around the cursor and send a heat wave out on click.",
+      "docsUrl": "https://reactbits.dev/backgrounds/heatwave",
+      "tags": [
+        "webgl",
+        "heat",
+        "waves",
+        "arcs",
+        "gradient",
+        "interactive"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/HoloMosaic",
+      "name": "HoloMosaic",
+      "category": "Backgrounds",
+      "description": "Holographic tiles that split light into sweeping color as it moves, with glitter, a flip-in intro and click waves.",
+      "docsUrl": "https://reactbits.dev/backgrounds/holo-mosaic",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/Hyperspeed",
+      "name": "Hyperspeed",
+      "category": "Backgrounds",
+      "description": "Night highway of glowing light trails on a winding road that warps into hyperspace while you hold.",
+      "docsUrl": "https://reactbits.dev/backgrounds/hyperspeed",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "three@^0.180.0"
+      ]
+    },
+    {
+      "id": "Backgrounds/Iridescence",
+      "name": "Iridescence",
+      "category": "Backgrounds",
+      "description": "Liquid iridescent surface with shifting folds that you can stir with the cursor.",
+      "docsUrl": "https://reactbits.dev/backgrounds/iridescence",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/LetterGlitch",
+      "name": "LetterGlitch",
+      "category": "Backgrounds",
+      "description": "A calm field of letters that flicker, scramble and glitch in color, stirred by the cursor and torn by clicks.",
+      "docsUrl": "https://reactbits.dev/backgrounds/letter-glitch",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/Lightfall",
+      "name": "Lightfall",
+      "category": "Backgrounds",
+      "description": "Streaks of light falling down a curved tunnel, bending around the cursor and stretching into warp trails on hold.",
+      "docsUrl": "https://reactbits.dev/backgrounds/lightfall",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/Lightning",
+      "name": "Lightning",
+      "category": "Backgrounds",
+      "description": "Crackling, branching lightning that bends toward the cursor and strikes wherever you click.",
+      "docsUrl": "https://reactbits.dev/backgrounds/lightning",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/LightPillar",
+      "name": "LightPillar",
+      "category": "Backgrounds",
+      "description": "A swirling pillar of light that ignites on load, leans toward the cursor and surges on click.",
+      "docsUrl": "https://reactbits.dev/backgrounds/light-pillar",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/LightRays",
+      "name": "LightRays",
+      "category": "Backgrounds",
+      "description": "Volumetric light rays from any edge, with source glow and haze. The cursor steers the beam and casts a shadow.",
+      "docsUrl": "https://reactbits.dev/backgrounds/light-rays",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/LightTunnel",
+      "name": "LightTunnel",
+      "category": "Backgrounds",
+      "description": "A swirling fibre-optic tunnel where comets of light race into depth, steered by the cursor.",
+      "docsUrl": "https://reactbits.dev/backgrounds/light-tunnel",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/LineSpiral",
+      "name": "LineSpiral",
+      "category": "Backgrounds",
+      "description": "Glowing lines that spiral down an endless 3D tunnel, brighten around the cursor and send a wave of light on click.",
+      "docsUrl": "https://reactbits.dev/backgrounds/line-spiral",
+      "tags": [
+        "webgl",
+        "spiral",
+        "lines",
+        "tunnel",
+        "glow",
+        "interactive"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/LineWaves",
+      "name": "LineWaves",
+      "category": "Backgrounds",
+      "description": "Fine lines that flow in silky waves while a band of light drifts through them.",
+      "docsUrl": "https://reactbits.dev/backgrounds/line-waves",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/LiquidChrome",
+      "name": "LiquidChrome",
+      "category": "Backgrounds",
+      "description": "Soft ribbons of liquid chrome that swirl through a dark pool, ripple under the cursor and catch the light as it moves.",
+      "docsUrl": "https://reactbits.dev/backgrounds/liquid-chrome",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/LiquidEther",
+      "name": "LiquidEther",
+      "category": "Backgrounds",
+      "description": "A glowing liquid that swirls under the cursor, colored by how fast it flows.",
+      "docsUrl": "https://reactbits.dev/backgrounds/liquid-ether",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/MagicRings",
+      "name": "MagicRings",
+      "category": "Backgrounds",
+      "description": "Glowing rings that pulse outward in a wave, swell toward the cursor and flare on click.",
+      "docsUrl": "https://reactbits.dev/backgrounds/magic-rings",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/MagnetLines",
+      "name": "MagnetLines",
+      "category": "Backgrounds",
+      "description": "A field of magnetic lines that swing toward the cursor, ripple outward and spin with every click.",
+      "docsUrl": "https://reactbits.dev/backgrounds/magnet-lines",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/MicroSlats",
+      "name": "MicroSlats",
+      "category": "Backgrounds",
+      "description": "A wall of tiny slats that becomes a rolling sea in perspective, with glinting crests.",
+      "docsUrl": "https://reactbits.dev/backgrounds/micro-slats",
+      "tags": [
+        "webgl",
+        "ogl",
+        "grid",
+        "waves",
+        "interactive",
+        "procedural"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "ogl@^1.0.11"
+      ]
+    },
+    {
+      "id": "Backgrounds/MoltenMetal",
+      "name": "MoltenMetal",
+      "category": "Backgrounds",
+      "description": "Swirling caustic filaments with white-hot cores that heat up under the cursor and flare on click.",
+      "docsUrl": "https://reactbits.dev/backgrounds/molten-metal",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/NeonGlyphs",
+      "name": "NeonGlyphs",
+      "category": "Backgrounds",
+      "description": "A deep field of glowing neon glyphs floating through a 3D plane, with bloom and a color-split edge fade.",
+      "docsUrl": "https://reactbits.dev/backgrounds/neon-glyphs",
+      "tags": [
+        "webgl",
+        "glyphs",
+        "neon",
+        "text",
+        "3d",
+        "bloom",
+        "interactive"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/Orb",
+      "name": "Orb",
+      "category": "Backgrounds",
+      "description": "A glowing ring of swirling color that breathes, trails an orbiting light and reaches toward the cursor.",
+      "docsUrl": "https://reactbits.dev/backgrounds/orb",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/Particles",
+      "name": "Particles",
+      "category": "Backgrounds",
+      "description": "A drifting 3D field of particles with glow, twinkle, constellation lines and cursor interaction.",
+      "docsUrl": "https://reactbits.dev/backgrounds/particles",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/PatternWaves",
+      "name": "PatternWaves",
+      "category": "Backgrounds",
+      "description": "A lit halftone surface of dots, lines or glyphs that moves like draped silk.",
+      "docsUrl": "https://reactbits.dev/backgrounds/pattern-waves",
+      "tags": [
+        "webgl",
+        "ogl",
+        "halftone",
+        "pattern",
+        "waves",
+        "ascii",
+        "interactive",
+        "procedural"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "ogl@^1.0.11"
+      ]
+    },
+    {
+      "id": "Backgrounds/PixelBlast",
+      "name": "PixelBlast",
+      "category": "Backgrounds",
+      "description": "Dithered pixel clouds that drift, shimmer and light up under the cursor, with ripples, shapes and a perspective floor.",
+      "docsUrl": "https://reactbits.dev/backgrounds/pixel-blast",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/PixelSnow",
+      "name": "PixelSnow",
+      "category": "Backgrounds",
+      "description": "Pixel-art snowflakes drifting down in layers of depth, brushed aside by the cursor.",
+      "docsUrl": "https://reactbits.dev/backgrounds/pixel-snow",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/Plasma",
+      "name": "Plasma",
+      "category": "Backgrounds",
+      "description": "Folds of satin light twisting slowly through the dark, turning to follow the cursor.",
+      "docsUrl": "https://reactbits.dev/backgrounds/plasma",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/PlasmaWave",
+      "name": "PlasmaWave",
+      "category": "Backgrounds",
+      "description": "Two ribbons of plasma curling through each other, with soft glow and white-hot cores.",
+      "docsUrl": "https://reactbits.dev/backgrounds/plasma-wave",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/Prism",
+      "name": "Prism",
+      "category": "Backgrounds",
+      "description": "Rotating prism of glowing spectral light with configurable shape, colors and motion.",
+      "docsUrl": "https://reactbits.dev/backgrounds/prism",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/PrismaticBurst",
+      "name": "PrismaticBurst",
+      "category": "Backgrounds",
+      "description": "A burst of prismatic light rays that leans toward the cursor and sends a wave of light outward on click.",
+      "docsUrl": "https://reactbits.dev/backgrounds/prismatic-burst",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/Radar",
+      "name": "Radar",
+      "category": "Backgrounds",
+      "description": "A radar scope whose sweep leaves a phosphor afterglow and picks up moving contacts.",
+      "docsUrl": "https://reactbits.dev/backgrounds/radar",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/RippleGrid",
+      "name": "RippleGrid",
+      "category": "Backgrounds",
+      "description": "A crisp grid that ripples like water, bending and lighting up as waves pass through it.",
+      "docsUrl": "https://reactbits.dev/backgrounds/ripple-grid",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/Scanner",
+      "name": "Scanner",
+      "category": "Backgrounds",
+      "description": "Glowing interference lines swept by a scan beam, with a CRT finish, cursor lensing and click pings.",
+      "docsUrl": "https://reactbits.dev/backgrounds/scanner",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/ShapeGrid",
+      "name": "ShapeGrid",
+      "category": "Backgrounds",
+      "description": "A drifting grid of shapes that lights up under the cursor, with perspective tilt and rainbow trails.",
+      "docsUrl": "https://reactbits.dev/backgrounds/shape-grid",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/ShapeWaves",
+      "name": "ShapeWaves",
+      "category": "Backgrounds",
+      "description": "A field of triangles, circles and squares that brighten and grow along rolling waves.",
+      "docsUrl": "https://reactbits.dev/backgrounds/shape-waves",
+      "tags": [
+        "webgpu",
+        "vgpu",
+        "grid",
+        "shapes",
+        "text",
+        "procedural"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "vgpu@^0.3.1"
+      ]
+    },
+    {
+      "id": "Backgrounds/SideRays",
+      "name": "SideRays",
+      "category": "Backgrounds",
+      "description": "Shafts of light that fan in from a corner or side, shimmer slowly and lean toward the cursor.",
+      "docsUrl": "https://reactbits.dev/backgrounds/side-rays",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/Silk",
+      "name": "Silk",
+      "category": "Backgrounds",
+      "description": "Flowing satin folds with glossy highlights that turn toward the cursor and ripple on click.",
+      "docsUrl": "https://reactbits.dev/backgrounds/silk",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/SlicedWaves",
+      "name": "SlicedWaves",
+      "category": "Backgrounds",
+      "description": "Waves of colored light sliced into glowing bars, seen in depth with a focus that follows the cursor.",
+      "docsUrl": "https://reactbits.dev/backgrounds/sliced-waves",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/SoftAurora",
+      "name": "SoftAurora",
+      "category": "Backgrounds",
+      "description": "Soft aurora borealis shader with 3D Perlin noise and cosine gradient palettes.",
+      "docsUrl": "https://reactbits.dev/backgrounds/soft-aurora",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/Threads",
+      "name": "Threads",
+      "category": "Backgrounds",
+      "description": "Flowing threads that fray apart and part around the cursor, from fine silk to contour lines.",
+      "docsUrl": "https://reactbits.dev/backgrounds/threads",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/Topography",
+      "name": "Topography",
+      "category": "Backgrounds",
+      "description": "A 3D landscape drawn in glowing contour lines that rises under the cursor, with light pulses on click.",
+      "docsUrl": "https://reactbits.dev/backgrounds/topography",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/Waves",
+      "name": "Waves",
+      "category": "Backgrounds",
+      "description": "Dense flowing lines that sway like silk, bend around the cursor and spring back into place.",
+      "docsUrl": "https://reactbits.dev/backgrounds/waves",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Backgrounds/WebThreads",
+      "name": "WebThreads",
+      "category": "Backgrounds",
+      "description": "Glowing threads woven through luminous pinch points that light up under the cursor and carry light on click.",
+      "docsUrl": "https://reactbits.dev/backgrounds/web-threads",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Components/AccordionGallery",
+      "name": "AccordionGallery",
+      "category": "Components",
+      "description": "Panels expand on hover or focus, revealing parallax imagery and captions.",
+      "docsUrl": "https://reactbits.dev/components/accordion-gallery",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "gsap@^3.13.0"
+      ]
+    },
+    {
+      "id": "Components/AnimatedList",
+      "name": "AnimatedList",
+      "category": "Components",
+      "description": "A scrolling list whose rows spring into view, with a gliding selection and arrow keys.",
+      "docsUrl": "https://reactbits.dev/components/animated-list",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.3.3",
+        "@hugeicons/react@^1.1.10"
+      ]
+    },
+    {
+      "id": "Components/BorderGlow",
+      "name": "BorderGlow",
+      "category": "Components",
+      "description": "Glowing mesh-gradient border that follows cursor direction and intensifies near edges.",
+      "docsUrl": "https://reactbits.dev/components/border-glow",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Components/BounceCards",
+      "name": "BounceCards",
+      "category": "Components",
+      "description": "A fan of photo cards that bounce in, then spread apart and straighten the one you hover.",
+      "docsUrl": "https://reactbits.dev/components/bounce-cards",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Components/BubbleMenu",
+      "name": "BubbleMenu",
+      "category": "Components",
+      "description": "Floating circular expanding menu with staggered item reveal.",
+      "docsUrl": "https://reactbits.dev/components/bubble-menu",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "gsap@^3.13.0"
+      ]
+    },
+    {
+      "id": "Components/CardNav",
+      "name": "CardNav",
+      "category": "Components",
+      "description": "A navigation bar that springs open into a row of cards, each with its own links.",
+      "docsUrl": "https://reactbits.dev/components/card-nav",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.3.3",
+        "@hugeicons/react@^1.1.10"
+      ]
+    },
+    {
+      "id": "Components/CardSwap",
+      "name": "CardSwap",
+      "category": "Components",
+      "description": "A 3D stack of cards that sends the front card to the back on a timer, or when you fling it.",
+      "docsUrl": "https://reactbits.dev/components/card-swap",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.3.3",
+        "@hugeicons/react@^1.1.10"
+      ]
+    },
+    {
+      "id": "Components/Carousel",
+      "name": "Carousel",
+      "category": "Components",
+      "description": "Swipeable cards for feature tours, stories and galleries, with five transitions and an autoplay timer.",
+      "docsUrl": "https://reactbits.dev/components/carousel",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.3.3",
+        "@hugeicons/react@^1.1.10"
+      ]
+    },
+    {
+      "id": "Components/ChromaGrid",
+      "name": "ChromaGrid",
+      "category": "Components",
+      "description": "A grid of grayscale photo cards where a spotlight follows the cursor and brings back color.",
+      "docsUrl": "https://reactbits.dev/components/chroma-grid",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Components/CircularCarousel",
+      "name": "CircularCarousel",
+      "category": "Components",
+      "description": "A 3D ring of images with bendable cards, momentum drag, snapping and click to focus.",
+      "docsUrl": "https://reactbits.dev/components/circular-carousel",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Components/CircularGallery",
+      "name": "CircularGallery",
+      "category": "Components",
+      "description": "A curved image gallery you can drag, scroll or tab through, with cards that open to the full image.",
+      "docsUrl": "https://reactbits.dev/components/circular-gallery",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Components/Counter",
+      "name": "Counter",
+      "category": "Components",
+      "description": "An odometer-style number whose digits roll to every new value, with currency, separators and locales.",
+      "docsUrl": "https://reactbits.dev/components/counter",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Components/CurvedInput",
+      "name": "CurvedInput",
+      "category": "Components",
+      "description": "Arc-bent input bar with text, caret and submit button all following the curve.",
+      "docsUrl": "https://reactbits.dev/components/curved-input",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Components/DecayCard",
+      "name": "DecayCard",
+      "category": "Components",
+      "description": "An image card that tears and melts as the pointer moves, then pulls itself back together.",
+      "docsUrl": "https://reactbits.dev/components/decay-card",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Components/DepthCarousel",
+      "name": "DepthCarousel",
+      "category": "Components",
+      "description": "Cards recede into depth on a 3D rail, with drag, keyboard and auto-advance.",
+      "docsUrl": "https://reactbits.dev/components/depth-carousel",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "gsap@^3.13.0"
+      ]
+    },
+    {
+      "id": "Components/Dock",
+      "name": "Dock",
+      "category": "Components",
+      "description": "macOS style dock with smooth magnification, launch bounce, badges and context menus.",
+      "docsUrl": "https://reactbits.dev/components/dock",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "react-dom@^19.0.0"
+      ]
+    },
+    {
+      "id": "Components/DomeGallery",
+      "name": "DomeGallery",
+      "category": "Components",
+      "description": "Immersive 3D dome gallery projecting images on a hemispheric surface.",
+      "docsUrl": "https://reactbits.dev/components/dome-gallery",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "@use-gesture/react@^10.2.27"
+      ]
+    },
+    {
+      "id": "Components/DriftWall",
+      "name": "DriftWall",
+      "category": "Components",
+      "description": "An endless perspective wall of tiles drifting past, lifting on hover.",
+      "docsUrl": "https://reactbits.dev/components/drift-wall",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Components/ElasticSlider",
+      "name": "ElasticSlider",
+      "category": "Components",
+      "description": "A slider that grows under your cursor and stretches like rubber when pulled past either end, then springs back.",
+      "docsUrl": "https://reactbits.dev/components/elastic-slider",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.3.3",
+        "@hugeicons/react@^1.1.10"
+      ]
+    },
+    {
+      "id": "Components/FlexCarousel",
+      "name": "FlexCarousel",
+      "category": "Components",
+      "description": "An infinite image row that flows through invisible liquid glass at its edges.",
+      "docsUrl": "https://reactbits.dev/components/flex-carousel",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "ogl@^1.0.11"
+      ]
+    },
+    {
+      "id": "Components/FlowingMenu",
+      "name": "FlowingMenu",
+      "category": "Components",
+      "description": "A full-height menu with a liquid band that glides between rows and reveals a scrolling marquee of each item.",
+      "docsUrl": "https://reactbits.dev/components/flowing-menu",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.3.3",
+        "@hugeicons/react@^1.1.10"
+      ]
+    },
+    {
+      "id": "Components/FluidGlass",
+      "name": "FluidGlass",
+      "category": "Components",
+      "description": "A 3D glass object that refracts your headline, image or video, follows the cursor and melts between shapes.",
+      "docsUrl": "https://reactbits.dev/components/fluid-glass",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Components/FlyingPosters",
+      "name": "FlyingPosters",
+      "category": "Components",
+      "description": "3D posters that twist and flip as you scroll or drag through an endless column.",
+      "docsUrl": "https://reactbits.dev/components/flying-posters",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Components/Folder",
+      "name": "Folder",
+      "category": "Components",
+      "description": "Folder that drops its flap open or swings open like a book, with pages you can pick.",
+      "docsUrl": "https://reactbits.dev/components/folder",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Components/GlassIcons",
+      "name": "GlassIcons",
+      "category": "Components",
+      "description": "Liquid glass icons that bend the color behind them, for app grids, docks and social links.",
+      "docsUrl": "https://reactbits.dev/components/glass-icons",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Components/GlassSurface",
+      "name": "GlassSurface",
+      "category": "Components",
+      "description": "Apple-style liquid glass that bends what is behind it, in a rounded panel or any logo shape.",
+      "docsUrl": "https://reactbits.dev/components/glass-surface",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Components/GooeyNav",
+      "name": "GooeyNav",
+      "category": "Components",
+      "description": "A navigation bar whose active pill breaks into goo that flows over to the item you pick.",
+      "docsUrl": "https://reactbits.dev/components/gooey-nav",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Components/HoloCard",
+      "name": "HoloCard",
+      "category": "Components",
+      "description": "Collectible trading card with a real holographic foil and glitter that sparkles as it tilts.",
+      "docsUrl": "https://reactbits.dev/components/holo-card",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Components/InfiniteMenu",
+      "name": "InfiniteMenu",
+      "category": "Components",
+      "description": "A draggable sphere of image tiles that snaps the nearest one forward and shows its title.",
+      "docsUrl": "https://reactbits.dev/components/infinite-menu",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Components/InfiniteSpiral",
+      "name": "InfiniteSpiral",
+      "category": "Components",
+      "description": "An endlessly looping 3D helix of images with adjustable motion, depth and spacing.",
+      "docsUrl": "https://reactbits.dev/components/infinite-spiral",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Components/Lanyard",
+      "name": "Lanyard",
+      "category": "Components",
+      "description": "Swinging 3D badge on a stretchy woven band that you can drag, throw or click to flip.",
+      "docsUrl": "https://reactbits.dev/components/lanyard",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "three@^0.180.0"
+      ]
+    },
+    {
+      "id": "Components/LineSidebar",
+      "name": "LineSidebar",
+      "category": "Components",
+      "description": "Static list navigation with a cursor-proximity effect that shifts and highlights nearby items.",
+      "docsUrl": "https://reactbits.dev/components/line-sidebar",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Components/MagicBento",
+      "name": "MagicBento",
+      "category": "Components",
+      "description": "A bento grid of feature cards with live artwork, edge light that follows the cursor and a click wave.",
+      "docsUrl": "https://reactbits.dev/components/magic-bento",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.3.3",
+        "@hugeicons/react@^1.1.10"
+      ]
+    },
+    {
+      "id": "Components/Masonry",
+      "name": "Masonry",
+      "category": "Components",
+      "description": "A masonry gallery that springs into place, reflows as it resizes and opens images in a lightbox.",
+      "docsUrl": "https://reactbits.dev/components/masonry",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.3.3",
+        "@hugeicons/react@^1.1.10",
+        "react-dom@^19.0.0"
+      ]
+    },
+    {
+      "id": "Components/ModelViewer",
+      "name": "ModelViewer",
+      "category": "Components",
+      "description": "A product-style 3D model viewer that frames itself and floats over a soft shadow.",
+      "docsUrl": "https://reactbits.dev/components/model-viewer",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "@react-three/drei@^10.7.4",
+        "@react-three/fiber@^9.3.0",
+        "three@^0.180.0"
+      ]
+    },
+    {
+      "id": "Components/MorphSlider",
+      "name": "MorphSlider",
+      "category": "Components",
+      "description": "WebGL slider that melts between images with a displacement transition.",
+      "docsUrl": "https://reactbits.dev/components/morph-slider",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "gsap@^3.13.0",
+        "ogl@^1.0.11"
+      ]
+    },
+    {
+      "id": "Components/OptionWheel",
+      "name": "OptionWheel",
+      "category": "Components",
+      "description": "Curved option picker that spins with scroll, drag or arrow keys, tilting items away.",
+      "docsUrl": "https://reactbits.dev/components/option-wheel",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Components/PillNav",
+      "name": "PillNav",
+      "category": "Components",
+      "description": "A pill navigation bar where a fill rises through each link as its label rolls over, with a sliding active dot.",
+      "docsUrl": "https://reactbits.dev/components/pill-nav",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Components/PixelCard",
+      "name": "PixelCard",
+      "category": "Components",
+      "description": "A card that fills with twinkling pixels on hover, rippling out from the center or the cursor.",
+      "docsUrl": "https://reactbits.dev/components/pixel-card",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Components/ProfileCard",
+      "name": "ProfileCard",
+      "category": "Components",
+      "description": "A framed profile card that tilts toward the cursor, with holographic foil shining through a tiled pattern.",
+      "docsUrl": "https://reactbits.dev/components/profile-card",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.3.3",
+        "@hugeicons/react@^1.1.10"
+      ]
+    },
+    {
+      "id": "Components/ReflectiveCard",
+      "name": "ReflectiveCard",
+      "category": "Components",
+      "description": "A metal ID card that reflects your camera or a looping video and catches the light as it tilts.",
+      "docsUrl": "https://reactbits.dev/components/reflective-card",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.3.3",
+        "@hugeicons/react@^1.1.10"
+      ]
+    },
+    {
+      "id": "Components/ScrollStack",
+      "name": "ScrollStack",
+      "category": "Components",
+      "description": "Cards pin and stack as you scroll, settling back into a dimmed deck with smooth, jitter-free motion.",
+      "docsUrl": "https://reactbits.dev/components/scroll-stack",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Components/SpecularButton",
+      "name": "SpecularButton",
+      "category": "Components",
+      "description": "Glass button whose edge catches the light, with a highlight that glides toward the cursor.",
+      "docsUrl": "https://reactbits.dev/components/specular-button",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Components/SpotlightCard",
+      "name": "SpotlightCard",
+      "category": "Components",
+      "description": "Card lit by a soft spotlight that follows the pointer, catches its edge and reaches nearby cards.",
+      "docsUrl": "https://reactbits.dev/components/spotlight-card",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Components/Stack",
+      "name": "Stack",
+      "category": "Components",
+      "description": "Pile of cards you can drag, flick or click through, with thrown cards tucking underneath.",
+      "docsUrl": "https://reactbits.dev/components/stack",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "motion@^12.23.12"
+      ]
+    },
+    {
+      "id": "Components/StaggeredMenu",
+      "name": "StaggeredMenu",
+      "category": "Components",
+      "description": "Menu with staggered item animations and smooth transitions on open/close.",
+      "docsUrl": "https://reactbits.dev/components/staggered-menu",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "gsap@^3.13.0"
+      ]
+    },
+    {
+      "id": "Components/Stepper",
+      "name": "Stepper",
+      "category": "Components",
+      "description": "A multi-step flow with a gliding step indicator, spring transitions and horizontal or vertical layouts.",
+      "docsUrl": "https://reactbits.dev/components/stepper",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.3.3",
+        "@hugeicons/react@^1.1.10"
+      ]
+    },
+    {
+      "id": "Components/TiltedCard",
+      "name": "TiltedCard",
+      "category": "Components",
+      "description": "A 3D card that tilts toward the cursor, with glare, a soft shadow, floating layers and a flip side.",
+      "docsUrl": "https://reactbits.dev/components/tilted-card",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Micro/BellToggle",
+      "name": "BellToggle",
+      "category": "Micro",
+      "description": "Pill toggle where a press rings the bell, crossfades the label and unfurls the pill.",
+      "docsUrl": "https://reactbits.dev/micro/bell-toggle",
+      "tags": [
+        "toggle",
+        "button",
+        "bell",
+        "notify",
+        "press",
+        "spring"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.3.3",
+        "@hugeicons/react@^1.1.10",
+        "motion@^12.23.12"
+      ]
+    },
+    {
+      "id": "Micro/BranchedMenu",
+      "name": "BranchedMenu",
+      "category": "Micro",
+      "description": "Collapsible menu that branches each section from a trunk and traces a line to your pick.",
+      "docsUrl": "https://reactbits.dev/micro/branched-menu",
+      "tags": [
+        "menu",
+        "navigation",
+        "sidebar",
+        "tree",
+        "collapsible",
+        "line",
+        "active"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.3.3",
+        "@hugeicons/react@^1.1.10"
+      ]
+    },
+    {
+      "id": "Micro/CallChip",
+      "name": "CallChip",
+      "category": "Micro",
+      "description": "Tool-call chip whose fill wipes across as a live timer ticks, ending green or shaking red.",
+      "docsUrl": "https://reactbits.dev/micro/call-chip",
+      "tags": [
+        "chip",
+        "status",
+        "ai",
+        "agent",
+        "tool-call",
+        "progress",
+        "timer"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.3.3",
+        "@hugeicons/react@^1.1.10"
+      ]
+    },
+    {
+      "id": "Micro/CodeSlots",
+      "name": "CodeSlots",
+      "category": "Micro",
+      "description": "One-time code input whose digits spring into their slots, with paste and SMS autofill.",
+      "docsUrl": "https://reactbits.dev/micro/code-slots",
+      "tags": [
+        "input",
+        "otp",
+        "form",
+        "spring",
+        "code"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.3.3",
+        "@hugeicons/react@^1.1.10",
+        "motion@^12.23.12"
+      ]
+    },
+    {
+      "id": "Micro/CometDial",
+      "name": "CometDial",
+      "category": "Micro",
+      "description": "Tick-ring dial you flick by angle, with a comet that streaks behind the lit head.",
+      "docsUrl": "https://reactbits.dev/micro/comet-dial",
+      "tags": [
+        "dial",
+        "knob",
+        "gauge",
+        "drag",
+        "spring",
+        "input"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "motion@^12.23.12"
+      ]
+    },
+    {
+      "id": "Micro/DodgeField",
+      "name": "DodgeField",
+      "category": "Micro",
+      "description": "Wrapper that makes any child dodge the pointer until it relents and glides home.",
+      "docsUrl": "https://reactbits.dev/micro/dodge-field",
+      "tags": [
+        "hover",
+        "pointer",
+        "playful",
+        "wrapper",
+        "button",
+        "magnet"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "motion@^12.23.12"
+      ]
+    },
+    {
+      "id": "Micro/FlipCard",
+      "name": "FlipCard",
+      "category": "Micro",
+      "description": "Two-faced card that flips in 3D on a click, drag or flick and settles on a spring.",
+      "docsUrl": "https://reactbits.dev/micro/flip-card",
+      "tags": [
+        "card",
+        "flip",
+        "3d",
+        "tilt",
+        "drag",
+        "spring",
+        "hover",
+        "two-sided"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "motion@^12.23.12"
+      ]
+    },
+    {
+      "id": "Micro/FlyingButton",
+      "name": "FlyingButton",
+      "category": "Micro",
+      "description": "Button that fires its thrusters on hover, lifts off on a WebGL smoke plume and lands back in its own cloud.",
+      "docsUrl": "https://reactbits.dev/micro/flying-button",
+      "tags": [
+        "button",
+        "hover",
+        "webgl",
+        "smoke",
+        "fluid",
+        "physics",
+        "cursor",
+        "flight"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Micro/FolderFloat",
+      "name": "FolderFloat",
+      "category": "Micro",
+      "description": "Folder whose notes spring out into a floating cloud when it opens on hover or press.",
+      "docsUrl": "https://reactbits.dev/micro/folder-float",
+      "tags": [
+        "folder",
+        "menu",
+        "hover",
+        "select",
+        "float",
+        "spring",
+        "files"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "matter-js@^0.20.0"
+      ]
+    },
+    {
+      "id": "Micro/FuseButton",
+      "name": "FuseButton",
+      "category": "Micro",
+      "description": "Action button whose done state carries an undo on a burning fuse.",
+      "docsUrl": "https://reactbits.dev/micro/fuse-button",
+      "tags": [
+        "button",
+        "undo",
+        "confirm",
+        "timer",
+        "press",
+        "fuse"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.3.3",
+        "@hugeicons/react@^1.1.10"
+      ]
+    },
+    {
+      "id": "Micro/GlideSelect",
+      "name": "GlideSelect",
+      "category": "Micro",
+      "description": "Select chip whose menu pops from its corner and whose highlight glides between rows.",
+      "docsUrl": "https://reactbits.dev/micro/glide-select",
+      "tags": [
+        "select",
+        "dropdown",
+        "menu",
+        "popover",
+        "hover",
+        "form",
+        "keyboard"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.3.3",
+        "@hugeicons/react@^1.1.10"
+      ]
+    },
+    {
+      "id": "Micro/HoldButton",
+      "name": "HoldButton",
+      "category": "Micro",
+      "description": "Hold-to-confirm button whose liquid fill rises while pressed and snaps back if you let go.",
+      "docsUrl": "https://reactbits.dev/micro/hold-button",
+      "tags": [
+        "button",
+        "confirm",
+        "hold",
+        "press",
+        "destructive"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Micro/JellyRadio",
+      "name": "JellyRadio",
+      "category": "Micro",
+      "description": "Radio group of chips where the chosen one swells and barges its neighbours outward.",
+      "docsUrl": "https://reactbits.dev/micro/jelly-radio",
+      "tags": [
+        "radio",
+        "select",
+        "chips",
+        "spring",
+        "form",
+        "segmented"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "motion@^12.23.12"
+      ]
+    },
+    {
+      "id": "Micro/LatticeLoader",
+      "name": "LatticeLoader",
+      "category": "Micro",
+      "description": "Agent status row with a lattice of cells that brighten in a wave beside a live stopwatch.",
+      "docsUrl": "https://reactbits.dev/micro/lattice-loader",
+      "tags": [
+        "loader",
+        "status",
+        "ai",
+        "agent",
+        "timer",
+        "grid"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Micro/PaperCrumple",
+      "name": "PaperCrumple",
+      "category": "Micro",
+      "description": "An image that crumples into a textured 3D sheet while you hold and drag it.",
+      "docsUrl": "https://reactbits.dev/micro/paper-crumple",
+      "tags": [
+        "paper",
+        "crumple",
+        "3d",
+        "three",
+        "image",
+        "drag",
+        "hold",
+        "fold",
+        "crease"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "three@^0.180.0"
+      ]
+    },
+    {
+      "id": "Micro/PeekRating",
+      "name": "PeekRating",
+      "category": "Micro",
+      "description": "Star rating that lifts a wave of stars up to the pointer, then commits with a pop on click.",
+      "docsUrl": "https://reactbits.dev/micro/peek-rating",
+      "tags": [
+        "rating",
+        "stars",
+        "hover",
+        "preview",
+        "feedback",
+        "form"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.3.3",
+        "@hugeicons/react@^1.1.10"
+      ]
+    },
+    {
+      "id": "Micro/PromptBar",
+      "name": "PromptBar",
+      "category": "Micro",
+      "description": "Chat composer with @ sources, / commands, a model picker, dictation and attachments.",
+      "docsUrl": "https://reactbits.dev/micro/prompt-bar",
+      "tags": [
+        "composer",
+        "prompt",
+        "chat",
+        "ai",
+        "input",
+        "send",
+        "stop",
+        "menu",
+        "mention",
+        "command"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.3.3",
+        "@hugeicons/react@^1.1.10",
+        "motion@^12.23.12"
+      ]
+    },
+    {
+      "id": "Micro/PulseHeart",
+      "name": "PulseHeart",
+      "category": "Micro",
+      "description": "Like button that contracts to a dot, flips colour and pulses back as the count ticks over.",
+      "docsUrl": "https://reactbits.dev/micro/pulse-heart",
+      "tags": [
+        "like",
+        "heart",
+        "button",
+        "reaction",
+        "counter",
+        "press"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.3.3"
+      ]
+    },
+    {
+      "id": "Micro/RefineFrame",
+      "name": "RefineFrame",
+      "category": "Micro",
+      "description": "Media frame that steps an image through generation stages without any layout shift.",
+      "docsUrl": "https://reactbits.dev/micro/refine-frame",
+      "tags": [
+        "ai",
+        "image",
+        "generation",
+        "loading",
+        "progressive",
+        "media",
+        "status"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.3.3",
+        "@hugeicons/react@^1.1.10"
+      ]
+    },
+    {
+      "id": "Micro/RubberSegment",
+      "name": "RubberSegment",
+      "category": "Micro",
+      "description": "Segmented control whose rubber thumb stretches across the gap and squashes into place.",
+      "docsUrl": "https://reactbits.dev/micro/rubber-segment",
+      "tags": [
+        "segmented",
+        "tabs",
+        "drag",
+        "spring",
+        "clip-path",
+        "radio"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "motion@^12.23.12"
+      ]
+    },
+    {
+      "id": "Micro/ScrubField",
+      "name": "ScrubField",
+      "category": "Micro",
+      "description": "Number chip you drag to scrub, with rubber-band limits and click to type.",
+      "docsUrl": "https://reactbits.dev/micro/scrub-field",
+      "tags": [
+        "input",
+        "number",
+        "drag",
+        "scrub",
+        "form",
+        "inspector"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "motion@^12.23.12"
+      ]
+    },
+    {
+      "id": "Micro/Shredder",
+      "name": "Shredder",
+      "category": "Micro",
+      "description": "A list with a paper shredder at the bottom that cuts dragged rows into curling strips.",
+      "docsUrl": "https://reactbits.dev/micro/shredder",
+      "tags": [
+        "shredder",
+        "delete",
+        "drag",
+        "list",
+        "strips",
+        "paper",
+        "physics",
+        "remove"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "react-dom@^19.0.0"
+      ]
+    },
+    {
+      "id": "Micro/SlideCommit",
+      "name": "SlideCommit",
+      "category": "Micro",
+      "description": "Slide-to-confirm handle that spins while your action runs and unfurls into a done pill.",
+      "docsUrl": "https://reactbits.dev/micro/slide-commit",
+      "tags": [
+        "slide",
+        "confirm",
+        "async",
+        "gesture",
+        "drag",
+        "button"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.3.3",
+        "@hugeicons/react@^1.1.10",
+        "motion@^12.23.12"
+      ]
+    },
+    {
+      "id": "Micro/SlingButton",
+      "name": "SlingButton",
+      "category": "Micro",
+      "description": "Send button you pull back like a slingshot and release to fire.",
+      "docsUrl": "https://reactbits.dev/micro/sling-button",
+      "tags": [
+        "button",
+        "send",
+        "slingshot",
+        "drag",
+        "gesture",
+        "spring"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.3.3",
+        "@hugeicons/react@^1.1.10",
+        "motion@^12.23.12"
+      ]
+    },
+    {
+      "id": "Micro/SloshGauge",
+      "name": "SloshGauge",
+      "category": "Micro",
+      "description": "Tank gauge whose liquid chases the value, tilts as it moves and splashes when it fills.",
+      "docsUrl": "https://reactbits.dev/micro/slosh-gauge",
+      "tags": [
+        "gauge",
+        "meter",
+        "progress",
+        "liquid",
+        "spring",
+        "physics",
+        "slider"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Micro/SpringCheck",
+      "name": "SpringCheck",
+      "category": "Micro",
+      "description": "Checkbox row where one spring fills the box, draws the tick and strikes through the label.",
+      "docsUrl": "https://reactbits.dev/micro/spring-check",
+      "tags": [
+        "checkbox",
+        "toggle",
+        "form",
+        "spring",
+        "press",
+        "strikethrough"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.3.3",
+        "motion@^12.23.12"
+      ]
+    },
+    {
+      "id": "Micro/SquishSwitch",
+      "name": "SquishSwitch",
+      "category": "Micro",
+      "description": "Switch whose thumb stretches with speed and squashes against the end when you flick it.",
+      "docsUrl": "https://reactbits.dev/micro/squish-switch",
+      "tags": [
+        "switch",
+        "toggle",
+        "spring",
+        "drag",
+        "gesture",
+        "form"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "motion@^12.23.12"
+      ]
+    },
+    {
+      "id": "Micro/StatusMark",
+      "name": "StatusMark",
+      "category": "Micro",
+      "description": "Agent task status glyph that morphs from an idle ring to a progress arc, then a check.",
+      "docsUrl": "https://reactbits.dev/micro/status-mark",
+      "tags": [
+        "status",
+        "progress",
+        "spinner",
+        "check",
+        "ai",
+        "agent",
+        "task",
+        "svg"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "motion@^12.23.12"
+      ]
+    },
+    {
+      "id": "Micro/SwipeRow",
+      "name": "SwipeRow",
+      "category": "Micro",
+      "description": "List row that swipes open to reveal actions and deletes on a full swipe.",
+      "docsUrl": "https://reactbits.dev/micro/swipe-row",
+      "tags": [
+        "swipe",
+        "list",
+        "gesture",
+        "delete",
+        "drag"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.3.3",
+        "@hugeicons/react@^1.1.10",
+        "motion@^12.23.12"
+      ]
+    },
+    {
+      "id": "Micro/SwipeToast",
+      "name": "SwipeToast",
+      "category": "Micro",
+      "description": "Toast that swipes down to dismiss and burns a thin fuse for its remaining time.",
+      "docsUrl": "https://reactbits.dev/micro/swipe-toast",
+      "tags": [
+        "toast",
+        "notification",
+        "swipe",
+        "drag",
+        "timer",
+        "undo"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.3.3",
+        "@hugeicons/react@^1.1.10",
+        "motion@^12.23.12"
+      ]
+    },
+    {
+      "id": "Micro/TearTicket",
+      "name": "TearTicket",
+      "category": "Micro",
+      "description": "Ticket whose perforated stub tears off by hand, fibre by fibre, and drops away.",
+      "docsUrl": "https://reactbits.dev/micro/tear-ticket",
+      "tags": [
+        "ticket",
+        "tear",
+        "perforation",
+        "stub",
+        "coupon",
+        "pass",
+        "drag",
+        "parallax",
+        "tilt"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "motion@^12.23.12"
+      ]
+    },
+    {
+      "id": "Micro/ThoughtLine",
+      "name": "ThoughtLine",
+      "category": "Micro",
+      "description": "Reasoning trace header with a live clock that folds its steps into one line when done.",
+      "docsUrl": "https://reactbits.dev/micro/thought-line",
+      "tags": [
+        "ai",
+        "agent",
+        "status",
+        "reasoning",
+        "timer",
+        "text",
+        "trace"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.3.3",
+        "@hugeicons/react@^1.1.10",
+        "motion@^12.23.12"
+      ]
+    },
+    {
+      "id": "Micro/VoicePill",
+      "name": "VoicePill",
+      "category": "Micro",
+      "description": "Mic button that swells into a capsule of live equalizer bars and a timer while recording.",
+      "docsUrl": "https://reactbits.dev/micro/voice-pill",
+      "tags": [
+        "mic",
+        "voice",
+        "dictation",
+        "equalizer",
+        "press",
+        "ai"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.3.3",
+        "@hugeicons/react@^1.1.10"
+      ]
+    },
+    {
+      "id": "Micro/WakeSlider",
+      "name": "WakeSlider",
+      "category": "Micro",
+      "description": "Thumbless range slider of thin bars where drag speed raises a wake behind the handle.",
+      "docsUrl": "https://reactbits.dev/micro/wake-slider",
+      "tags": [
+        "slider",
+        "range",
+        "input",
+        "drag",
+        "bars",
+        "velocity"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "motion@^12.23.12"
+      ]
+    },
+    {
+      "id": "Micro/WarmTooltip",
+      "name": "WarmTooltip",
+      "category": "Micro",
+      "description": "Tooltip group where the first label waits, then its siblings open instantly while warm.",
+      "docsUrl": "https://reactbits.dev/micro/warm-tooltip",
+      "tags": [
+        "tooltip",
+        "hover",
+        "toolbar",
+        "delay",
+        "group",
+        "label"
+      ],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "motion@^12.23.12",
+        "react-dom@^19.0.0"
+      ]
+    },
+    {
+      "id": "TextAnimations/AsciiText",
+      "name": "ASCIIText",
+      "category": "TextAnimations",
+      "description": "Waving ASCII text that tilts toward the pointer, scrambles on hover and ripples on click.",
+      "docsUrl": "https://reactbits.dev/text-animations/ascii-text",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "TextAnimations/BlurText",
+      "name": "BlurText",
+      "category": "TextAnimations",
+      "description": "Text starts blurred then crisply resolves for a soft-focus reveal effect.",
+      "docsUrl": "https://reactbits.dev/text-animations/blur-text",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "motion@^12.23.12"
+      ]
+    },
+    {
+      "id": "TextAnimations/CircularText",
+      "name": "CircularText",
+      "category": "TextAnimations",
+      "description": "Layouts characters around a circle with optional rotation animation.",
+      "docsUrl": "https://reactbits.dev/text-animations/circular-text",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "motion@^12.23.12"
+      ]
+    },
+    {
+      "id": "TextAnimations/CountUp",
+      "name": "CountUp",
+      "category": "TextAnimations",
+      "description": "Animated number counter supporting formatting and decimals.",
+      "docsUrl": "https://reactbits.dev/text-animations/count-up",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "motion@^12.23.12"
+      ]
+    },
+    {
+      "id": "TextAnimations/CurvedLoop",
+      "name": "CurvedLoop",
+      "category": "TextAnimations",
+      "description": "Flowing looping text path along a customizable curve with drag interaction.",
+      "docsUrl": "https://reactbits.dev/text-animations/curved-loop",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "TextAnimations/DecryptedText",
+      "name": "DecryptedText",
+      "category": "TextAnimations",
+      "description": "Hacker-style decryption cycling random glyphs until resolving to real text.",
+      "docsUrl": "https://reactbits.dev/text-animations/decrypted-text",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "motion@^12.23.12"
+      ]
+    },
+    {
+      "id": "TextAnimations/DepthText",
+      "name": "DepthText",
+      "category": "TextAnimations",
+      "description": "Layered extruded type with parallax that shifts against the pointer.",
+      "docsUrl": "https://reactbits.dev/text-animations/depth-text",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "TextAnimations/EchoText",
+      "name": "EchoText",
+      "category": "TextAnimations",
+      "description": "Ghosted copies trail behind the text and settle into a single word.",
+      "docsUrl": "https://reactbits.dev/text-animations/echo-text",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "TextAnimations/FallingText",
+      "name": "FallingText",
+      "category": "TextAnimations",
+      "description": "Text that breaks apart and tumbles into a pile you can drag, throw and swipe, then flies back into place.",
+      "docsUrl": "https://reactbits.dev/text-animations/falling-text",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "matter-js@^0.20.0"
+      ]
+    },
+    {
+      "id": "TextAnimations/FoldText",
+      "name": "FoldText",
+      "category": "TextAnimations",
+      "description": "Lines unfold into place like creased paper opening flat.",
+      "docsUrl": "https://reactbits.dev/text-animations/fold-text",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "gsap@^3.13.0"
+      ]
+    },
+    {
+      "id": "TextAnimations/FuzzyText",
+      "name": "FuzzyText",
+      "category": "TextAnimations",
+      "description": "Vibrating fuzzy text with controllable hover intensity.",
+      "docsUrl": "https://reactbits.dev/text-animations/fuzzy-text",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "TextAnimations/GlitchText",
+      "name": "GlitchText",
+      "category": "TextAnimations",
+      "description": "RGB split and distortion glitch effect with jitter effects.",
+      "docsUrl": "https://reactbits.dev/text-animations/glitch-text",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "TextAnimations/GradientText",
+      "name": "GradientText",
+      "category": "TextAnimations",
+      "description": "Living gradients inside your text: a sliding sweep, a drifting mesh or a swinging conic fan.",
+      "docsUrl": "https://reactbits.dev/text-animations/gradient-text",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "TextAnimations/MaskedHeading",
+      "name": "MaskedHeading",
+      "category": "TextAnimations",
+      "description": "A headline with a drifting colour mesh or image showing through, revealed word by word.",
+      "docsUrl": "https://reactbits.dev/text-animations/masked-heading",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "gsap@^3.13.0"
+      ]
+    },
+    {
+      "id": "TextAnimations/ParticleText",
+      "name": "ParticleText",
+      "category": "TextAnimations",
+      "description": "Text assembles from drifting particles that scatter and reform on demand.",
+      "docsUrl": "https://reactbits.dev/text-animations/particle-text",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "TextAnimations/RotatingText",
+      "name": "RotatingText",
+      "category": "TextAnimations",
+      "description": "Cycles through multiple phrases with 3D rotate / flip transitions.",
+      "docsUrl": "https://reactbits.dev/text-animations/rotating-text",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "motion@^12.23.12"
+      ]
+    },
+    {
+      "id": "TextAnimations/ScrambledText",
+      "name": "ScrambledText",
+      "category": "TextAnimations",
+      "description": "Detects cursor position and applies a distortion effect to text.",
+      "docsUrl": "https://reactbits.dev/text-animations/scrambled-text",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "gsap@^3.13.0"
+      ]
+    },
+    {
+      "id": "TextAnimations/ScrollFloat",
+      "name": "ScrollFloat",
+      "category": "TextAnimations",
+      "description": "Text gently floats / parallax shifts on scroll.",
+      "docsUrl": "https://reactbits.dev/text-animations/scroll-float",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "gsap@^3.13.0"
+      ]
+    },
+    {
+      "id": "TextAnimations/ScrollReveal",
+      "name": "ScrollReveal",
+      "category": "TextAnimations",
+      "description": "Text gently unblurs and reveals on scroll.",
+      "docsUrl": "https://reactbits.dev/text-animations/scroll-reveal",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "gsap@^3.13.0"
+      ]
+    },
+    {
+      "id": "TextAnimations/ScrollVelocity",
+      "name": "ScrollVelocity",
+      "category": "TextAnimations",
+      "description": "Text marquee animatio - speed and distortion scale with user's scroll velocity.",
+      "docsUrl": "https://reactbits.dev/text-animations/scroll-velocity",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "motion@^12.23.12"
+      ]
+    },
+    {
+      "id": "TextAnimations/ShinyText",
+      "name": "ShinyText",
+      "category": "TextAnimations",
+      "description": "A sheen of light that sweeps across text, from soft bands to chrome-like reflections.",
+      "docsUrl": "https://reactbits.dev/text-animations/shiny-text",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "TextAnimations/Shuffle",
+      "name": "Shuffle",
+      "category": "TextAnimations",
+      "description": "Animated text reveal where characters shuffle before settling.",
+      "docsUrl": "https://reactbits.dev/text-animations/shuffle",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "@gsap/react@^2.1.2",
+        "gsap@^3.13.0"
+      ]
+    },
+    {
+      "id": "TextAnimations/SplitFlapText",
+      "name": "SplitFlapText",
+      "category": "TextAnimations",
+      "description": "Mechanical split-flap departure board that clacks through to each new phrase.",
+      "docsUrl": "https://reactbits.dev/text-animations/split-flap-text",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "TextAnimations/SplitText",
+      "name": "SplitText",
+      "category": "TextAnimations",
+      "description": "Splits text into characters / words for staggered entrance animation.",
+      "docsUrl": "https://reactbits.dev/text-animations/split-text",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "@gsap/react@^2.1.2",
+        "gsap@^3.13.0"
+      ]
+    },
+    {
+      "id": "TextAnimations/StrokeText",
+      "name": "StrokeText",
+      "category": "TextAnimations",
+      "description": "Outlined letterforms draw themselves on, then flood with fill.",
+      "docsUrl": "https://reactbits.dev/text-animations/stroke-text",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "gsap@^3.13.0"
+      ]
+    },
+    {
+      "id": "TextAnimations/TechText",
+      "name": "TechText",
+      "category": "TextAnimations",
+      "description": "A wordmark whose letters turn into dashed vector paths under the cursor.",
+      "docsUrl": "https://reactbits.dev/text-animations/tech-text",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "TextAnimations/TextCursor",
+      "name": "TextCursor",
+      "category": "TextAnimations",
+      "description": "Text or emoji that trails your cursor as stamped copies, a following chain or a ribbon of letters.",
+      "docsUrl": "https://reactbits.dev/text-animations/text-cursor",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "TextAnimations/TextLoop",
+      "name": "TextLoop",
+      "category": "TextAnimations",
+      "description": "A seamless text marquee that flows along curved SVG paths.",
+      "docsUrl": "https://reactbits.dev/text-animations/text-loop",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "gsap@^3.13.0"
+      ]
+    },
+    {
+      "id": "TextAnimations/TextPressure",
+      "name": "TextPressure",
+      "category": "TextAnimations",
+      "description": "Characters scale / warp interactively based on pointer pressure zone.",
+      "docsUrl": "https://reactbits.dev/text-animations/text-pressure",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "TextAnimations/TextType",
+      "name": "TextType",
+      "category": "TextAnimations",
+      "description": "Typewriter effect with blinking cursor and adjustable typing cadence.",
+      "docsUrl": "https://reactbits.dev/text-animations/text-type",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "gsap@^3.13.0"
+      ]
+    },
+    {
+      "id": "TextAnimations/TrueFocus",
+      "name": "TrueFocus",
+      "category": "TextAnimations",
+      "description": "Applies dynamic blur / clarity based over a series of words in order.",
+      "docsUrl": "https://reactbits.dev/text-animations/true-focus",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "motion@^12.23.12"
+      ]
+    },
+    {
+      "id": "TextAnimations/VariableProximity",
+      "name": "VariableProximity",
+      "category": "TextAnimations",
+      "description": "Letter styling changes continuously with pointer distance mapping.",
+      "docsUrl": "https://reactbits.dev/text-animations/variable-proximity",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "TextAnimations/WarpText",
+      "name": "WarpText",
+      "category": "TextAnimations",
+      "description": "WebGL warp that bends and refracts the text around the pointer.",
+      "docsUrl": "https://reactbits.dev/text-animations/warp-text",
+      "tags": [],
+      "variants": [
+        "JS-CSS",
+        "JS-TW",
+        "TS-CSS",
+        "TS-TW"
+      ],
+      "dependencies": [
+        "ogl@^1.0.11"
+      ]
+    }
+  ],
+  "sounds": [
+    {
+      "name": "SoundAdvance",
+      "title": "SoundAdvance",
+      "description": "A light step up for next and forward.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundAnvil",
+      "title": "SoundAnvil",
+      "description": "A resonant metallic hit with a ringing tail.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundAppear",
+      "title": "SoundAppear",
+      "description": "A soft pop for text popping in.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundArrive",
+      "title": "SoundArrive",
+      "description": "A soft vibraphone two-tone for someone joining.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundAscent",
+      "title": "SoundAscent",
+      "description": "A soft four second rise of air and warm tone.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundAurora",
+      "title": "SoundAurora",
+      "description": "A bright, glittering rise of high tones.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundBackdraft",
+      "title": "SoundBackdraft",
+      "description": "A reversed whoosh that sucks into the cut.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundBalloon",
+      "title": "SoundBalloon",
+      "description": "A soft balloon pop without the harshness.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundBanner",
+      "title": "SoundBanner",
+      "description": "A clean sweep and click for lower thirds.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundBead",
+      "title": "SoundBead",
+      "description": "A small, glassy ping for picking an item.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundBitflip",
+      "title": "SoundBitflip",
+      "description": "A short digital stutter.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundBloom",
+      "title": "SoundBloom",
+      "description": "Two warm notes that rise into a success.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundBlop",
+      "title": "SoundBlop",
+      "description": "A round mouth pop for playful motion graphics.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundBoop",
+      "title": "SoundBoop",
+      "description": "A playful, rubbery pop for friendly buttons.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundBraam",
+      "title": "SoundBraam",
+      "description": "A huge low brass-like blast for trailers.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundBreeze",
+      "title": "SoundBreeze",
+      "description": "A soft rise for opening a sheet or modal.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundBubble",
+      "title": "SoundBubble",
+      "description": "Two round notes for a message in an open chat.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundBurble",
+      "title": "SoundBurble",
+      "description": "A string of bubbles rising.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundCallout",
+      "title": "SoundCallout",
+      "description": "A clear rising pair when you are mentioned.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundCalm",
+      "title": "SoundCalm",
+      "description": "A warm, quiet pad for calm scenes.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundCaption",
+      "title": "SoundCaption",
+      "description": "Real key clicks for type-on titles.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundCheck",
+      "title": "SoundCheck",
+      "description": "A light wooden tock for checkboxes.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundChiclet",
+      "title": "SoundChiclet",
+      "description": "Light, low-profile key taps like a modern laptop.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundChime",
+      "title": "SoundChime",
+      "description": "Three soft bells for a new notification.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundCircuit",
+      "title": "SoundCircuit",
+      "description": "A clean electronic logo sting.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundClasp",
+      "title": "SoundClasp",
+      "description": "A soft two step click that turns a switch on.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundClockwork",
+      "title": "SoundClockwork",
+      "description": "A steady clock tick that builds unease.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundCoin",
+      "title": "SoundCoin",
+      "description": "A bright two-note coin for rewards.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundConfetti",
+      "title": "SoundConfetti",
+      "description": "A soft pop and a shower of sparkles for celebrations.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundCork",
+      "title": "SoundCork",
+      "description": "A round cork pop with a little fizz.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundCorrupt",
+      "title": "SoundCorrupt",
+      "description": "A crunchy digital error hit.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundCountdown",
+      "title": "SoundCountdown",
+      "description": "Three beeps and a go.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundCounter",
+      "title": "SoundCounter",
+      "description": "Fast rising ticks for counting numbers.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundCrest",
+      "title": "SoundCrest",
+      "description": "A brighter four note lift for bigger wins.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundCrystal",
+      "title": "SoundCrystal",
+      "description": "A clear glassy impact with a shimmering tail.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundCue",
+      "title": "SoundCue",
+      "description": "A gentle three-note rise for upcoming events.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundCushion",
+      "title": "SoundCushion",
+      "description": "A muffled, padded thump for gentle cuts.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundData",
+      "title": "SoundData",
+      "description": "A quick chirp of digital data.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundDawn",
+      "title": "SoundDawn",
+      "description": "A rising glow for power on and connect.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundDaylight",
+      "title": "SoundDaylight",
+      "description": "A bright little rise for switching to light mode.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundDeep",
+      "title": "SoundDeep",
+      "description": "A muffled underwater drone with a few bubbles.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundDescent",
+      "title": "SoundDescent",
+      "description": "A falling noise sweep that settles the energy.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundDew",
+      "title": "SoundDew",
+      "description": "A round, liquid pop that lifts as it lands.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundDing",
+      "title": "SoundDing",
+      "description": "A clean bell ding for highlights.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundDip",
+      "title": "SoundDip",
+      "description": "A quick half second drop for beat cuts.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundDispatch",
+      "title": "SoundDispatch",
+      "description": "A quick airy lift for sending a message.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundDissolve",
+      "title": "SoundDissolve",
+      "description": "A soft granular shimmer for fading between scenes.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundDistant",
+      "title": "SoundDistant",
+      "description": "A far-off boom with a long echo.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundDive",
+      "title": "SoundDive",
+      "description": "A quick dip for drilling into a folder.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundDot",
+      "title": "SoundDot",
+      "description": "A pure, minimal tone for radio buttons.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundDownlink",
+      "title": "SoundDownlink",
+      "description": "A falling breath that lands softly when a download finishes.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundDrawer",
+      "title": "SoundDrawer",
+      "description": "A sliding glide that lands with a soft stop.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundDread",
+      "title": "SoundDread",
+      "description": "A slow, swelling dark breath.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundDrift",
+      "title": "SoundDrift",
+      "description": "A slow, airy pass with a gentle tail.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundDrizzle",
+      "title": "SoundDrizzle",
+      "description": "Soft rain on glass.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundDusk",
+      "title": "SoundDusk",
+      "description": "A falling fade for power off and disconnect.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundEllipsis",
+      "title": "SoundEllipsis",
+      "description": "Three faint dots for someone typing.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundEmber",
+      "title": "SoundEmber",
+      "description": "A dim, flickering tone for low battery.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundEmblem",
+      "title": "SoundEmblem",
+      "description": "A minimal piano-like sting for logos.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundEngine",
+      "title": "SoundEngine",
+      "description": "The tiny Web Audio engine that renders and plays React Bits sounds, with a useSound hook.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundEnigma",
+      "title": "SoundEnigma",
+      "description": "A curious, unresolved sting.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundEnter",
+      "title": "SoundEnter",
+      "description": "A real key press that lands with a soft confirm.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundErase",
+      "title": "SoundErase",
+      "description": "A softer key with a little sweep, for delete and backspace.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundExhale",
+      "title": "SoundExhale",
+      "description": "A gentle breath out after the cut.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundFall",
+      "title": "SoundFall",
+      "description": "A falling tone and air for exits.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundFelt",
+      "title": "SoundFelt",
+      "description": "A muted, padded press for quiet buttons.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundFill",
+      "title": "SoundFill",
+      "description": "A smooth rising tick for accepting a suggestion.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundFinale",
+      "title": "SoundFinale",
+      "description": "A warm, resolving chord to end a video.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundFizz",
+      "title": "SoundFizz",
+      "description": "A cluster of tiny bubbles.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundFlick",
+      "title": "SoundFlick",
+      "description": "A very short flick for swipe to dismiss.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundFocus",
+      "title": "SoundFocus",
+      "description": "A camera focus whir and confirm beeps for emphasis.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundFold",
+      "title": "SoundFold",
+      "description": "The matching flutter that tucks away, for collapsing.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundGale",
+      "title": "SoundGale",
+      "description": "A heavy, wide whoosh with low weight.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundGlide",
+      "title": "SoundGlide",
+      "description": "A smooth, rounded slide for tab changes.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundGlimmer",
+      "title": "SoundGlimmer",
+      "description": "A quick sparkle for small wins.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundGlint",
+      "title": "SoundGlint",
+      "description": "A bright glint for shiny highlights.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundGlow",
+      "title": "SoundGlow",
+      "description": "A warm chord that blooms upward into the cut.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundGravity",
+      "title": "SoundGravity",
+      "description": "A heavy pitch dive with a deep landing.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundGust",
+      "title": "SoundGust",
+      "description": "A full, soft whoosh that passes left to right.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundHalo",
+      "title": "SoundHalo",
+      "description": "A warm confirm for choosing a card.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundHaze",
+      "title": "SoundHaze",
+      "description": "A soft low boom that fades into air.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundHeart",
+      "title": "SoundHeart",
+      "description": "A warm double pulse for likes and favorites.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundHeartbeat",
+      "title": "SoundHeartbeat",
+      "description": "A slow, deep heartbeat for suspense.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundHerald",
+      "title": "SoundHerald",
+      "description": "A short, bright brass-like fanfare.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundHighland",
+      "title": "SoundHighland",
+      "description": "A soft wind with gentle gusts.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundHint",
+      "title": "SoundHint",
+      "description": "A neutral, airy tone for tips and info.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundHold",
+      "title": "SoundHold",
+      "description": "A soft spin down for pausing playback.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundHover",
+      "title": "SoundHover",
+      "description": "A faint glow when a drop target is ready.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundHuddle",
+      "title": "SoundHuddle",
+      "description": "A warm rising chord for joining a call.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundInhale",
+      "title": "SoundInhale",
+      "description": "A soft reversed swell that pulls into the cut.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundKeycap",
+      "title": "SoundKeycap",
+      "description": "Real laptop key presses, a different take on every keystroke.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundLantern",
+      "title": "SoundLantern",
+      "description": "A mellow wooden pair for calm reminders.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundLeaf",
+      "title": "SoundLeaf",
+      "description": "A soft paper turn for pages and steps.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundLevel",
+      "title": "SoundLevel",
+      "description": "A tiny tuned detent for volume and value steps.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundLift",
+      "title": "SoundLift",
+      "description": "A quick, airy swell for fast cuts.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundMarble",
+      "title": "SoundMarble",
+      "description": "A smooth glassy click for carousels and pickers.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundMark",
+      "title": "SoundMark",
+      "description": "A soft plucked tick for each completed step.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundNebula",
+      "title": "SoundNebula",
+      "description": "A soft, airy space pad.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundNib",
+      "title": "SoundNib",
+      "description": "A tiny, gentle tick for small controls.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundNightfall",
+      "title": "SoundNightfall",
+      "description": "A soft settle for switching to dark mode.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundNocturne",
+      "title": "SoundNocturne",
+      "description": "A dark, slow drone with faint night insects.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundNotch",
+      "title": "SoundNotch",
+      "description": "A soft detent for steppers, sliders and tabs.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundNudge",
+      "title": "SoundNudge",
+      "description": "A soft double tap that asks for attention.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundOrbit",
+      "title": "SoundOrbit",
+      "description": "A circling shimmer for syncing.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundPass",
+      "title": "SoundPass",
+      "description": "A light, quick fly by.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundPebble",
+      "title": "SoundPebble",
+      "description": "A soft, rounded tap for primary buttons.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundPetal",
+      "title": "SoundPetal",
+      "description": "Two light notes for picking a swatch or card.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundPickup",
+      "title": "SoundPickup",
+      "description": "A soft lift as an item is picked up.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundPing",
+      "title": "SoundPing",
+      "description": "One clear bell with a quiet tail.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundPixel",
+      "title": "SoundPixel",
+      "description": "Tiny 8-bit blips for pixel graphics.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundPlace",
+      "title": "SoundPlace",
+      "description": "A gentle landing as an item is placed.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundPluck",
+      "title": "SoundPluck",
+      "description": "A soft string pluck for picking from a list.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundPlug",
+      "title": "SoundPlug",
+      "description": "A rounded click and rise for connecting a device.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundPlunge",
+      "title": "SoundPlunge",
+      "description": "A deep sub drop that lands heavy.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundPlush",
+      "title": "SoundPlush",
+      "description": "A cushioned press that springs back, for cards and large buttons.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundPopover",
+      "title": "SoundPopover",
+      "description": "A tiny lift for opening menus and popovers.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundPortal",
+      "title": "SoundPortal",
+      "description": "A swirling warp for magical transitions.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundPuff",
+      "title": "SoundPuff",
+      "description": "A breathy, toneless tap for minimal interfaces.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundPulse",
+      "title": "SoundPulse",
+      "description": "A calm, breathing pulse while something loads.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundPunchline",
+      "title": "SoundPunchline",
+      "description": "A playful drum sting for comedic beats.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundQuake",
+      "title": "SoundQuake",
+      "description": "A low rumble that drops out from under you.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundRebound",
+      "title": "SoundRebound",
+      "description": "A springy return when a drag is cancelled.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundReceipt",
+      "title": "SoundReceipt",
+      "description": "Two tiny ticks for delivered and read.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundRelease",
+      "title": "SoundRelease",
+      "description": "A soft click that opens into air, for unlock.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundRetreat",
+      "title": "SoundRetreat",
+      "description": "A light step down for back and previous.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundReveal",
+      "title": "SoundReveal",
+      "description": "A soft swell into a warm chord for logo reveals.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundRewind",
+      "title": "SoundRewind",
+      "description": "A quick tape rewind for flashbacks.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundRipple",
+      "title": "SoundRipple",
+      "description": "Two round blips for an incoming message.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundRocker",
+      "title": "SoundRocker",
+      "description": "A sturdy two-part click for big switches.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundRoll",
+      "title": "SoundRoll",
+      "description": "A quick spin up for starting playback.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundScramble",
+      "title": "SoundScramble",
+      "description": "A fast scramble of tones for tech reveals.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundSeal",
+      "title": "SoundSeal",
+      "description": "A soft, settled click for save and lock.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundSecond",
+      "title": "SoundSecond",
+      "description": "A dry clock tick for countdowns and timers.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundSettle",
+      "title": "SoundSettle",
+      "description": "A single warm note that quietly says done.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundShake",
+      "title": "SoundShake",
+      "description": "A quick muted shake for invalid input.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundShimmer",
+      "title": "SoundShimmer",
+      "description": "A quiet glassy sweep between scenes.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundShrug",
+      "title": "SoundShrug",
+      "description": "A gentle falling pair that says not quite.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundShuffle",
+      "title": "SoundShuffle",
+      "description": "A light double slide for reordering items.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundShutter",
+      "title": "SoundShutter",
+      "description": "A soft mechanical shutter for photos and screenshots.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundSignal",
+      "title": "SoundSignal",
+      "description": "A clear repeating pulse for time-sensitive alerts.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundSilk",
+      "title": "SoundSilk",
+      "description": "A smooth, silky swish like fabric.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundSink",
+      "title": "SoundSink",
+      "description": "A smooth bass slide down into silence.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundSiren",
+      "title": "SoundSiren",
+      "description": "A distant, soft siren swell.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundSkip",
+      "title": "SoundSkip",
+      "description": "A quick double flick for skipping tracks.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundSlam",
+      "title": "SoundSlam",
+      "description": "A tight, punchy hit for hard cuts.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundSlide",
+      "title": "SoundSlide",
+      "description": "A short tonal slide that lands, for titles moving in.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundSlowdown",
+      "title": "SoundSlowdown",
+      "description": "A tape stop that winds the scene down.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundSnap",
+      "title": "SoundSnap",
+      "description": "A quick pull and crisp snap onto a grid or slot.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundSnow",
+      "title": "SoundSnow",
+      "description": "A brief burst of soft static.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundSpark",
+      "title": "SoundSpark",
+      "description": "A tiny electric spark for callouts.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundSpin",
+      "title": "SoundSpin",
+      "description": "A whirling whoosh that circles around.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundSpiral",
+      "title": "SoundSpiral",
+      "description": "An endless-feeling rise that keeps climbing.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundSpring",
+      "title": "SoundSpring",
+      "description": "A playful springy wobble for fun toggles.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundSprout",
+      "title": "SoundSprout",
+      "description": "A springy little pop for elements appearing.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundSqueak",
+      "title": "SoundSqueak",
+      "description": "A soft rubber squeak for cute moments.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundStack",
+      "title": "SoundStack",
+      "description": "A soft cascade as items stack together.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundStalk",
+      "title": "SoundStalk",
+      "description": "A pulsing low bass for suspense.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundStamp",
+      "title": "SoundStamp",
+      "description": "A firm stamp for bold kinetic text.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundStardust",
+      "title": "SoundStardust",
+      "description": "A few soft twinkles that settle.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundStrain",
+      "title": "SoundStrain",
+      "description": "A tense, rising string-like swell.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundStreak",
+      "title": "SoundStreak",
+      "description": "A quick wooden run for keeping a streak.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundStroke",
+      "title": "SoundStroke",
+      "description": "A quick marker stroke for underlines and circles.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundStudio",
+      "title": "SoundStudio",
+      "description": "A quiet room tone to fill silence.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundSummit",
+      "title": "SoundSummit",
+      "description": "A quick climbing run that blooms when everything is complete.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundSuspense",
+      "title": "SoundSuspense",
+      "description": "High, trembling tones that hang in the air.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundSweep",
+      "title": "SoundSweep",
+      "description": "A falling breath for closing and dismissing.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundSwell",
+      "title": "SoundSwell",
+      "description": "A reversed cymbal swell that pulls into the hit.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundSwish",
+      "title": "SoundSwish",
+      "description": "A short, airy swipe for sliding panels.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundSwoop",
+      "title": "SoundSwoop",
+      "description": "A fast, deep swoop with a tonal edge.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundTab",
+      "title": "SoundTab",
+      "description": "A crisp little flick for switching tabs.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundTally",
+      "title": "SoundTally",
+      "description": "A clear double beep when recording starts.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundThock",
+      "title": "SoundThock",
+      "description": "Deeper real key presses with a rounded, muted body.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundThrottle",
+      "title": "SoundThrottle",
+      "description": "A rising pulse that speeds up into the cut.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundThunder",
+      "title": "SoundThunder",
+      "description": "A deep cinematic boom with a long rumble.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundTickertape",
+      "title": "SoundTickertape",
+      "description": "Rapid soft ticks for letter by letter text.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundTide",
+      "title": "SoundTide",
+      "description": "A slow eight second build of air and low drone.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundTimber",
+      "title": "SoundTimber",
+      "description": "A dry wooden thud for warm cuts.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundTine",
+      "title": "SoundTine",
+      "description": "A plucked kalimba pair for friendly notifications.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundTink",
+      "title": "SoundTink",
+      "description": "A tiny metallic tap for links and icons.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundTracking",
+      "title": "SoundTracking",
+      "description": "A wobbly tape glitch like old VHS.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundTreasure",
+      "title": "SoundTreasure",
+      "description": "A warm thump that opens into a shimmering chord.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundTwin",
+      "title": "SoundTwin",
+      "description": "Two quick passes, one after the other.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundUnclasp",
+      "title": "SoundUnclasp",
+      "description": "The matching release that turns it off.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundUndo",
+      "title": "SoundUndo",
+      "description": "A soft rewind for undo and revert.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundUnease",
+      "title": "SoundUnease",
+      "description": "A low, uneasy drone.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundUnfold",
+      "title": "SoundUnfold",
+      "description": "A soft flutter that opens up, for expanding sections.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundUnplug",
+      "title": "SoundUnplug",
+      "description": "The matching fall and click for disconnecting.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundUpgrade",
+      "title": "SoundUpgrade",
+      "description": "A rising power-up for leveling up.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundUplift",
+      "title": "SoundUplift",
+      "description": "A bright, uplifting chord swell.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundUplink",
+      "title": "SoundUplink",
+      "description": "A rising breath and bright ping when an upload finishes.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundUpswing",
+      "title": "SoundUpswing",
+      "description": "A half second rise for quick cuts.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundVanish",
+      "title": "SoundVanish",
+      "description": "A soft airy fade for text disappearing.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundVelvet",
+      "title": "SoundVelvet",
+      "description": "A soft, round hit with a warm low tail.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundVerdict",
+      "title": "SoundVerdict",
+      "description": "A dark, dramatic hit and chord.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundWand",
+      "title": "SoundWand",
+      "description": "A quick magical flourish.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundWhip",
+      "title": "SoundWhip",
+      "description": "A sharp, quick whip for snappy cuts.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundWink",
+      "title": "SoundWink",
+      "description": "A bright little pop for adding a reaction.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundWipe",
+      "title": "SoundWipe",
+      "description": "A clean tonal sweep for wipes and slides.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundWrap",
+      "title": "SoundWrap",
+      "description": "A falling pair of beeps when recording stops.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundZap",
+      "title": "SoundZap",
+      "description": "A quick electric zap.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    },
+    {
+      "name": "SoundZoom",
+      "title": "SoundZoom",
+      "description": "A punchy zoom-in with a tonal rise and a landing.",
+      "variants": [
+        "JS",
+        "TS"
+      ]
+    }
+  ]
+}

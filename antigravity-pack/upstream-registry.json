@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "policy": "read-only-check-user-approval-required",
-  "description": "Canonical upstream GitHub, npm, and PyPI source registry for all 64 bundled REA Enhanced Antigravity Companion Pack plugins. Used by antigravity-pack/check-updates.mjs to check for newer releases without modifying any files until the user explicitly approves updates.",
-  "lastReviewed": "2026-12-13",
+  "description": "Canonical upstream GitHub, npm, and PyPI source registry for all 66 bundled REA Enhanced Antigravity Companion Pack plugins. Used by antigravity-pack/check-updates.mjs to check for newer releases without modifying any files until the user explicitly approves updates.",
+  "lastReviewed": "2026-12-14",
   "plugins": [
     {
       "plugin": "rea-security-forensics",
@@ -846,6 +846,23 @@
       ]
     },
     {
+      "plugin": "motionsites-web-builder",
+      "version": "2.0.0",
+      "license": "MIT (instructions/recipes/scripts) / © MotionSites (locally hydrated examples & media)",
+      "packaging": "direct-repo-split-assets",
+      "updateStrategy": "github-release-tag",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/Motionsites-AI/claude-skill",
+          "branch": "main",
+          "pinnedTag": "v2.0.0",
+          "pinnedCommit": "a57e6d245ec4982fd804db5ac38711569bdfd094",
+          "notes": "Bundles MIT-licensed SKILL.md, 13 reference/technique guides (55+ recipes), and shoot.py in Git; SHA-256-verified install-runtime.mjs hydrates local examples/ (16 designs) and media/ (76 videos + 7 contact sheets) directly from upstream per LICENSE Clause 2."
+        }
+      ]
+    },
+    {
       "plugin": "mobbin",
       "version": "1.5.0",
       "license": "MIT",
@@ -901,6 +918,30 @@
           "pinnedTag": null,
           "pinnedCommit": null,
           "notes": "Frame-by-frame web, Canvas, WebGL/WebGPU, Three.js, GIF, and Lottie animation reverse-engineering skill + Bun/Playwright runtime."
+        }
+      ]
+    },
+    {
+      "plugin": "react-bits",
+      "version": "1.0.0",
+      "license": "MIT (wrapper) / Upstream MIT + Commons Clause v1.0",
+      "packaging": "registry-integration",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/DavidHDev/react-bits",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": "c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3",
+          "notes": "Official React Bits metadata catalog (223 components + 201 Sound Lab presets), project flavor detector, and @react-bits registry setup without redistributing upstream component source code."
+        },
+        {
+          "kind": "npm",
+          "package": "shadcn",
+          "url": "https://www.npmjs.com/package/shadcn",
+          "pinnedVersion": "4.24.1",
+          "notes": "Official shadcn CLI & stdio MCP server (7 tools) pre-installed in ~/.gemini/config/mcp-runtimes and wired for React Bits registry browsing/installation."
         }
       ]
     },

@@ -48,6 +48,13 @@ import {
   resolveInstalledHeadroomCli
 } from "./plugins/headroom/scripts/install-runtime.mjs";
 import {
+  MOTIONSITES_VERSION,
+  ensureMotionsitesAssets,
+  getManagedMotionsitesPaths,
+  hydrateMotionsitesAssets,
+  resolveInstalledMotionsitesAssets
+} from "./plugins/motionsites-web-builder/scripts/install-runtime.mjs";
+import {
   OBSCURA_VERSION,
   ensureObscuraRuntime,
   getManagedObscuraPaths,
@@ -62,6 +69,7 @@ import {
   linkReanimateNodeModules,
   resolveInstalledReanimateRuntime
 } from "./plugins/reanimate/scripts/install-runtime.mjs";
+import { SHADCN_PACKAGE, SHADCN_VERSION } from "./plugins/react-bits/scripts/react_bits.mjs";
 import {
   SERENA_VERSION,
   ensureSerenaRuntime,
@@ -129,9 +137,11 @@ const PLUGIN_NAMES = [
   "craft-anything",
   "unslop",
   "awwwards",
+  "motionsites-web-builder",
   "mobbin",
   "ui-ux-pro-max",
   "reanimate",
+  "react-bits",
   "geo-seo",
   "claude-seo",
   "obscura",
@@ -240,9 +250,11 @@ const existingObscuraCli = resolveInstalledObscuraCli(mcpRuntimesDir);
 const { cliPath: managedObscuraCli, versionDir: managedObscuraDir } = getManagedObscuraPaths(mcpRuntimesDir);
 const obscuraPlatformAsset = getObscuraPlatformAsset();
 const plannedObscuraCli = existingObscuraCli ?? (obscuraPlatformAsset ? managedObscuraCli : null);
+const existingMotionsitesAssets = resolveInstalledMotionsitesAssets(mcpRuntimesDir);
+const { versionDir: managedMotionsitesDir } = getManagedMotionsitesPaths(mcpRuntimesDir);
 
 const planned = [
-  `Install @playwright/mcp, chrome-devtools-mcp, skills, @firecrawl/anydoc & ${GEMINI_MCP_PACKAGE}@${GEMINI_MCP_VERSION} in ${mcpRuntimesDir}`,
+  `Install @playwright/mcp, chrome-devtools-mcp, skills, @firecrawl/anydoc, ${SHADCN_PACKAGE}@${SHADCN_VERSION} & ${GEMINI_MCP_PACKAGE}@${GEMINI_MCP_VERSION} in ${mcpRuntimesDir}`,
   existingCraftAnythingCli
     ? `Use existing craft-anything-cli: ${existingCraftAnythingCli}`
     : `Download & SHA-256 verify craft-anything v${CRAFT_ANYTHING_VERSION} runtime into ${path.join(mcpRuntimesDir, "craft-anything", `v${CRAFT_ANYTHING_VERSION}`)}`,
@@ -280,6 +292,9 @@ const planned = [
     : obscuraPlatformAsset
       ? `Download & SHA-256 verify obscura v${OBSCURA_VERSION} (${obscuraPlatformAsset.file}) into ${managedObscuraDir}`
       : `Skip obscura binary download (no prebuilt v${OBSCURA_VERSION} release for ${process.platform}-${process.arch})`,
+  existingMotionsitesAssets
+    ? `Use existing motionsites-web-builder local examples & media cache: ${existingMotionsitesAssets.versionDir}`
+    : `Download & SHA-256 verify motionsites-web-builder v${MOTIONSITES_VERSION} examples & media shelf into ${managedMotionsitesDir}`,
   ...PLUGIN_NAMES.map((name) => {
     const verb =
       name === "chrome-devtools-plugin" ||
@@ -290,7 +305,8 @@ const planned = [
       name === "serena" ||
       name === "spec-kit" ||
       name === "earshot" ||
-      name === "headroom"
+      name === "headroom" ||
+      name === "react-bits"
         ? "Deploy/wire plugin"
         : "Deploy plugin";
     return `${verb}: ${name} -> ${path.join(targetPluginsDir, name)}`;
@@ -308,7 +324,8 @@ const planned = [
   `Provision claude-seo Python runtime: ${plannedClaudeSeoPython} (Playwright Chromium opt-in via --with-browser)`,
   `Provision/link reanimate Bun runtime: ${existingReanimateRuntime ?? (bunExe ? managedReanimateDir : "skipped (Bun not found)")}`,
   "Wire higgsfield-studio Streamable HTTP MCP: https://mcp.higgsfield.ai/mcp",
-  "Wire mobbin Streamable HTTP MCP: https://api.mobbin.com/mcp (OAuth on first use)"
+  "Wire mobbin Streamable HTTP MCP: https://api.mobbin.com/mcp (OAuth on first use)",
+  `Wire react-bits local stdio shadcn MCP: ${path.join(mcpRuntimesDir, "node_modules", "shadcn", "dist", "index.js")} mcp`
 ];
 
 console.log("REA Enhanced Antigravity Pack Installer");
@@ -345,6 +362,7 @@ const npmRes = spawnSync(
     "chrome-devtools-mcp",
     "skills",
     "@firecrawl/anydoc",
+    `${SHADCN_PACKAGE}@${SHADCN_VERSION}`,
     `${GEMINI_MCP_PACKAGE}@${GEMINI_MCP_VERSION}`
   ],
   { cwd: mcpRuntimesDir, stdio: "inherit", shell: process.platform === "win32" }
@@ -355,6 +373,7 @@ if (npmRes.status !== 0) {
 }
 
 const playwrightCli = path.join(mcpRuntimesDir, "node_modules", "@playwright", "mcp", "cli.js");
+const shadcnCli = path.join(mcpRuntimesDir, "node_modules", "shadcn", "dist", "index.js");
 const chromeDevtoolsCli = path.join(
   mcpRuntimesDir,
   "node_modules",
@@ -430,6 +449,7 @@ if (existingObscuraCli || obscuraPlatformAsset) {
     `Skipping obscura binary download (no prebuilt v${OBSCURA_VERSION} archive for ${process.platform}-${process.arch}; install obscura on PATH then rerun setup)`
   );
 }
+const motionsitesAssets = await ensureMotionsitesAssets(mcpRuntimesDir);
 
 for (const pluginName of PLUGIN_NAMES) {
   const srcDir = path.join(packPluginsDir, pluginName);
@@ -464,6 +484,9 @@ for (const pluginName of PLUGIN_NAMES) {
 
   if (pluginName === "reanimate" && reanimateNodeModulesDir) {
     linkReanimateNodeModules(destDir, reanimateNodeModulesDir);
+  }
+  if (pluginName === "motionsites-web-builder" && motionsitesAssets) {
+    hydrateMotionsitesAssets(destDir, motionsitesAssets);
   }
 
   if (preservedGeminiMcpConfig !== null) {
@@ -508,7 +531,8 @@ for (const pluginName of PLUGIN_NAMES) {
         .replaceAll("{{SPEC_KIT_CLI}}", specKitCli.replaceAll("\\", "\\\\"))
         .replaceAll("{{EARSHOT_CLI}}", earshotCli.replaceAll("\\", "\\\\"))
         .replaceAll("{{HEADROOM_CLI}}", headroomCli.replaceAll("\\", "\\\\"))
-        .replaceAll("{{OBSCURA_CLI}}", (obscuraCli ?? "").replaceAll("\\", "\\\\"));
+        .replaceAll("{{OBSCURA_CLI}}", (obscuraCli ?? "").replaceAll("\\", "\\\\"))
+        .replaceAll("{{SHADCN_CLI}}", shadcnCli.replaceAll("\\", "\\\\"));
       fs.writeFileSync(path.join(destDir, "mcp_config.json"), rendered, "utf8");
       fs.rmSync(templatePath, { force: true });
     }

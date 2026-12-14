@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "shadcn": {
+      "command": "{{NODE_EXE}}",
+      "args": [
+        "{{SHADCN_CLI}}",
+        "mcp"
+      ]
+    }
+  }
+}
