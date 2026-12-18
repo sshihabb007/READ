@@ -1,0 +1,18 @@
+{
+  "name": "flow-mcp",
+  "displayName": "Flow MCP (Google Flow Video, Narration, Captions & Studio)",
+  "version": "0.1.0",
+  "description": "Local stdio MCP server (23 tools) and localhost Studio UI for Google Flow (GTAI-1/flow-mcp, ISC): drive Google Flow via a dedicated Chrome profile using your own Google AI Flow credits, generate Omni 1.2 Flash / Veo 3.1 videos and free Nano Banana 2K stills, lock character continuity, browse 39 film-technique presets, record local Kokoro or Gemini narration, transcribe/burn captions, and assemble multi-scene MP4s with FFmpeg.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Check flow_status and help me plan a multi-scene Google Flow video with estimated credits before generating",
+    "Generate consistent character portraits and keyframes with Nano Banana, then animate scenes with flow_generate",
+    "Record local Kokoro narration, transcribe my assembled clip, confirm the transcript, and burn bold short-form captions"
+  ],
+  "author": {
+    "name": "GTAI-1 (Packaged for REA Antigravity Pack — ISC)",
+    "url": "https://github.com/GTAI-1/flow-mcp"
+  },
+  "homepage": "https://github.com/GTAI-1/flow-mcp",
+  "repository": "https://github.com/GTAI-1/flow-mcp"
+}

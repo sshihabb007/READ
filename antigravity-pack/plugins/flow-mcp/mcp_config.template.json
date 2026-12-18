@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "flow-mcp": {
+      "command": "{{NODE_EXE}}",
+      "args": [
+        "{{FLOW_MCP_CLI}}"
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "video-editing-skill",
+  "displayName": "Video Editing Skill (Talking-Head Editor, Captions & Chapters)",
+  "version": "1.0.0",
+  "description": "Free talking-head video editing pipeline (social-media-skills/video-editing-skill v1.0.0, MIT): transcribes with word timestamps (local faster-whisper, Groq/OpenAI, or existing SRT/VTT), cuts silences, filler words ('um'/'uh'), stutters, and retakes with plan-before-render approval, adds jump-cut punch-ins, levels audio, writes SRT captions & YouTube chapters, optionally burns captions or crops 9:16 vertical, and builds cut-review sheets.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Edit my raw talking-head recording with video-editing-skill: transcribe, propose cuts for approval, add jump-cut punch-ins, and level audio",
+    "Remove silences, filler words, and retakes from this YouTube video and generate captions.srt plus YouTube chapters",
+    "Make a tight 9:16 vertical edit with burned-in Poppins captions from my talking-head clip"
+  ],
+  "author": {
+    "name": "Frank Heijdenrijk / Social Media Skills (Packaged for REA Antigravity Pack — MIT / OFL-1.1 Poppins)",
+    "url": "https://github.com/social-media-skills/video-editing-skill"
+  },
+  "homepage": "https://social-media-skills.com",
+  "repository": "https://github.com/social-media-skills/video-editing-skill"
+}

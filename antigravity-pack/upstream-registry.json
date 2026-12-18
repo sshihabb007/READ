@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "policy": "read-only-check-user-approval-required",
-  "description": "Canonical upstream GitHub, npm, and PyPI source registry for all 66 bundled REA Enhanced Antigravity Companion Pack plugins. Used by antigravity-pack/check-updates.mjs to check for newer releases without modifying any files until the user explicitly approves updates.",
-  "lastReviewed": "2026-12-14",
+  "description": "Canonical upstream GitHub, npm, and PyPI source registry for all 69 bundled REA Enhanced Antigravity Companion Pack plugins. Used by antigravity-pack/check-updates.mjs to check for newer releases without modifying any files until the user explicitly approves updates.",
+  "lastReviewed": "2026-12-16",
   "plugins": [
     {
       "plugin": "rea-security-forensics",
@@ -749,6 +749,23 @@
       ]
     },
     {
+      "plugin": "flow-mcp",
+      "version": "0.1.0",
+      "license": "ISC",
+      "packaging": "direct-repo-runtime",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/GTAI-1/flow-mcp",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": "d8bace39a2102fa171bcba3b36008f067ee4829b",
+          "notes": "Local stdio MCP server (23 tools) + Flow Studio localhost panel for Google Flow, Kokoro TTS, whisper.cpp captions, and FFmpeg assembly; archive SHA-256 pinned in scripts/install-runtime.mjs."
+        }
+      ]
+    },
+    {
       "plugin": "claude-shorts",
       "version": "1.0.0",
       "license": "MIT",
@@ -761,6 +778,40 @@
           "branch": "main",
           "pinnedTag": null,
           "pinnedCommit": null
+        }
+      ]
+    },
+    {
+      "plugin": "video-editing-skill",
+      "version": "1.0.0",
+      "license": "MIT (code/docs) / SIL OFL 1.1 (Poppins fonts)",
+      "packaging": "direct-repo",
+      "updateStrategy": "github-release-tag",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/social-media-skills/video-editing-skill",
+          "branch": "main",
+          "pinnedTag": "v1.0.0",
+          "pinnedCommit": "f94d0517d717de281ee23569094aac616d32f4ef",
+          "notes": "Talking-head video editing skill, 4 Python scripts, 2 references, OFL Poppins caption fonts, and isolated Pillow Python venv (optional --with-whisper)."
+        }
+      ]
+    },
+    {
+      "plugin": "video-use",
+      "version": "0.1.0",
+      "license": "MIT",
+      "packaging": "direct-repo",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/browser-use/video-use",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": "43cfc566833548093455c9d4a46bd69913b7e552",
+          "notes": "Conversation-driven video editor (6 Python helpers, 3 render tests, isolated Python venv) + disambiguated video-use-manim skill with 14 Manim references."
         }
       ]
     },

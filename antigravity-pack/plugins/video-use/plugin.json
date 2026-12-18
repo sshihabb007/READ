@@ -1,0 +1,18 @@
+{
+  "name": "video-use",
+  "displayName": "Video Use (Conversation-Driven Video Editor & Manim Pipeline)",
+  "version": "0.1.0",
+  "description": "Conversation-driven video editing suite by Browser Use (browser-use/video-use, MIT): word-level ElevenLabs Scribe transcription, packed transcripts, filmstrip/waveform timeline drill-down, per-segment color grading & lossless concat rendering with PTS-shifted overlays & subtitles applied last, self-eval QA, plus the bundled video-use-manim mathematical/technical animation pipeline (14 Manim reference guides).",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Inventory my raw footage with video-use, pack the transcripts, and propose a plain-English editing strategy before cutting",
+    "Render a color-graded launch video from edl.json with 30ms audio fades, overlay animations, and burned-in master.srt subtitles",
+    "Create a 3Blue1Brown-style technical explainer animation using the video-use-manim skill and its reference guides"
+  ],
+  "author": {
+    "name": "Browser Use (Packaged for REA Antigravity Pack — MIT)",
+    "url": "https://github.com/browser-use/video-use"
+  },
+  "homepage": "https://video-use.com",
+  "repository": "https://github.com/browser-use/video-use"
+}

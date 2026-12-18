@@ -28,6 +28,12 @@ import {
   getManagedEarshotPaths,
   resolveInstalledEarshotCli
 } from "./plugins/earshot/scripts/install-runtime.mjs";
+import {
+  FLOW_MCP_VERSION,
+  ensureFlowMcpRuntime,
+  getManagedFlowMcpPaths,
+  resolveInstalledFlowMcpCli
+} from "./plugins/flow-mcp/scripts/install-runtime.mjs";
 import { GEMINI_MCP_PACKAGE, GEMINI_MCP_VERSION } from "./plugins/gemini-mcp/scripts/setup-mcp.mjs";
 import {
   GEO_SEO_VERSION,
@@ -82,6 +88,18 @@ import {
   getManagedSpecKitPaths,
   resolveInstalledSpecKitCli
 } from "./plugins/spec-kit/scripts/install-runtime.mjs";
+import {
+  VIDEO_EDITING_SKILL_VERSION,
+  ensureVideoEditingSkillRuntime,
+  getManagedVideoEditingSkillPaths,
+  resolveInstalledVideoEditingSkillPython
+} from "./plugins/video-editing-skill/scripts/install-runtime.mjs";
+import {
+  VIDEO_USE_VERSION,
+  ensureVideoUseRuntime,
+  getManagedVideoUsePaths,
+  resolveInstalledVideoUsePython
+} from "./plugins/video-use/scripts/install-runtime.mjs";
 
 const args = new Set(process.argv.slice(2));
 const dryRun = args.has("--dry-run");
@@ -126,11 +144,14 @@ const PLUGIN_NAMES = [
   "remotion-suite",
   "hyperframes",
   "ghost-editor",
+  "video-editing-skill",
+  "video-use",
   "ffmpeg-skill",
   "earshot",
   "whisper-captions",
   "yt-dlp-media",
   "higgsfield-studio",
+  "flow-mcp",
   "claude-shorts",
   "openmontage-studio",
   "lemo-opuscar",
@@ -252,6 +273,16 @@ const obscuraPlatformAsset = getObscuraPlatformAsset();
 const plannedObscuraCli = existingObscuraCli ?? (obscuraPlatformAsset ? managedObscuraCli : null);
 const existingMotionsitesAssets = resolveInstalledMotionsitesAssets(mcpRuntimesDir);
 const { versionDir: managedMotionsitesDir } = getManagedMotionsitesPaths(mcpRuntimesDir);
+const existingVideoEditingSkillPython = resolveInstalledVideoEditingSkillPython(mcpRuntimesDir);
+const { venvPython: managedVideoEditingSkillPython, venvDir: managedVideoEditingSkillVenv } =
+  getManagedVideoEditingSkillPaths(mcpRuntimesDir);
+const plannedVideoEditingSkillPython = existingVideoEditingSkillPython ?? managedVideoEditingSkillPython;
+const existingVideoUsePython = resolveInstalledVideoUsePython(mcpRuntimesDir);
+const { venvPython: managedVideoUsePython, venvDir: managedVideoUseVenv } = getManagedVideoUsePaths(mcpRuntimesDir);
+const plannedVideoUsePython = existingVideoUsePython ?? managedVideoUsePython;
+const existingFlowMcpCli = resolveInstalledFlowMcpCli(mcpRuntimesDir);
+const { cliPath: managedFlowMcpCli, versionDir: managedFlowMcpDir } = getManagedFlowMcpPaths(mcpRuntimesDir);
+const plannedFlowMcpCli = existingFlowMcpCli ?? managedFlowMcpCli;
 
 const planned = [
   `Install @playwright/mcp, chrome-devtools-mcp, skills, @firecrawl/anydoc, ${SHADCN_PACKAGE}@${SHADCN_VERSION} & ${GEMINI_MCP_PACKAGE}@${GEMINI_MCP_VERSION} in ${mcpRuntimesDir}`,
@@ -295,6 +326,15 @@ const planned = [
   existingMotionsitesAssets
     ? `Use existing motionsites-web-builder local examples & media cache: ${existingMotionsitesAssets.versionDir}`
     : `Download & SHA-256 verify motionsites-web-builder v${MOTIONSITES_VERSION} examples & media shelf into ${managedMotionsitesDir}`,
+  existingVideoEditingSkillPython
+    ? `Use existing video-editing-skill Python venv: ${existingVideoEditingSkillPython}`
+    : `Provision video-editing-skill v${VIDEO_EDITING_SKILL_VERSION} Python dependencies (Pillow) into isolated venv ${managedVideoEditingSkillVenv}`,
+  existingVideoUsePython
+    ? `Use existing video-use Python venv: ${existingVideoUsePython}`
+    : `Provision video-use v${VIDEO_USE_VERSION} Python dependencies (requests, librosa, matplotlib, pillow, numpy) into isolated venv ${managedVideoUseVenv}`,
+  existingFlowMcpCli
+    ? `Use existing flow-mcp Node runtime: ${existingFlowMcpCli}`
+    : `Download, SHA-256 verify & build flow-mcp v${FLOW_MCP_VERSION} into ${managedFlowMcpDir}`,
   ...PLUGIN_NAMES.map((name) => {
     const verb =
       name === "chrome-devtools-plugin" ||
@@ -306,7 +346,8 @@ const planned = [
       name === "spec-kit" ||
       name === "earshot" ||
       name === "headroom" ||
-      name === "react-bits"
+      name === "react-bits" ||
+      name === "flow-mcp"
         ? "Deploy/wire plugin"
         : "Deploy plugin";
     return `${verb}: ${name} -> ${path.join(targetPluginsDir, name)}`;
@@ -322,10 +363,13 @@ const planned = [
   `Provision conductor-oss CLI runtime: ${plannedConductorCli}`,
   `Provision geo-seo Python runtime: ${plannedGeoSeoPython}`,
   `Provision claude-seo Python runtime: ${plannedClaudeSeoPython} (Playwright Chromium opt-in via --with-browser)`,
+  `Provision video-editing-skill Python runtime: ${plannedVideoEditingSkillPython} (local faster-whisper opt-in via --with-whisper)`,
+  `Provision video-use Python runtime: ${plannedVideoUsePython} (optional Manim via --with-manim)`,
   `Provision/link reanimate Bun runtime: ${existingReanimateRuntime ?? (bunExe ? managedReanimateDir : "skipped (Bun not found)")}`,
   "Wire higgsfield-studio Streamable HTTP MCP: https://mcp.higgsfield.ai/mcp",
   "Wire mobbin Streamable HTTP MCP: https://api.mobbin.com/mcp (OAuth on first use)",
-  `Wire react-bits local stdio shadcn MCP: ${path.join(mcpRuntimesDir, "node_modules", "shadcn", "dist", "index.js")} mcp`
+  `Wire react-bits local stdio shadcn MCP: ${path.join(mcpRuntimesDir, "node_modules", "shadcn", "dist", "index.js")} mcp`,
+  `Wire flow-mcp local stdio MCP: ${plannedFlowMcpCli} (one-time Google sign-in via dist/login.js)`
 ];
 
 console.log("REA Enhanced Antigravity Pack Installer");
@@ -450,6 +494,9 @@ if (existingObscuraCli || obscuraPlatformAsset) {
   );
 }
 const motionsitesAssets = await ensureMotionsitesAssets(mcpRuntimesDir);
+await ensureVideoEditingSkillRuntime(mcpRuntimesDir);
+await ensureVideoUseRuntime(mcpRuntimesDir);
+const { cliPath: flowMcpCli } = await ensureFlowMcpRuntime(mcpRuntimesDir);
 
 for (const pluginName of PLUGIN_NAMES) {
   const srcDir = path.join(packPluginsDir, pluginName);
@@ -459,6 +506,7 @@ for (const pluginName of PLUGIN_NAMES) {
   let preservedGeminiMcpConfig = null;
   let preservedGravitasHooks = null;
   let preservedGravitasRules = null;
+  let preservedVideoUseEnv = null;
   if (pluginName === "gemini-mcp" && fs.existsSync(path.join(destDir, "mcp_config.json"))) {
     preservedGeminiMcpConfig = fs.readFileSync(path.join(destDir, "mcp_config.json"), "utf8");
   }
@@ -467,6 +515,10 @@ for (const pluginName of PLUGIN_NAMES) {
     const rulesPath = path.join(destDir, "rules", "gravitas-invariants.md");
     if (fs.existsSync(hooksPath)) preservedGravitasHooks = fs.readFileSync(hooksPath, "utf8");
     if (fs.existsSync(rulesPath)) preservedGravitasRules = fs.readFileSync(rulesPath, "utf8");
+  }
+  if (pluginName === "video-use") {
+    const envPath = path.join(destDir, "skills", "video-use", ".env");
+    if (fs.existsSync(envPath)) preservedVideoUseEnv = fs.readFileSync(envPath, "utf8");
   }
 
   if (pluginName === "reanimate") {
@@ -498,6 +550,9 @@ for (const pluginName of PLUGIN_NAMES) {
   if (preservedGravitasRules !== null) {
     fs.mkdirSync(path.join(destDir, "rules"), { recursive: true });
     fs.writeFileSync(path.join(destDir, "rules", "gravitas-invariants.md"), preservedGravitasRules, "utf8");
+  }
+  if (preservedVideoUseEnv !== null) {
+    fs.writeFileSync(path.join(destDir, "skills", "video-use", ".env"), preservedVideoUseEnv, "utf8");
   }
 
   if (pluginName === "claude-seo") {
@@ -532,7 +587,8 @@ for (const pluginName of PLUGIN_NAMES) {
         .replaceAll("{{EARSHOT_CLI}}", earshotCli.replaceAll("\\", "\\\\"))
         .replaceAll("{{HEADROOM_CLI}}", headroomCli.replaceAll("\\", "\\\\"))
         .replaceAll("{{OBSCURA_CLI}}", (obscuraCli ?? "").replaceAll("\\", "\\\\"))
-        .replaceAll("{{SHADCN_CLI}}", shadcnCli.replaceAll("\\", "\\\\"));
+        .replaceAll("{{SHADCN_CLI}}", shadcnCli.replaceAll("\\", "\\\\"))
+        .replaceAll("{{FLOW_MCP_CLI}}", flowMcpCli.replaceAll("\\", "\\\\"));
       fs.writeFileSync(path.join(destDir, "mcp_config.json"), rendered, "utf8");
       fs.rmSync(templatePath, { force: true });
     }
