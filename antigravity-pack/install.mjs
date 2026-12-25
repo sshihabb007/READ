@@ -54,6 +54,13 @@ import {
   resolveInstalledHeadroomCli
 } from "./plugins/headroom/scripts/install-runtime.mjs";
 import {
+  MARKITDOWN_MCP_VERSION,
+  MARKITDOWN_VERSION,
+  ensureMarkitdownRuntime,
+  getManagedMarkitdownPaths,
+  resolveInstalledMarkitdownMcpCli
+} from "./plugins/markitdown/scripts/install-runtime.mjs";
+import {
   MOTIONSITES_VERSION,
   ensureMotionsitesAssets,
   getManagedMotionsitesPaths,
@@ -136,6 +143,7 @@ const PLUGIN_NAMES = [
   "gemini-mcp",
   "vercel-skills",
   "anydoc",
+  "markitdown",
   "academic-writing-skills",
   "humanize-writing",
   "humanize-writing-skill",
@@ -255,6 +263,10 @@ const plannedGravitasCli = existingGravitasCli ?? managedGravitasCli;
 const existingHeadroomCli = resolveInstalledHeadroomCli(mcpRuntimesDir);
 const { cliPath: managedHeadroomCli, venvDir: managedHeadroomVenv } = getManagedHeadroomPaths(mcpRuntimesDir);
 const plannedHeadroomCli = existingHeadroomCli ?? managedHeadroomCli;
+const existingMarkitdownMcpCli = resolveInstalledMarkitdownMcpCli(mcpRuntimesDir);
+const { mcpCliPath: managedMarkitdownMcpCli, venvDir: managedMarkitdownVenv } =
+  getManagedMarkitdownPaths(mcpRuntimesDir);
+const plannedMarkitdownMcpCli = existingMarkitdownMcpCli ?? managedMarkitdownMcpCli;
 const existingConductorCli = resolveInstalledConductorCli(mcpRuntimesDir);
 const { cliPath: managedConductorCli, versionDir: managedConductorDir } = getManagedConductorPaths(mcpRuntimesDir);
 const plannedConductorCli = existingConductorCli ?? managedConductorCli;
@@ -304,6 +316,9 @@ const planned = [
   existingHeadroomCli
     ? `Use existing headroom CLI: ${existingHeadroomCli}`
     : `Download & SHA-256 verify headroom-ai v${HEADROOM_VERSION} ([mcp]) into isolated Python venv ${managedHeadroomVenv}`,
+  existingMarkitdownMcpCli
+    ? `Use existing markitdown-mcp CLI: ${existingMarkitdownMcpCli}`
+    : `Download & SHA-256 verify markitdown v${MARKITDOWN_VERSION} ([all]) + markitdown-mcp v${MARKITDOWN_MCP_VERSION} into isolated Python venv ${managedMarkitdownVenv}`,
   existingConductorCli
     ? `Use existing conductor-oss CLI: ${existingConductorCli}`
     : `Download & SHA-256 verify conductor-cli v${CONDUCTOR_CLI_VERSION} standalone binary into ${managedConductorDir}`,
@@ -346,6 +361,7 @@ const planned = [
       name === "spec-kit" ||
       name === "earshot" ||
       name === "headroom" ||
+      name === "markitdown" ||
       name === "react-bits" ||
       name === "flow-mcp"
         ? "Deploy/wire plugin"
@@ -358,6 +374,7 @@ const planned = [
   `Wire spec-kit local stdio MCP: ${plannedSpecKitCli} mcp`,
   `Wire earshot local stdio MCP: ${plannedEarshotCli} mcp (EARSHOT_THREADS=3)`,
   `Wire headroom local stdio MCP: ${plannedHeadroomCli} mcp serve (HEADROOM_OFFLINE=1)`,
+  `Wire markitdown local stdio MCP: ${plannedMarkitdownMcpCli} (MARKITDOWN_ENABLE_PLUGINS=false)`,
   `Wire obscura local stdio MCP: ${plannedObscuraCli ? `${plannedObscuraCli} mcp` : "skipped (no binary for this platform)"}`,
   `Provision gravitas CLI runtime: ${plannedGravitasCli} (Native hooks remain opt-in via setup-hooks.mjs)`,
   `Provision conductor-oss CLI runtime: ${plannedConductorCli}`,
@@ -471,6 +488,7 @@ const { cliPath: serenaCli } = await ensureSerenaRuntime(mcpRuntimesDir);
 const { cliPath: specKitCli } = await ensureSpecKitRuntime(mcpRuntimesDir);
 const { cliPath: earshotCli } = await ensureEarshotRuntime(mcpRuntimesDir);
 const { cliPath: headroomCli } = await ensureHeadroomRuntime(mcpRuntimesDir);
+const { mcpCliPath: markitdownMcpCli } = await ensureMarkitdownRuntime(mcpRuntimesDir);
 await ensureGravitasRuntime(mcpRuntimesDir);
 await ensureConductorCliRuntime(mcpRuntimesDir);
 await ensureGeoSeoRuntime(mcpRuntimesDir);
@@ -586,6 +604,7 @@ for (const pluginName of PLUGIN_NAMES) {
         .replaceAll("{{SPEC_KIT_CLI}}", specKitCli.replaceAll("\\", "\\\\"))
         .replaceAll("{{EARSHOT_CLI}}", earshotCli.replaceAll("\\", "\\\\"))
         .replaceAll("{{HEADROOM_CLI}}", headroomCli.replaceAll("\\", "\\\\"))
+        .replaceAll("{{MARKITDOWN_MCP_CLI}}", markitdownMcpCli.replaceAll("\\", "\\\\"))
         .replaceAll("{{OBSCURA_CLI}}", (obscuraCli ?? "").replaceAll("\\", "\\\\"))
         .replaceAll("{{SHADCN_CLI}}", shadcnCli.replaceAll("\\", "\\\\"))
         .replaceAll("{{FLOW_MCP_CLI}}", flowMcpCli.replaceAll("\\", "\\\\"));

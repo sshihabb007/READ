@@ -1,0 +1,18 @@
+{
+  "name": "markitdown",
+  "displayName": "MarkItDown (Document & URI to Markdown MCP)",
+  "version": "0.1.10",
+  "description": "Microsoft MarkItDown v0.1.10 + official markitdown-mcp v0.0.1a9 local stdio MCP server and skill (MIT): converts PDF, Word, PowerPoint, Excel, HTML, CSV, JSON, XML, ZIP, EPUB, audio metadata, YouTube URLs, and http/https/file/data URIs to clean Markdown via convert_to_markdown(uri).",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Convert this PDF, Office document, or URL to Markdown using markitdown's convert_to_markdown tool",
+    "Extract Markdown from a local ZIP archive, spreadsheet, or YouTube URL with MarkItDown",
+    "Show how to integrate MarkItDown's Python API or CLI with selective extras into this project"
+  ],
+  "author": {
+    "name": "Microsoft Corporation & MarkItDown Contributors (Packaged for REA Antigravity Pack — MIT)",
+    "url": "https://github.com/microsoft/markitdown"
+  },
+  "homepage": "https://github.com/microsoft/markitdown",
+  "repository": "https://github.com/microsoft/markitdown"
+}

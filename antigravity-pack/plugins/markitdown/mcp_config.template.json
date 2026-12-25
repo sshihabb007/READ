@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "markitdown": {
+      "command": "{{MARKITDOWN_MCP_CLI}}",
+      "args": [],
+      "env": {
+        "MARKITDOWN_ENABLE_PLUGINS": "false"
+      }
+    }
+  }
+}

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "policy": "read-only-check-user-approval-required",
-  "description": "Canonical upstream GitHub, npm, and PyPI source registry for all 69 bundled REA Enhanced Antigravity Companion Pack plugins. Used by antigravity-pack/check-updates.mjs to check for newer releases without modifying any files until the user explicitly approves updates.",
-  "lastReviewed": "2026-12-16",
+  "description": "Canonical upstream GitHub, npm, and PyPI source registry for all 70 bundled REA Enhanced Antigravity Companion Pack plugins. Used by antigravity-pack/check-updates.mjs to check for newer releases without modifying any files until the user explicitly approves updates.",
+  "lastReviewed": "2026-12-26",
   "plugins": [
     {
       "plugin": "rea-security-forensics",
@@ -521,6 +521,37 @@
           "package": "@firecrawl/anydoc",
           "url": "https://www.npmjs.com/package/@firecrawl/anydoc",
           "pinnedVersion": "0.2.5"
+        }
+      ]
+    },
+    {
+      "plugin": "markitdown",
+      "version": "0.1.10",
+      "license": "MIT",
+      "packaging": "pypi-wheel",
+      "updateStrategy": "github-release-tag",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/microsoft/markitdown",
+          "branch": "main",
+          "pinnedTag": "v0.1.10",
+          "pinnedCommit": "06dd724d5ea980f03a25de87a02f5d25c68addd3",
+          "notes": "Official Microsoft MarkItDown v0.1.10 + markitdown-mcp v0.0.1a9 stdio MCP server (convert_to_markdown)."
+        },
+        {
+          "kind": "pypi",
+          "package": "markitdown",
+          "url": "https://pypi.org/project/markitdown/",
+          "pinnedVersion": "0.1.10",
+          "notes": "Pure-Python wheel URL and SHA-256 digest pinned in scripts/install-runtime.mjs."
+        },
+        {
+          "kind": "pypi",
+          "package": "markitdown-mcp",
+          "url": "https://pypi.org/project/markitdown-mcp/",
+          "pinnedVersion": "0.0.1a9",
+          "notes": "Pure-Python wheel URL and SHA-256 digest pinned in scripts/install-runtime.mjs."
         }
       ]
     },
