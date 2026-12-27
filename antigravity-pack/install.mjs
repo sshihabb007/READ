@@ -29,6 +29,13 @@ import {
   resolveInstalledEarshotCli
 } from "./plugins/earshot/scripts/install-runtime.mjs";
 import {
+  FIRECRAWL_CLI_PACKAGE,
+  FIRECRAWL_CLI_VERSION,
+  FIRECRAWL_MCP_PACKAGE,
+  FIRECRAWL_MCP_VERSION,
+  resolveFirecrawlMcpCli
+} from "./plugins/firecrawl/scripts/runtime.mjs";
+import {
   FLOW_MCP_VERSION,
   ensureFlowMcpRuntime,
   getManagedFlowMcpPaths,
@@ -138,12 +145,14 @@ const PLUGIN_NAMES = [
   "spec-kit",
   "gemini-conductor",
   "conductor-oss",
+  "huginn",
   "cli-anything",
   "serena",
   "gemini-mcp",
   "vercel-skills",
   "anydoc",
   "markitdown",
+  "firecrawl",
   "academic-writing-skills",
   "humanize-writing",
   "humanize-writing-skill",
@@ -177,6 +186,7 @@ const PLUGIN_NAMES = [
   "playwright-qa",
   "chrome-devtools-plugin",
   "windows-safe-cleanup",
+  "remote-jobs",
   "voltagent-core-dev",
   "voltagent-lang",
   "voltagent-infra",
@@ -297,7 +307,7 @@ const { cliPath: managedFlowMcpCli, versionDir: managedFlowMcpDir } = getManaged
 const plannedFlowMcpCli = existingFlowMcpCli ?? managedFlowMcpCli;
 
 const planned = [
-  `Install @playwright/mcp, chrome-devtools-mcp, skills, @firecrawl/anydoc, ${SHADCN_PACKAGE}@${SHADCN_VERSION} & ${GEMINI_MCP_PACKAGE}@${GEMINI_MCP_VERSION} in ${mcpRuntimesDir}`,
+  `Install @playwright/mcp, chrome-devtools-mcp, skills, @firecrawl/anydoc, ${FIRECRAWL_MCP_PACKAGE}@${FIRECRAWL_MCP_VERSION}, ${FIRECRAWL_CLI_PACKAGE}@${FIRECRAWL_CLI_VERSION}, ${SHADCN_PACKAGE}@${SHADCN_VERSION} & ${GEMINI_MCP_PACKAGE}@${GEMINI_MCP_VERSION} in ${mcpRuntimesDir}`,
   existingCraftAnythingCli
     ? `Use existing craft-anything-cli: ${existingCraftAnythingCli}`
     : `Download & SHA-256 verify craft-anything v${CRAFT_ANYTHING_VERSION} runtime into ${path.join(mcpRuntimesDir, "craft-anything", `v${CRAFT_ANYTHING_VERSION}`)}`,
@@ -362,6 +372,7 @@ const planned = [
       name === "earshot" ||
       name === "headroom" ||
       name === "markitdown" ||
+      name === "firecrawl" ||
       name === "react-bits" ||
       name === "flow-mcp"
         ? "Deploy/wire plugin"
@@ -375,6 +386,7 @@ const planned = [
   `Wire earshot local stdio MCP: ${plannedEarshotCli} mcp (EARSHOT_THREADS=3)`,
   `Wire headroom local stdio MCP: ${plannedHeadroomCli} mcp serve (HEADROOM_OFFLINE=1)`,
   `Wire markitdown local stdio MCP: ${plannedMarkitdownMcpCli} (MARKITDOWN_ENABLE_PLUGINS=false)`,
+  `Wire firecrawl local stdio MCP: ${resolveFirecrawlMcpCli(mcpRuntimesDir)} (keyless by default; honors FIRECRAWL_API_KEY / FIRECRAWL_API_URL)`,
   `Wire obscura local stdio MCP: ${plannedObscuraCli ? `${plannedObscuraCli} mcp` : "skipped (no binary for this platform)"}`,
   `Provision gravitas CLI runtime: ${plannedGravitasCli} (Native hooks remain opt-in via setup-hooks.mjs)`,
   `Provision conductor-oss CLI runtime: ${plannedConductorCli}`,
@@ -423,6 +435,8 @@ const npmRes = spawnSync(
     "chrome-devtools-mcp",
     "skills",
     "@firecrawl/anydoc",
+    `${FIRECRAWL_MCP_PACKAGE}@${FIRECRAWL_MCP_VERSION}`,
+    `${FIRECRAWL_CLI_PACKAGE}@${FIRECRAWL_CLI_VERSION}`,
     `${SHADCN_PACKAGE}@${SHADCN_VERSION}`,
     `${GEMINI_MCP_PACKAGE}@${GEMINI_MCP_VERSION}`
   ],
@@ -435,6 +449,7 @@ if (npmRes.status !== 0) {
 
 const playwrightCli = path.join(mcpRuntimesDir, "node_modules", "@playwright", "mcp", "cli.js");
 const shadcnCli = path.join(mcpRuntimesDir, "node_modules", "shadcn", "dist", "index.js");
+const firecrawlMcpCli = resolveFirecrawlMcpCli(mcpRuntimesDir);
 const chromeDevtoolsCli = path.join(
   mcpRuntimesDir,
   "node_modules",
@@ -605,6 +620,7 @@ for (const pluginName of PLUGIN_NAMES) {
         .replaceAll("{{EARSHOT_CLI}}", earshotCli.replaceAll("\\", "\\\\"))
         .replaceAll("{{HEADROOM_CLI}}", headroomCli.replaceAll("\\", "\\\\"))
         .replaceAll("{{MARKITDOWN_MCP_CLI}}", markitdownMcpCli.replaceAll("\\", "\\\\"))
+        .replaceAll("{{FIRECRAWL_MCP_CLI}}", firecrawlMcpCli.replaceAll("\\", "\\\\"))
         .replaceAll("{{OBSCURA_CLI}}", (obscuraCli ?? "").replaceAll("\\", "\\\\"))
         .replaceAll("{{SHADCN_CLI}}", shadcnCli.replaceAll("\\", "\\\\"))
         .replaceAll("{{FLOW_MCP_CLI}}", flowMcpCli.replaceAll("\\", "\\\\"));

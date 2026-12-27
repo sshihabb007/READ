@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "policy": "read-only-check-user-approval-required",
-  "description": "Canonical upstream GitHub, npm, and PyPI source registry for all 70 bundled REA Enhanced Antigravity Companion Pack plugins. Used by antigravity-pack/check-updates.mjs to check for newer releases without modifying any files until the user explicitly approves updates.",
-  "lastReviewed": "2026-12-26",
+  "description": "Canonical upstream GitHub, npm, and PyPI source registry for all 73 bundled REA Enhanced Antigravity Companion Pack plugins. Used by antigravity-pack/check-updates.mjs to check for newer releases without modifying any files until the user explicitly approves updates.",
+  "lastReviewed": "2026-12-27",
   "plugins": [
     {
       "plugin": "rea-security-forensics",
@@ -418,6 +418,23 @@
       ]
     },
     {
+      "plugin": "huginn",
+      "version": "1.0.0",
+      "license": "MIT",
+      "packaging": "direct-repo",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/huginn/huginn",
+          "branch": "master",
+          "pinnedTag": null,
+          "pinnedCommit": "9f081676314b1c3d89d536b6901e31a1f711c347",
+          "notes": "74-agent offline Agents::* catalog extracted from app/models/agents/*.rb, zero-dependency Scenario JSON scaffolder/validator with Liquid credential hygiene checks, and Postgres 18 + Smokescreen Docker Compose generator."
+        }
+      ]
+    },
+    {
       "plugin": "cli-anything",
       "version": "0.4.0",
       "license": "Apache-2.0",
@@ -552,6 +569,53 @@
           "url": "https://pypi.org/project/markitdown-mcp/",
           "pinnedVersion": "0.0.1a9",
           "notes": "Pure-Python wheel URL and SHA-256 digest pinned in scripts/install-runtime.mjs."
+        }
+      ]
+    },
+    {
+      "plugin": "firecrawl",
+      "version": "3.47.0",
+      "license": "MIT / ISC",
+      "packaging": "npm-package",
+      "updateStrategy": "npm-registry",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/firecrawl/firecrawl-mcp-server",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": "1b5e22414e377e7f6f4b719fd02fd13f08434636",
+          "notes": "MIT-licensed Firecrawl stdio MCP server (keyless by default; supports FIRECRAWL_API_KEY and self-hosted FIRECRAWL_API_URL)."
+        },
+        {
+          "kind": "npm",
+          "package": "firecrawl-mcp",
+          "url": "https://www.npmjs.com/package/firecrawl-mcp",
+          "pinnedVersion": "3.47.0",
+          "notes": "Pinned in plugins/firecrawl/scripts/runtime.mjs and installed into ~/.gemini/config/mcp-runtimes by install.mjs."
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/firecrawl/skills",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": "8c54cb496df8e44d3559efa6141b2fb342e3ae12",
+          "notes": "13 ISC-licensed official core skills from skills/core/*."
+        },
+        {
+          "kind": "npm",
+          "package": "firecrawl-cli",
+          "url": "https://www.npmjs.com/package/firecrawl-cli",
+          "pinnedVersion": "1.32.0",
+          "notes": "ISC-licensed Firecrawl CLI installed alongside firecrawl-mcp in ~/.gemini/config/mcp-runtimes."
+        },
+        {
+          "kind": "github",
+          "url": "https://github.com/firecrawl/firecrawl",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": "f9f78beab42ab2d645514b072b978137822a5146",
+          "notes": "Upstream AGPL-3.0 self-hosted Firecrawl server reference (not vendored; documented for optional Docker Compose self-hosting via FIRECRAWL_API_URL)."
         }
       ]
     },
@@ -1135,6 +1199,23 @@
           "url": "https://github.com/sshihabb007/READ",
           "subpath": "antigravity-pack/plugins/windows-safe-cleanup",
           "notes": "Maintained directly in REA Enhanced Companion Pack. Audit-first Windows 10/11 storage auditor and allowlist-only optional-cache cleaner with PowerShell 5.1+ Zero-Touch Guard."
+        }
+      ]
+    },
+    {
+      "plugin": "remote-jobs",
+      "version": "4.20.0",
+      "license": "ISC / MIT",
+      "packaging": "direct-repo",
+      "updateStrategy": "github-head",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/remoteintech/remote-jobs",
+          "branch": "main",
+          "pinnedTag": null,
+          "pinnedCommit": "b6f8f15c45c8b0efcae9f3c90254a8063a158cef",
+          "notes": "Offline-searchable directory of 876 remote-friendly tech companies compiled from src/companies/*.md with zero-dependency search/info/stats CLI."
         }
       ]
     },

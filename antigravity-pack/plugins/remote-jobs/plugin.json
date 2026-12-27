@@ -1,0 +1,18 @@
+{
+  "name": "remote-jobs",
+  "displayName": "Remote In Tech (876 Remote-Friendly Tech Companies Directory)",
+  "version": "4.20.0",
+  "description": "Offline-searchable directory of 876 semi-to-fully remote-friendly tech companies compiled from remoteintech/remote-jobs (ISC / MIT): filter instantly by technology stack, region, remote policy, and company size via zero-dependency Node.js CLI, then verify live careers URLs.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Find remote-first tech companies using TypeScript or Python that hire worldwide",
+    "Show full details, tech stack, and careers URL for a company in the Remote In Tech directory",
+    "Shortlist remote-friendly companies by region and stack, then check live openings on their careers pages"
+  ],
+  "author": {
+    "name": "Doug Aitken & Remote In Tech Contributors (Packaged for REA Antigravity Pack — ISC / MIT)",
+    "url": "https://github.com/remoteintech/remote-jobs"
+  },
+  "homepage": "https://remoteintech.company/",
+  "repository": "https://github.com/remoteintech/remote-jobs"
+}

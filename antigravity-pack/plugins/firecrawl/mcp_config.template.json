@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "firecrawl": {
+      "command": "{{NODE_EXE}}",
+      "args": [
+        "{{FIRECRAWL_MCP_CLI}}"
+      ]
+    }
+  }
+}

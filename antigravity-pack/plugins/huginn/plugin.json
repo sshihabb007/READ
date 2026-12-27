@@ -1,0 +1,18 @@
+{
+  "name": "huginn",
+  "displayName": "Huginn (Self-Hosted Event-Driven Automation Agents)",
+  "version": "1.0.0",
+  "description": "Self-hosted Huginn event-driven automation companion (github.com/huginn/huginn, MIT): complete offline catalog of all 74 official Agents::* classes, zero-dependency Scenario JSON scaffolder and validator with Liquid credential hygiene checks, and Postgres + Smokescreen Docker Compose self-hosting templates.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Search the 74 Huginn agents and design a Scenario JSON workflow for my automation task",
+    "Validate this Huginn scenario JSON for valid agent classes, schedules, links, and Liquid credential hygiene",
+    "Generate a hardened Docker Compose stack for self-hosting Huginn with PostgreSQL and Smokescreen SSRF protection"
+  ],
+  "author": {
+    "name": "Andrew Cantino & Huginn Contributors (Packaged for REA Antigravity Pack — MIT)",
+    "url": "https://github.com/huginn/huginn"
+  },
+  "homepage": "https://github.com/huginn/huginn",
+  "repository": "https://github.com/huginn/huginn"
+}

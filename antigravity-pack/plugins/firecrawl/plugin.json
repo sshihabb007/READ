@@ -1,0 +1,18 @@
+{
+  "name": "firecrawl",
+  "displayName": "Firecrawl (Web Scraping, Search, Crawl & Alexandria MCP)",
+  "version": "3.47.0",
+  "description": "Official Firecrawl MCP server v3.47.0 (MIT), Firecrawl CLI v1.32.0 (ISC), and 13 official core skills (ISC): scrape, search, map, crawl, interact, monitor, parse, download, agent extraction, developer/research indexes, and Alexandria data providers — keyless out of the box, Cloud via FIRECRAWL_API_KEY, or self-hosted via FIRECRAWL_API_URL.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Search the web or developer/research indexes and scrape key sources to Markdown with Firecrawl",
+    "Map and crawl a documentation site or run interactive browser extraction with Firecrawl",
+    "Show how to self-host firecrawl/firecrawl with Docker Compose and point FIRECRAWL_API_URL at localhost:3002"
+  ],
+  "author": {
+    "name": "Mendable / Firecrawl Contributors (Packaged for REA Antigravity Pack — MIT / ISC)",
+    "url": "https://github.com/firecrawl/firecrawl"
+  },
+  "homepage": "https://github.com/firecrawl/firecrawl",
+  "repository": "https://github.com/firecrawl/firecrawl-mcp-server"
+}
