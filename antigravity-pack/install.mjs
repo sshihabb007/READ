@@ -5,6 +5,12 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  AGENT_REACH_VERSION,
+  ensureAgentReachRuntime,
+  getManagedAgentReachPaths,
+  resolveInstalledAgentReachCli
+} from "./plugins/agent-reach/scripts/install-runtime.mjs";
+import {
   CLAUDE_SEO_VERSION,
   ensureClaudeSeoRuntime,
   getManagedClaudeSeoPaths,
@@ -81,6 +87,7 @@ import {
   getPlatformAsset as getObscuraPlatformAsset,
   resolveInstalledObscuraCli
 } from "./plugins/obscura/scripts/install-runtime.mjs";
+import { MUAPI_CLI_PACKAGE, MUAPI_CLI_VERSION } from "./plugins/open-generative-ai/scripts/runtime.mjs";
 import {
   REANIMATE_VERSION,
   ensureReanimateRuntime,
@@ -153,6 +160,7 @@ const PLUGIN_NAMES = [
   "anydoc",
   "markitdown",
   "firecrawl",
+  "agent-reach",
   "academic-writing-skills",
   "humanize-writing",
   "humanize-writing-skill",
@@ -169,6 +177,7 @@ const PLUGIN_NAMES = [
   "yt-dlp-media",
   "higgsfield-studio",
   "flow-mcp",
+  "open-generative-ai",
   "claude-shorts",
   "openmontage-studio",
   "lemo-opuscar",
@@ -277,6 +286,10 @@ const existingMarkitdownMcpCli = resolveInstalledMarkitdownMcpCli(mcpRuntimesDir
 const { mcpCliPath: managedMarkitdownMcpCli, venvDir: managedMarkitdownVenv } =
   getManagedMarkitdownPaths(mcpRuntimesDir);
 const plannedMarkitdownMcpCli = existingMarkitdownMcpCli ?? managedMarkitdownMcpCli;
+const existingAgentReachCli = resolveInstalledAgentReachCli(mcpRuntimesDir);
+const { cliPath: managedAgentReachCli, venvDir: managedAgentReachVenv } =
+  getManagedAgentReachPaths(mcpRuntimesDir);
+const plannedAgentReachCli = existingAgentReachCli ?? managedAgentReachCli;
 const existingConductorCli = resolveInstalledConductorCli(mcpRuntimesDir);
 const { cliPath: managedConductorCli, versionDir: managedConductorDir } = getManagedConductorPaths(mcpRuntimesDir);
 const plannedConductorCli = existingConductorCli ?? managedConductorCli;
@@ -307,7 +320,7 @@ const { cliPath: managedFlowMcpCli, versionDir: managedFlowMcpDir } = getManaged
 const plannedFlowMcpCli = existingFlowMcpCli ?? managedFlowMcpCli;
 
 const planned = [
-  `Install @playwright/mcp, chrome-devtools-mcp, skills, @firecrawl/anydoc, ${FIRECRAWL_MCP_PACKAGE}@${FIRECRAWL_MCP_VERSION}, ${FIRECRAWL_CLI_PACKAGE}@${FIRECRAWL_CLI_VERSION}, ${SHADCN_PACKAGE}@${SHADCN_VERSION} & ${GEMINI_MCP_PACKAGE}@${GEMINI_MCP_VERSION} in ${mcpRuntimesDir}`,
+  `Install @playwright/mcp, chrome-devtools-mcp, skills, @firecrawl/anydoc, ${FIRECRAWL_MCP_PACKAGE}@${FIRECRAWL_MCP_VERSION}, ${FIRECRAWL_CLI_PACKAGE}@${FIRECRAWL_CLI_VERSION}, ${MUAPI_CLI_PACKAGE}@${MUAPI_CLI_VERSION}, ${SHADCN_PACKAGE}@${SHADCN_VERSION} & ${GEMINI_MCP_PACKAGE}@${GEMINI_MCP_VERSION} in ${mcpRuntimesDir}`,
   existingCraftAnythingCli
     ? `Use existing craft-anything-cli: ${existingCraftAnythingCli}`
     : `Download & SHA-256 verify craft-anything v${CRAFT_ANYTHING_VERSION} runtime into ${path.join(mcpRuntimesDir, "craft-anything", `v${CRAFT_ANYTHING_VERSION}`)}`,
@@ -329,6 +342,9 @@ const planned = [
   existingMarkitdownMcpCli
     ? `Use existing markitdown-mcp CLI: ${existingMarkitdownMcpCli}`
     : `Download & SHA-256 verify markitdown v${MARKITDOWN_VERSION} ([all]) + markitdown-mcp v${MARKITDOWN_MCP_VERSION} into isolated Python venv ${managedMarkitdownVenv}`,
+  existingAgentReachCli
+    ? `Use existing agent-reach CLI: ${existingAgentReachCli}`
+    : `Download & SHA-256 verify agent-reach v${AGENT_REACH_VERSION} GitHub release archive into isolated Python venv ${managedAgentReachVenv}`,
   existingConductorCli
     ? `Use existing conductor-oss CLI: ${existingConductorCli}`
     : `Download & SHA-256 verify conductor-cli v${CONDUCTOR_CLI_VERSION} standalone binary into ${managedConductorDir}`,
@@ -390,6 +406,7 @@ const planned = [
   `Wire obscura local stdio MCP: ${plannedObscuraCli ? `${plannedObscuraCli} mcp` : "skipped (no binary for this platform)"}`,
   `Provision gravitas CLI runtime: ${plannedGravitasCli} (Native hooks remain opt-in via setup-hooks.mjs)`,
   `Provision conductor-oss CLI runtime: ${plannedConductorCli}`,
+  `Provision agent-reach CLI runtime: ${plannedAgentReachCli} (read-only 14-channel CLI)`,
   `Provision geo-seo Python runtime: ${plannedGeoSeoPython}`,
   `Provision claude-seo Python runtime: ${plannedClaudeSeoPython} (Playwright Chromium opt-in via --with-browser)`,
   `Provision video-editing-skill Python runtime: ${plannedVideoEditingSkillPython} (local faster-whisper opt-in via --with-whisper)`,
@@ -437,6 +454,7 @@ const npmRes = spawnSync(
     "@firecrawl/anydoc",
     `${FIRECRAWL_MCP_PACKAGE}@${FIRECRAWL_MCP_VERSION}`,
     `${FIRECRAWL_CLI_PACKAGE}@${FIRECRAWL_CLI_VERSION}`,
+    `${MUAPI_CLI_PACKAGE}@${MUAPI_CLI_VERSION}`,
     `${SHADCN_PACKAGE}@${SHADCN_VERSION}`,
     `${GEMINI_MCP_PACKAGE}@${GEMINI_MCP_VERSION}`
   ],
@@ -504,6 +522,7 @@ const { cliPath: specKitCli } = await ensureSpecKitRuntime(mcpRuntimesDir);
 const { cliPath: earshotCli } = await ensureEarshotRuntime(mcpRuntimesDir);
 const { cliPath: headroomCli } = await ensureHeadroomRuntime(mcpRuntimesDir);
 const { mcpCliPath: markitdownMcpCli } = await ensureMarkitdownRuntime(mcpRuntimesDir);
+await ensureAgentReachRuntime(mcpRuntimesDir);
 await ensureGravitasRuntime(mcpRuntimesDir);
 await ensureConductorCliRuntime(mcpRuntimesDir);
 await ensureGeoSeoRuntime(mcpRuntimesDir);

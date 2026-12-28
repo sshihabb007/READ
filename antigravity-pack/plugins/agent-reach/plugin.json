@@ -1,0 +1,18 @@
+{
+  "name": "agent-reach",
+  "displayName": "Agent Reach (Multi-Platform Read-Only CLI for Social, Video & Web)",
+  "version": "1.6.3",
+  "description": "Official Agent Reach v1.6.3 (MIT) read-only multi-platform CLI & skill across 14 channels (GitHub, YouTube, Bilibili, V2EX, Web default; Reddit, Xiaohongshu, Xueqiu, LinkedIn, Boss Zhipin, Xiaoyuzhou optional; Twitter/X, Facebook, Instagram experimental) installed via SHA-256-verified GitHub release archive into an isolated Python venv.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Read a YouTube transcript, GitHub issue, Bilibili video, or V2EX thread with Agent Reach",
+    "Check which Agent Reach channels are ready on this machine with agent-reach doctor --text",
+    "Add an optional Agent Reach channel (such as reddit, xiaohongshu, xueqiu, or linkedin) and show what setup it needs"
+  ],
+  "author": {
+    "name": "Neo Reid & Agent Reach Contributors (Packaged for REA Antigravity Pack — MIT)",
+    "url": "https://github.com/Panniantong/agent-reach"
+  },
+  "homepage": "https://github.com/Panniantong/agent-reach",
+  "repository": "https://github.com/Panniantong/agent-reach"
+}

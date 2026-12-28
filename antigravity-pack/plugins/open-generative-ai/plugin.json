@@ -1,0 +1,18 @@
+{
+  "name": "open-generative-ai",
+  "displayName": "Open Generative AI (674 Image, Video, Audio & Lip-Sync Models Studio)",
+  "version": "2.1.0",
+  "description": "Open-source generative media studio companion (github.com/anil-matcha/open-generative-ai v2.1.0, MIT): offline catalog of all 674 MuAPI models across 9 categories (t2i, i2i, t2v, i2v, v2v, lipsync, recast, motion-control, audio), zero-dependency model search & schema-validated API payload CLI, pre-installed muapi-cli v0.2.8, and self-hosting / local sd.cpp & Wan2GP playbooks.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Search the 674 Open Generative AI models to pick the best image, video, lip-sync, or audio endpoint for my task",
+    "Build and dry-run a validated MuAPI generation payload or muapi-cli command for a specific model",
+    "Guide me through self-hosting Open Generative AI or configuring local sd.cpp and Wan2GP GPU inference"
+  ],
+  "author": {
+    "name": "Anil Matcha & Open Generative AI Contributors (Packaged for REA Antigravity Pack — MIT)",
+    "url": "https://github.com/anil-matcha/open-generative-ai"
+  },
+  "homepage": "https://github.com/anil-matcha/open-generative-ai",
+  "repository": "https://github.com/anil-matcha/open-generative-ai"
+}

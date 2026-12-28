@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "policy": "read-only-check-user-approval-required",
-  "description": "Canonical upstream GitHub, npm, and PyPI source registry for all 73 bundled REA Enhanced Antigravity Companion Pack plugins. Used by antigravity-pack/check-updates.mjs to check for newer releases without modifying any files until the user explicitly approves updates.",
-  "lastReviewed": "2026-12-27",
+  "description": "Canonical upstream GitHub, npm, and PyPI source registry for all 75 bundled REA Enhanced Antigravity Companion Pack plugins. Used by antigravity-pack/check-updates.mjs to check for newer releases without modifying any files until the user explicitly approves updates.",
+  "lastReviewed": "2026-12-28",
   "plugins": [
     {
       "plugin": "rea-security-forensics",
@@ -620,6 +620,23 @@
       ]
     },
     {
+      "plugin": "agent-reach",
+      "version": "1.6.3",
+      "license": "MIT",
+      "packaging": "direct-repo-runtime",
+      "updateStrategy": "github-release-tag",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/Panniantong/agent-reach",
+          "branch": "main",
+          "pinnedTag": "v1.6.3",
+          "pinnedCommit": "6b0b283ef90c6078ba1e49d84bfd8b1b24b05722",
+          "notes": "Read-only 14-channel CLI + rendered English skill & 3 reference guides; GitHub release v1.6.3 zip SHA-256 pinned in scripts/install-runtime.mjs (never installed from PyPI)."
+        }
+      ]
+    },
+    {
       "plugin": "academic-writing-skills",
       "version": "2.1.0",
       "license": "MIT",
@@ -857,6 +874,30 @@
           "pinnedTag": null,
           "pinnedCommit": "d8bace39a2102fa171bcba3b36008f067ee4829b",
           "notes": "Local stdio MCP server (23 tools) + Flow Studio localhost panel for Google Flow, Kokoro TTS, whisper.cpp captions, and FFmpeg assembly; archive SHA-256 pinned in scripts/install-runtime.mjs."
+        }
+      ]
+    },
+    {
+      "plugin": "open-generative-ai",
+      "version": "2.1.0",
+      "license": "MIT",
+      "packaging": "direct-repo",
+      "updateStrategy": "github-release-tag",
+      "sources": [
+        {
+          "kind": "github",
+          "url": "https://github.com/anil-matcha/open-generative-ai",
+          "branch": "main",
+          "pinnedTag": "v2.1.0",
+          "pinnedCommit": "a999eb3ef3fc36fa3462dd17dd973b3e7e3dfae8",
+          "notes": "Offline 674-model catalog across 9 media categories (t2i, i2i, t2v, i2v, v2v, lipsync, recast, motion, audio), zero-dependency model/request CLI, and local sd.cpp / Wan2GP playbooks."
+        },
+        {
+          "kind": "npm",
+          "package": "muapi-cli",
+          "url": "https://www.npmjs.com/package/muapi-cli",
+          "pinnedVersion": "0.2.8",
+          "notes": "MIT-licensed MuAPI CLI installed in ~/.gemini/config/mcp-runtimes by install.mjs."
         }
       ]
     },
