@@ -27,6 +27,7 @@ env/
 .codex/
 .devin/
 .factory/
+.serena/
 codedb.snapshot
 
 # Testing
@@ -91,6 +92,8 @@ DESIGN.md
 /CLIPPER/
 /DisplayInputSwitcher/
 /Driver+/
+/GameAny/
+/GamesPark/
 /Google_Gemini_Level2/
 /HTML TAILWINDCSS JS/
 /MediaMan/
@@ -100,6 +103,7 @@ DESIGN.md
 /MISTER/
 /OpenShield-VPN/
 /PD Partner/
+/PDpartnerCourse/
 /PortF/
 /RUSTmdm/
 /Shihab-Portfolio/
