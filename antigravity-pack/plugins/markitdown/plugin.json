@@ -2,6 +2,7 @@
   "name": "markitdown",
   "displayName": "MarkItDown (Document & URI to Markdown MCP)",
   "version": "0.1.10",
+  "disabled": true,
   "description": "Microsoft MarkItDown v0.1.10 + official markitdown-mcp v0.0.1a9 local stdio MCP server and skill (MIT): converts PDF, Word, PowerPoint, Excel, HTML, CSV, JSON, XML, ZIP, EPUB, audio metadata, YouTube URLs, and http/https/file/data URIs to clean Markdown via convert_to_markdown(uri).",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

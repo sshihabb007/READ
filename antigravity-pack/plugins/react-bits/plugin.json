@@ -2,6 +2,7 @@
   "name": "react-bits",
   "displayName": "React Bits (223 Animated React Components & shadcn MCP)",
   "version": "1.0.0",
+  "disabled": true,
   "description": "Official Antigravity integration for DavidHDev/react-bits (223 animated React/Next.js components across Text Animations, Animations, Components, Micro, and Backgrounds plus 201 Sound Lab presets): pre-wired local shadcn stdio MCP server (7 tools), offline-searchable metadata catalog CLI, automatic project flavor detection (JS/TS + CSS/Tailwind), and safe @react-bits components.json registry setup.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

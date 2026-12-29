@@ -650,8 +650,12 @@ for (const pluginName of PLUGIN_NAMES) {
 }
 
 console.log(`\nSuccessfully installed all ${PLUGIN_NAMES.length} REA Enhanced Antigravity plugins!`);
+console.log("On-demand local MCP plugins (ship disabled by default so they use 0 MB RAM until toggled on live):");
+console.log("  - Enable any on-demand MCP plugin live: agy plugin enable <name>  (or toggle in Antigravity Plugins Manager)");
+console.log(
+  "    markitdown | earshot | react-bits | headroom | flow-mcp | spec-kit | firecrawl | playwright-qa | chrome-devtools-plugin | ffmpeg-skill | serena"
+);
 console.log("Optional opt-in activations:");
-console.log("  - Serena LSP MCP (disabled by default): agy plugin enable serena");
 console.log("  - Claude-Mem live daemon & hooks:       node antigravity-pack/plugins/claude-mem/scripts/setup-runtime.mjs");
 console.log("  - Gemini MCP (needs GEMINI_API_KEY):    node antigravity-pack/plugins/gemini-mcp/scripts/setup-mcp.mjs --enable --preset full");
 console.log("  - GRAVITAS Native enforcement hooks:    node antigravity-pack/plugins/gravitas/scripts/setup-hooks.mjs --enable");

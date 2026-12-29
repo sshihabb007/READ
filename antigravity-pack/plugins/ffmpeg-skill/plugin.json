@@ -2,6 +2,7 @@
   "name": "ffmpeg-skill",
   "displayName": "FFmpeg Local Video & Audio Editor",
   "version": "4.3.6",
+  "disabled": true,
   "description": "Local FFmpeg video and audio editor for coding agents: 42 zero-dependency Python tools with a machine-readable contract, local stdio MCP server, probe-first / verify-last workflow, loudness normalization, silence removal, captions, HDR-to-SDR, and platform exports.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

@@ -2,6 +2,7 @@
   "name": "spec-kit",
   "displayName": "GitHub Spec Kit (Spec-Driven Development CLI, Skills & MCP)",
   "version": "1.5.0",
+  "disabled": true,
   "description": "Official GitHub Spec Kit toolkit (github/spec-kit, specify-cli v1.5.0, MIT): Spec-Driven Development skills (constitution, specify, clarify, plan, tasks, analyze, checklist, implement, converge), native Antigravity (`agy`) scaffolding, extensions/presets/workflows, and stdio MCP server.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

@@ -2,6 +2,7 @@
   "name": "firecrawl",
   "displayName": "Firecrawl (Web Scraping, Search, Crawl & Alexandria MCP)",
   "version": "3.47.0",
+  "disabled": true,
   "description": "Official Firecrawl MCP server v3.47.0 (MIT), Firecrawl CLI v1.32.0 (ISC), and 13 official core skills (ISC): scrape, search, map, crawl, interact, monitor, parse, download, agent extraction, developer/research indexes, and Alexandria data providers — keyless out of the box, Cloud via FIRECRAWL_API_KEY, or self-hosted via FIRECRAWL_API_URL.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

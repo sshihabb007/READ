@@ -2,6 +2,7 @@
   "name": "playwright-qa",
   "displayName": "Playwright E2E & Trace Capture",
   "version": "1.0.0",
+  "disabled": true,
   "description": "Local Playwright MCP server (@playwright/mcp) configured against Google Chrome for automated E2E browser testing, accessibility snapshots, and trace/HAR capture for REA.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

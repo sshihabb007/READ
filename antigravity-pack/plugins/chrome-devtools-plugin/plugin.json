@@ -1,6 +1,7 @@
 {
   "name": "chrome-devtools-plugin",
   "version": "0.21.0",
+  "disabled": true,
   "description": "Reliable automation, in-depth debugging, and performance analysis in Chrome using Chrome DevTools and Puppeteer",
   "author": {
     "name": "Chrome DevTools Team",

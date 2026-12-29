@@ -2,6 +2,7 @@
   "name": "earshot",
   "displayName": "Earshot (Procedural SFX & Acoustic Audio Reasoning)",
   "version": "1.0.0",
+  "disabled": true,
   "description": "Procedural sound-effect synthesis (922 catalogue designs + recipe builder), real-sound launch-film soundtrack toolkit, and 20-tool acoustic listening/critique MCP server by Leon Lin (v1.0.0).",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

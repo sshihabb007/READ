@@ -2,6 +2,7 @@
   "name": "flow-mcp",
   "displayName": "Flow MCP (Google Flow Video, Narration, Captions & Studio)",
   "version": "0.1.0",
+  "disabled": true,
   "description": "Local stdio MCP server (23 tools) and localhost Studio UI for Google Flow (GTAI-1/flow-mcp, ISC): drive Google Flow via a dedicated Chrome profile using your own Google AI Flow credits, generate Omni 1.2 Flash / Veo 3.1 videos and free Nano Banana 2K stills, lock character continuity, browse 39 film-technique presets, record local Kokoro or Gemini narration, transcribe/burn captions, and assemble multi-scene MP4s with FFmpeg.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
