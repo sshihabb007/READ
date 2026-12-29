@@ -480,15 +480,46 @@ const chromeDevtoolsCli = path.join(
   "chrome-devtools-mcp.js"
 );
 
+function isTransientWindowsLockError(err) {
+  return Boolean(
+    err && (err.code === "EPERM" || err.code === "EBUSY" || err.code === "EPIPE" || err.errno === 32)
+  );
+}
+
+function syncDirectoryInPlace(srcDir, destDir) {
+  fs.mkdirSync(destDir, { recursive: true });
+  for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
+    if (entry.name === "__pycache__") continue;
+    const srcPath = path.join(srcDir, entry.name);
+    const destPath = path.join(destDir, entry.name);
+    if (entry.isDirectory()) {
+      syncDirectoryInPlace(srcPath, destPath);
+    } else if (entry.isFile()) {
+      const srcBuf = fs.readFileSync(srcPath);
+      let same = false;
+      if (fs.existsSync(destPath)) {
+        try {
+          const destBuf = fs.readFileSync(destPath);
+          same = srcBuf.equals(destBuf);
+        } catch {
+          same = false;
+        }
+      }
+      if (!same) {
+        fs.writeFileSync(destPath, srcBuf);
+      }
+    }
+  }
+}
+
 function syncPluginDirectory(srcDir, destDir) {
   const copyFilter = (source) => path.basename(source) !== "__pycache__";
   try {
     fs.rmSync(destDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 });
     fs.cpSync(srcDir, destDir, { recursive: true, filter: copyFilter });
   } catch (err) {
-    if (err && (err.code === "EPERM" || err.code === "EBUSY")) {
-      // Running IDEs/MCP hosts on Windows can hold open handles inside a plugin dir; update files in place.
-      fs.cpSync(srcDir, destDir, { recursive: true, force: true, filter: copyFilter });
+    if (isTransientWindowsLockError(err)) {
+      syncDirectoryInPlace(srcDir, destDir);
     } else {
       throw err;
     }
